@@ -420,3 +420,56 @@ html:not(.ds-ders) #pVideo .ks-alan { display: none !important; }
   25% { opacity: .9; }
   100% { opacity: .38; background: radial-gradient(circle at 50% 42%, color-mix(in srgb, var(--renk, #16A085) 0%, transparent) 0, color-mix(in srgb, var(--renk, #16A085) 0%, transparent) 30%, transparent 31%) center / 260% 260% no-repeat; } }
 html.ds-ders .nokta.kz-qr::before, html.ds-ders .nokta.kz-qr::after { animation: none !important; }   /* sunum (ders) modunda vurgu yok */
+
+/* SOL MENÜ KAYNAKSIZ (27.11.2026): öğretmen "soldaki menüde kaynaklar olmasın" */
+html.yanli #tKaynak { display: none !important; }
+
+/* HIZLI UÇLAR (30.11.2026): sayfa çubuğunun uçlarında kapak / arka kapak düğmeleri */
+.yan-ilerleme .kz-cubuk .kz-uc { flex: 0 0 auto; width: 28px; height: 28px; padding: 0; border-radius: 50%; border: 1px solid rgba(31, 36, 48, .14); background: #fff; color: #1f8f74; display: grid; place-items: center; cursor: pointer; box-shadow: 0 1px 3px rgba(0, 0, 0, .08); transition: background .15s, transform .15s; font-family: Arakom, serif; }
+.yan-ilerleme .kz-cubuk .kz-uc svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.yan-ilerleme .kz-cubuk .kz-uc:hover { background: #e9f7f2; }
+.yan-ilerleme .kz-cubuk .kz-uc:active { transform: scale(.92); }
+
+/* KALEM ÜSTTE (30.11.2026): sol menüde kalem ayarları açıkken üstteki düğmeler gizli, kalem en üstte */
+html.yanli.kk-ay-ust header.ust .marka, html.yanli.kk-ay-ust #tIcindekiler, html.yanli.kk-ay-ust #tIndir, html.yanli.kk-ay-ust #tIpGit, html.yanli.kk-ay-ust #tKaynak, html.yanli.kk-ay-ust header.ust .araclar > .ayrac { display: none !important; }
+html.yanli.kk-ay-ust header.ust .araclar .kk-ayar.kk-ay-ic { overflow-y: auto; overscroll-behavior: contain; }
+
+/* KALEM ÜSTTE 2 (30.11.2026): kalem ayarları açıkken Ders, yakınlaştırma, Düğmeler, Tam ekran da gizli */
+html.yanli.kk-ay-ust #tDers, html.yanli.kk-ay-ust header.ust .yan-zoom, html.yanli.kk-ay-ust #tIpucu, html.yanli.kk-ay-ust #tTamEkran, html.yanli.kk-ay-ust header.ust .kz-yardim { display: none !important; }
+
+/* KALEM AYARI ÇARPI (30.11.2026): sol menüdeki kalem ayarlarında kırmızı dolgulu, beyaz ✕ */
+.kk-ayar.kk-ay-ic .kk-ay-x { display: grid !important; place-items: center; flex: none; width: 28px; height: 28px; border-radius: 50%; background: #D32F2F; color: #fff; font-size: 14px; line-height: 1; box-shadow: 0 1px 4px rgba(160, 20, 20, .35); }
+.kk-ayar.kk-ay-ic .kk-ay-x:hover { background: #B71C1C; color: #fff; }
+.kk-ayar.kk-ay-ic .kk-ay-x svg { stroke: #fff; }
+
+/* KALEM ÜST ÇARPI (30.11.2026): ayarlar açıkken Kalem düğmesi kırmızı, sağ ucunda kırmızı dolgulu beyaz ✕ */
+header.ust #tKalem .kk-ust-x { display: none; }
+html.yanli.kk-ay-ust header.ust #tKalem { position: relative; background: #D32F2F !important; color: #fff !important; }
+html.yanli.kk-ay-ust header.ust #tKalem svg { stroke: #fff; }
+html.yanli.kk-ay-ust header.ust #tKalem .kk-ust-x { display: grid; place-items: center; position: absolute; right: 6px; top: 50%; transform: translateY(-50%); width: 28px; height: 28px; border-radius: 50%; background: #B71C1C; box-shadow: 0 0 0 2px #fff; cursor: pointer; }
+html.yanli.kk-ay-ust header.ust #tKalem .kk-ust-x svg { width: 15px; height: 15px; fill: none; stroke: #fff; stroke-width: 2.6; stroke-linecap: round; }
+html.yanli.kk-ay-ust header.ust #tKalem .kk-ust-x:hover { background: #8E1414; }
+.kk-ayar.kk-ay-ic .kk-ay-x { display: none !important; }
+
+/* SAYFA KUTUSU (30.11.2026): «Sayfaya git» kutusu büyük ve belirgin, hep bulunulan sayfayı gösterir · «İndir» pasif */
+.git input,
+html.yanli .yan-ilerleme .git input {
+  width: 78px; height: 42px; padding: 0 6px; box-sizing: border-box;
+  font-size: 20px; font-weight: 400; line-height: 1; text-align: center; font-variant-numeric: tabular-nums;
+  color: var(--mur, #1f2937); background: #fff;
+  border: 2px solid var(--yesil, #059669); border-radius: 12px;
+  box-shadow: 0 0 0 3px rgba(5, 150, 105, .12);
+}
+.git input:focus,
+html.yanli .yan-ilerleme .git input:focus { border-color: var(--yesil, #059669); box-shadow: 0 0 0 4px rgba(5, 150, 105, .28); outline: none }
+.git input::placeholder { color: #9aa5b1; font-size: 13px; font-weight: 400 }
+.git { gap: 8px }
+html.yanli .yan-ilerleme .git { justify-content: flex-start; gap: 7px; font-size: 13px; padding: 4px 0 }
+html.yanli .yan-ilerleme .git label { flex: 1 1 auto; min-width: 0 }
+.git .git-tus {
+  flex: 0 0 auto; width: 42px; height: 42px; padding: 0; border: 0; border-radius: 12px; cursor: pointer;
+  display: grid; place-items: center; color: #fff; background: var(--yesil, #059669);
+}
+.git .git-tus:active { transform: translateY(1px) }
+.git .git-tus svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round }
+#tIndir.pasif, #tIndir:disabled { opacity: .38; filter: grayscale(1); pointer-events: none; cursor: default }

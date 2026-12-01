@@ -902,3 +902,137 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', kur); else kur();
 })();
+
+/* KALEM ÜSTTE (30.11.2026) — öğretmen: "kalem ayarları açılınca ipli yer, içindekiler ve flipbook ismi kapansın ve kalem menüsü en
+   yukarıya çıksın, sayfa numaraları hiç kıpırdamasın veya yaklaştırma vs": sol menüde ayarlar açıkken üstteki düğmeler gizlenir,
+   kalem en üste çıkar; alttaki düğmeler kapalıykenki yerinde kalır (ayarlar sığmazsa kendi içinde kayar). */
+(function () {
+  var H = document.documentElement, sabit = null, kur = false;
+  /* KALEM ÜSTTE 2 (30.11.2026): sabit kalan yer ünite / sayfa çubuğu */
+  function ilk() { var y = document.querySelector('header.ust .yan-ilerleme'); if (y && y.offsetHeight) return y; var a = document.querySelector('header.ust .araclar'); if (!a) return null; var k = a.querySelector('#tKalem'); if (!k) return null; var n = k.nextElementSibling; while (n && (n.classList.contains('kk-ayar') || n.offsetHeight === 0)) n = n.nextElementSibling; return n; }
+  function ayar() { var a = document.querySelector('header.ust .araclar .kk-ayar.kk-ay-ic'); return a && a.offsetParent !== null && a.getBoundingClientRect().height > 0 ? a : null; }
+  function guncelle() {
+    if (kur) return; kur = true;
+    try {
+      var yan = H.classList.contains('yanli'), a = yan ? ayar() : null, n = ilk();
+      if (!a) {
+        if (H.classList.contains('kk-ay-ust')) { H.classList.remove('kk-ay-ust'); document.querySelectorAll('.kk-ayar.kk-ay-ic').forEach(function (e) { e.style.maxHeight = ''; e.style.marginBottom = ''; }); }
+        if (yan && n) sabit = n.getBoundingClientRect().top;
+        return;
+      }
+      if (!n || sabit == null) return;
+      H.classList.add('kk-ay-ust');
+      a.style.maxHeight = ''; a.style.marginBottom = '';
+      var fark = n.getBoundingClientRect().top - sabit, h = a.getBoundingClientRect().height;
+      if (fark > 0) a.style.maxHeight = Math.max(80, h - fark) + 'px';
+      else if (fark < 0) a.style.marginBottom = (-fark) + 'px';
+      var f2 = n.getBoundingClientRect().top - sabit;                 /* kenar payı farkı kaldıysa bir kez daha */
+      if (Math.abs(f2) > 0.5) { if (a.style.maxHeight) a.style.maxHeight = (parseFloat(a.style.maxHeight) - f2) + 'px'; else a.style.marginBottom = ((parseFloat(a.style.marginBottom) || 0) - f2) + 'px'; }
+    } catch (e) { } finally { kur = false; }
+  }
+  function bagla() {
+    var a = document.querySelector('header.ust .araclar'); if (!a) return false;
+    new MutationObserver(function () { requestAnimationFrame(guncelle); }).observe(a, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'hidden'] });
+    new MutationObserver(function () { requestAnimationFrame(guncelle); }).observe(H, { attributes: true, attributeFilter: ['class'] });
+    window.addEventListener('resize', function () { if (!H.classList.contains('kk-ay-ust')) sabit = null; requestAnimationFrame(guncelle); });
+    guncelle(); return true;
+  }
+  if (!bagla()) { var s = 0, t = setInterval(function () { if (bagla() || ++s > 40) clearInterval(t); }, 250); }
+})();
+
+/* KALEM AYARI DERSTE KAPANIR (30.11.2026) — öğretmen: "kalem araçları açıkken ders moduna geçilince popup kapansın" */
+(function () {
+  var H = document.documentElement, ders = H.classList.contains('ds-ders');
+  new MutationObserver(function () {
+    var d = H.classList.contains('ds-ders');
+    if (d && !ders) {
+      var a = document.querySelector('.kk-ayar'), x = a && a.querySelector('[data-kk="ayarx"]');
+      if (x && a.getBoundingClientRect().height > 0) try { x.click(); } catch (e) { }
+    }
+    ders = d;
+  }).observe(H, { attributes: true, attributeFilter: ['class'] });
+})();
+
+/* KALEM ÜST ÇARPI (30.11.2026) — öğretmen: "çarpı yukarda olsun kalem yazan yerde … kalem popup ı açıkken en sağda yine kırmızı
+   dolgulu beyaz bi çarpı olsun": Kalem düğmesinin sağ ucunda ✕ → kalem ayarlarını kapatır (kalem açık kalır) */
+(function () {
+  function kur() {
+    var t = document.querySelector('header.ust #tKalem'); if (!t) return false;
+    if (t.querySelector('.kk-ust-x')) return true;
+    var x = document.createElement('span');
+    x.className = 'kk-ust-x'; x.setAttribute('role', 'button'); x.setAttribute('aria-label', 'Kalem ayarlarını kapat'); x.title = 'Kalem ayarlarını kapat';
+    x.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><line x1="7" y1="7" x2="17" y2="17"/><line x1="17" y1="7" x2="7" y2="17"/></svg>';
+    var dur = function (e) { e.stopPropagation(); e.stopImmediatePropagation(); };
+    ['pointerdown', 'pointerup', 'mousedown', 'mouseup', 'touchstart', 'touchend'].forEach(function (ev) { x.addEventListener(ev, dur, true); });
+    x.addEventListener('click', function (e) {
+      e.preventDefault(); dur(e);
+      var k = document.querySelector('.kk-ayar [data-kk="ayarx"]'); if (k) try { k.click(); } catch (h) { }
+    }, true);
+    t.appendChild(x);
+    return true;
+  }
+  if (!kur()) { var n = 0, z = setInterval(function () { if (kur() || ++n > 40) clearInterval(z); }, 250); }
+})();
+
+/* KALEM ARACI AYARI KAPATIR (30.11.2026) — öğretmen: "kalemde çarpıya basınca popup kaybolsun": şeritte araç seçilince açık kalem
+   ayarları kutusu kapanır (kalem açık kalır) */
+(function () {
+  var KALIR = /^(tut|geri|ileri)$/;   /* KALEM KÜÇÜLÜNCE AYAR KAPANIR (30.11.2026): şeridi küçültmek de kapatır */
+  document.addEventListener('click', function (e) {
+    var b = e.target && e.target.closest ? e.target.closest('.kk-serit [data-kk]') : null;
+    if (!b || KALIR.test(b.getAttribute('data-kk') || '')) return;
+    setTimeout(function () {
+      var a = document.querySelector('.kk-ayar'), x = a && a.querySelector('[data-kk="ayarx"]');
+      if (x && !a.hidden && a.getBoundingClientRect().height > 0) try { x.click(); } catch (h) { }
+    }, 0);
+  }, true);
+})();
+
+/* SAYFA KUTUSU (30.11.2026) — öğretmen: "bir sayfaya gitmek için kullandığımız rakam girdiğimiz kutu biraz daha belirgin ve daha
+   büyük olsun, oradaki rakam sayfa değiştirince güncellensin … hangi sayfadaysam o sayfa yazsın, indirme butonu da pasif olsun".
+   Kutu hep bulunulan sayfayı gösterir (yazarken dokunulmaz); dokununca rakam seçilir, yenisi üstüne yazılır; vazgeçilirse
+   yine bulunulan sayfa. Yanındaki düğme Enter'ın yaptığını yapar (dokunmatik tahta). «İndir» düğmesi pasif. */
+(function () {
+  function kur() {
+    var g = document.getElementById('gitInput'); if (!g || g._sk) return; g._sk = 1;
+    var et = document.getElementById('sayfaEt');
+    function simdi() {                                                /* bulunulan sayfa: sayfa etiketindeki numara (iki sayfalıysa son yazılan, yoksa ilki) */
+      var txt = et ? String(et.textContent || '') : '', N = /\//.test(txt) ? (txt.match(/\d+/) || []).slice(0, 1) : (txt.match(/\d+/g) || []);
+      if (N.length) return g._son != null && N.indexOf(String(g._son)) >= 0 ? String(g._son) : N[0];
+      try { var s = new URLSearchParams(location.search).get('s'); if (/^\d+$/.test(s || '')) return s; } catch (e) { }
+      return '';
+    }
+    function yaz() {                                                  /* yazılmakta olan rakama dokunulmaz; odak kutuda olsa da sayfa değişince güncellenir */
+      var od = document.activeElement === g; if (od && g._yaz) return;
+      var v = simdi(); if (g.value !== v) g.value = v; g.placeholder = v || 'sayfa';
+      if (od) { try { g.select(); } catch (e) { } }
+    }
+    g.setAttribute('autocomplete', 'off'); g.setAttribute('enterkeyhint', 'go'); g.setAttribute('aria-label', 'Sayfaya git: sayfa numarası');
+    function sec() { if (g._yaz || document.activeElement !== g) return; try { g.select(); } catch (e) { } }
+    g.addEventListener('input', function () { g._yaz = 1; });
+    g.addEventListener('keydown', function (e) { if (e.key === 'Enter') { var n = parseInt(g.value, 10); g._son = isNaN(n) ? null : n; g._yaz = 0; } }, true);
+    g.addEventListener('focus', function () { setTimeout(sec, 0); });
+    g.addEventListener('click', function () { sec(); setTimeout(sec, 0); setTimeout(sec, 60); });   /* dokunuş imleci koymasın: rakamın tamamı seçili, yenisi üstüne yazılır */
+    document.addEventListener('pointerdown', function (e) {             /* kutunun dışına dokunuldu: yazmaktan vazgeçildi */
+      if (document.activeElement !== g || !e.target || !e.target.closest || e.target.closest('.git')) return;
+      try { g.blur(); } catch (x) { }
+    }, true);
+    g.addEventListener('blur', function () { g._yaz = 0; setTimeout(yaz, 60); setTimeout(yaz, 700); });
+    if (et && window.MutationObserver) new MutationObserver(function () { yaz(); }).observe(et, { childList: true, characterData: true, subtree: true });
+    window.addEventListener('popstate', yaz);
+    if (g.parentNode && !g.parentNode.querySelector('.git-tus')) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'git-tus'; b.title = 'Bu sayfaya git'; b.setAttribute('aria-label', 'Yazılan sayfaya git');
+      b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 10 4 15 9 20"/><path d="M20 4v7a4 4 0 0 1-4 4H4"/></svg>';
+      b.addEventListener('click', function (e) {
+        e.preventDefault();
+        var ev; try { ev = new KeyboardEvent('keydown', { key: 'Enter', code: 'Enter', keyCode: 13, which: 13, bubbles: true, cancelable: true }); } catch (x) { return; }
+        g.dispatchEvent(ev); try { g.blur(); } catch (x) { }
+      });
+      if (g.nextSibling) g.parentNode.insertBefore(b, g.nextSibling); else g.parentNode.appendChild(b);
+    }
+    yaz(); setTimeout(yaz, 800); setTimeout(yaz, 2500);
+    var bi = document.getElementById('tIndir');                        /* İNDİR PASİF */
+    if (bi) { bi.disabled = true; bi.setAttribute('aria-disabled', 'true'); bi.setAttribute('tabindex', '-1'); bi.classList.add('pasif'); bi.title = 'İndirme kapalı'; }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', kur); else kur();
+})();

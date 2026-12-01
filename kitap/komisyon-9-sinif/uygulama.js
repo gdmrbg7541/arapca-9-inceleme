@@ -667,3 +667,33 @@
   try { new MutationObserver(sonra).observe(document.getElementById('sayfaEt'), { childList: true, characterData: true, subtree: true }); } catch (e) { }
   var dene = 0; (function ilk() { oyna(); if (sonSayfa === null && ++dene < 30) setTimeout(ilk, 1000); })();   /* tanıtım kapanınca da */
 })();
+
+/* HIZLI UÇLAR (30.11.2026) — öğretmen: "ilk sayfa ve son sayfa için hızlı navigatörler eklenebilir": sayfa çubuğunun iki ucunda
+   kapak / arka kapak düğmeleri (gizli İlk / Son düğmelerini tetikler) */
+(function () {
+  function svg(sag) {
+    return '<svg viewBox="0 0 24 24" aria-hidden="true">' + (sag ? '<polyline points="8 6 14 12 8 18"/><line x1="18" y1="5" x2="18" y2="19"/>' : '<polyline points="16 6 10 12 16 18"/><line x1="6" y1="5" x2="6" y2="19"/>') + '</svg>';
+  }
+  function kur() {
+    var c = document.querySelector('.yan-ilerleme .kz-cubuk'), inp = c && c.querySelector('#kaydiracInput');
+    if (!c || !inp) return false;
+    if (c.querySelector('.kz-uc')) return true;
+    var ilkSagda = (inp.getAttribute('dir') || getComputedStyle(inp).direction) === 'rtl';
+    var kapRtl = getComputedStyle(c).direction === 'rtl';
+    function dugme(ilk) {
+      var b = document.createElement('button'), ad = ilk ? 'Kapak (ilk sayfa)' : 'Arka kapak (son sayfa)', sag = ilk === ilkSagda;
+      b.type = 'button'; b.className = 'kz-uc ' + (ilk ? 'kz-uc-ilk' : 'kz-uc-son'); b.title = ad; b.setAttribute('aria-label', ad);
+      b.innerHTML = svg(sag);
+      b.addEventListener('click', function (e) {
+        e.preventDefault(); e.stopPropagation();
+        var h = document.querySelector('.kz-dugmeler .' + (ilk ? 'kz-ilk' : 'kz-son'));
+        if (h) h.click();
+      });
+      return b;
+    }
+    var sol = dugme(!ilkSagda), sag = dugme(ilkSagda);
+    if (kapRtl) { c.insertBefore(sag, inp); c.appendChild(sol); } else { c.insertBefore(sol, inp); c.appendChild(sag); }
+    return true;
+  }
+  if (!kur()) { var n = 0, t = setInterval(function () { if (kur() || ++n > 40) clearInterval(t); }, 250); }
+})();
