@@ -5836,11 +5836,14 @@
       try {
         if (!g || !(g.son >= g.bas)) return null;
         var L = dsAdimlar(s), Kn = (kok.KITAP_VERI || {}).kaynak || [], b = null;
+        for (var gec = 0; gec < 2 && !b; gec++)                          /* YÖNERGE SEÇ (02.12.2026): önce adı «Yönerge» olan kısım, sonra tahmin */
         for (var i = g.bas; i <= g.son && i < L.length && !b; i++) {
           var x = L[i]; if (!x || x.t !== 'kaynak' || x.k == null || !Kn[+x.k] || !Kn[+x.k].yol) continue;
           ksKisimlar(Kn[+x.k].yol).some(function (p, n) {
             if (!ksVurguVar(p) || +p.sayfa !== +s || !(p.x2 > p.x1 && p.y2 > p.y1)) return false;
-            var ad = /^\s*y[öo]nerge\s*$/i.test(p.ad || '');
+            var ad = /^\s*y[öo]nerge\s*$/i.test(p.ad || ''); if (!ad && gec === 0) return false;
+            if (p.vy && !ad) return false;                                 /* YÖNERGE KISMI UYUMU (02.12.2026): takip kutusu kapalı kısım yönerge değil */
+            if (!ad && g.eb && Array.isArray(g.eb.yr) && g.eb.yr.length === 4) return false;   /* elle yönerge kutusu varken tahmin yok */
             if (!(ad || (p.el && ksYonergeMi(p, n) === true))) return false;
             b = { x1: p.x1, y1: p.y1, x2: p.x2, y2: p.y2 }; return true;
           });
@@ -6022,7 +6025,7 @@
       var gor = !!(dsVeri() && dsYetki() && !dsIzleyen());
       [].forEach.call(kitap.querySelectorAll('.yuz[data-sayfa]'), function (yz) {
         var s = +yz.getAttribute('data-sayfa'), o = yz.querySelector(':scope > .ds-ebd');
-        var G = gor ? dsEtkDolu(s) : [], imza = G.map(function (g) { var d = dsEbDugme(g), yn = dsYonerge(s, g); return g.bas + ':' + d.x + ':' + d.y + ':' + ((g.eb && g.eb.ad) || '') + ':' + (yn ? [yn.x1, yn.y1, yn.x2, yn.y2].join(',') : ''); }).join('|');
+        var G = gor ? dsEtkDolu(s) : [], imza = G.map(function (g) { var d = dsEbDugme(g), yn = dsYonerge(s, g); return g.bas + ':' + d.x + ':' + d.y + ':' + ((g.eb && g.eb.ad) || '') + ':' + (yn ? [yn.x1, yn.y1, yn.x2, yn.y2].join(',') : '') + ':' + ((g.eb && g.eb.yb) || '') + '/' + ((g.eb && g.eb.yd) || ''); }).join('|');
         if (!G.length) { if (o && o.parentNode) o.parentNode.removeChild(o); return; }
         if (!o || o.getAttribute('data-imza') !== imza) {
           if (o && o.parentNode) o.parentNode.removeChild(o);
@@ -6030,6 +6033,10 @@
           G.forEach(function (g) {                                     /* YÖNERGE VURGUSU: yönerge sarı; dokunuş sahnede (dsYonAltta) */
             var yn = dsYonerge(s, g); if (!yn) return;
             var v = document.createElement('div'); v.className = 'ds-yon'; v.setAttribute('data-bas', String(g.bas)); v.setAttribute('aria-hidden', 'true');
+            try { if (dsYonergeKisim(s, g)) v.classList.add('kisimli'); } catch (e) { }
+            v.setAttribute('data-k', s + ':' + g.bas);                 /* YÖNERGE ZAMANI (02.12.2026): etkinlik başından sn */
+            if (g.eb && +g.eb.yb > 0) v.setAttribute('data-yb', String(+g.eb.yb));
+            if (g.eb && +g.eb.yd > 0) v.setAttribute('data-yd', String(+g.eb.yd));   /* TEK SARI KUTU (02.12.2026): yönergesi kısımdan gelen etkinlik */
             v.style.left = yn.x1 + '%'; v.style.top = yn.y1 + '%'; v.style.width = (yn.x2 - yn.x1) + '%'; v.style.height = (yn.y2 - yn.y1) + '%';
             v.title = 'Ders modu: ' + ((g.eb && g.eb.ad) ? String(g.eb.ad).slice(0, 60) : g.no + '. etkinlik') + ' — baştan';
             o.appendChild(v);
@@ -6056,8 +6063,27 @@
         [].forEach.call(bb, function (b) {
           var bas = +b.getAttribute('data-bas'), g3 = null; G.forEach(function (x) { if (x.bas === bas) g3 = x; });
           b.classList.toggle('aktif', !!(g3 && DS.aktif && DS.s === s && DS.i >= g3.bas && DS.i <= g3.son));
+          if (g3 && b.classList.contains('ds-yon')) { try { b.classList.toggle('kisimli', !!dsYonergeKisim(s, g3)); } catch (e) { } }   /* YÖNERGE SEÇ (02.12.2026): kısımlar sonradan yüklenince */
         });
       });
+      dsYonZaman();
+    }
+    var DS_YZ = {}, DS_YZ_T = 0;                                    /* YÖNERGE ZAMANI (02.12.2026): sessiz etkinliğin yönerge kutusu — yb / yd */
+    function dsYonZaman() {
+      clearTimeout(DS_YZ_T); var simdi = Date.now(), sonra = Infinity, gor = {};
+      [].forEach.call(document.querySelectorAll('.ds-ebd > .ds-yon[data-k]'), function (v) {
+        var k = v.getAttribute('data-k'), yb = +v.getAttribute('data-yb') || 0, yd = +v.getAttribute('data-yd') || 0, gz = false;
+        if (v.classList.contains('aktif') && !v.classList.contains('kisimli')) {
+          gor[k] = 1; if (DS_YZ[k] == null) DS_YZ[k] = simdi;
+          var t = (simdi - DS_YZ[k]) / 1000;
+          if (t < yb) { gz = true; sonra = Math.min(sonra, yb - t); }
+          else if (yd > 0 && t >= yb + yd) gz = true;
+          else if (yd > 0) sonra = Math.min(sonra, yb + yd - t);
+        }
+        v.classList.toggle('zgizli', gz);
+      });
+      Object.keys(DS_YZ).forEach(function (k) { if (!gor[k]) delete DS_YZ[k]; });
+      if (sonra < Infinity) DS_YZ_T = setTimeout(dsYonZaman, Math.max(30, sonra * 1000 + 30));
     }
     var DS_SOR = null;
     function dsSorKapat() { if (DS_SOR && DS_SOR.parentNode) DS_SOR.parentNode.removeChild(DS_SOR); DS_SOR = null; }
@@ -8649,6 +8675,7 @@
           if (zsSn(p.vb) && +p.vb >= 0) o.vb = +p.vb; if (+p.vs > 0) o.vs = Math.min(120, +p.vs);   /* VURGU ZAMANI (30.11.2026) */
           if (p.gy && typeof p.gy === 'object' && +p.gy.x2 > +p.gy.x1 && +p.gy.y2 > +p.gy.y1) o.gy = { x1: +p.gy.x1, y1: +p.gy.y1, x2: +p.gy.x2, y2: +p.gy.y2, sayfa: Math.floor(+p.gy.sayfa) || 0 };   /* DOKUNUP GEÇ (30.11.2026): devam yeri */
           if (p.kl === 1 || p.kl === 0) o.kl = p.kl;                       /* KİLİT ELLE */
+          if (zsSn(p.db) && +p.db >= 0) o.db = +p.db; if (+p.ds > 0) o.ds = Math.min(120, +p.ds);   /* DİKKAT VURGUSU SÜRÜKLE (02.12.2026) */
           if (p.vy) o.vy = 1;                                             /* KISIM VURGU SEÇ (11.11.2026) */
           if (zsCerceveli(p) && +p.sayfa >= 1) {                     /* KISIM VURGUSU: sayfadaki yeri */
             o.x1 = dsYuzde(p.x1, 0); o.y1 = dsYuzde(p.y1, 0); o.x2 = dsYuzde(p.x2, 100); o.y2 = dsYuzde(p.y2, 100); o.sayfa = Math.floor(+p.sayfa);
@@ -8674,7 +8701,8 @@
       var P = K.P || [];
       if (K.etP !== P || K.etV !== KS.v) {                              /* etiketler: yönerge «Yönerge», kalanlar sırayla */
         K.etP = P; K.etV = KS.v; K.et = []; var n = 0;
-        var Yi = P.map(function (p, j) { return ksYonergeMi(p, j); }), fy = -1;
+        var YAD = /^\s*y[öo]nerge\s*$/i, adli = P.some(function (p) { return !!p && YAD.test(p.ad || ''); });   /* YÖNERGE ETİKETİ (02.12.2026) */
+        var Yi = P.map(function (p, j) { return adli ? (!!p && YAD.test(p.ad || '')) : (p && p.vy ? false : ksYonergeMi(p, j)); }), fy = -1;
         Yi = Yi.map(function (y, j) { var ok = y === true || (y === 'fiil' && j <= 3 && fy < 0); if (ok && fy < 0) fy = j; return ok; });
         P.forEach(function (p, j) {                                     /* yönergeden önceki ünite / ders başlığı: «Başlık» */
           var bas = fy > j && (/^\s*ba[şs]l[ıi]k\s*$/i.test(p.ad || '') || /^[\s\u064B-\u0652]*ال[\u064B-\u0652]*(?:و[\u064B-\u0652]*[اح]|د[\u064B-\u0652]*ر[\u064B-\u0652]*س)/.test(p.ad || ''));   /* KISIMLARDA RAKAM (06.11.2026): adı «Başlık» */
@@ -8788,10 +8816,11 @@
       }
       var t = (K.sur && K.sur.oldu && K.sur.t != null) ? K.sur.t : (+el.currentTime || 0), o = d > 0 ? Math.max(0, Math.min(1, t / d)) : 0;
       ksBekle(K, P, t);                                               /* BÖLÜM ARASI BEKLE (03.11.2026) */
+      var tv = (K.bkBek && K.bkI != null && P[K.bkI]) ? Math.min(t, P[K.bkI].s - 0.1) : t;   /* BEKLEMEDE VURGU DA BEKLER (02.12.2026): beklerken vurgu biten kısımda */
       K.dolu.style.width = (o * 100).toFixed(2) + '%';
       K.imlec.style[K.ltr ? 'left' : 'right'] = (o * 100).toFixed(2) + '%';               /* SAĞDAN SOLA ÇUBUK (03.11.2026) */
       var k = -1, g = 0;
-      for (i = 0; i < P.length; i++) if (P[i].b <= t + 0.05) { g = i + 1; if (t < P[i].s - 0.02) k = i; }
+      for (i = 0; i < P.length; i++) if (P[i].b <= tv + 0.05) { g = i + 1; if (tv < P[i].s - 0.02) k = i; }
       try { if (DS_KC && DS_KC.bek >= 0 && el.paused && P[DS_KC.bek] && ksAnah(src) === ksAnah(DS_KC.src) && Math.abs(t - P[DS_KC.bek].s) < 0.7) k = DS_KC.bek; } catch (e) { }   /* BEKLEYEN KISIM YERİNDE (30.11.2026): cevabı beklenen kısım «şimdi» */
       if (k !== K.i || g !== K.gec) {
         K.i = k; K.gec = g; K.kb = null;
@@ -8805,6 +8834,7 @@
       if (K.kb && P[k]) K.kb.style.setProperty('--ki', Math.max(0, Math.min(100, (t - P[k].b) / Math.max(0.01, P[k].s - P[k].b) * 100)).toFixed(1) + '%');   /* çalan kısım kendi içinde dolar */
       var vj = -1;                                                     /* KISIM VURGUSU: çalan (arada: bir önceki) kısmın yeri */
       if (K.sayfaGor && ksAcik(K)) { vj = k >= 0 ? k : (g > 0 && !el.ended ? g - 1 : -1); if (vj >= 0 && !ksVurguVar(P[vj])) vj = -1; }
+      vj = ksDikkatJ(P, tv, vj);                                         /* DİKKAT VURGUSU SÜRÜKLE (02.12.2026) */
       ksVurguYaz(K, vj >= 0 && P[vj] && P[vj].vy ? -1 : vj);          /* KISIM VURGU SEÇ: vurgusuz kısım parlamaz (görünüm yine kayar) */
       if (vj !== K.tkj) { K.tkj = vj; if (vj >= 0 && !el.paused && !el.ended) dsKutuyaKay(P[vj]); }   /* SARI KUTUYU TAKİP (03.11.2026) */
       var sn = d > 0 ? ksSaat(t) + ' / ' + ksSaat(d) : ksSaat(t);
@@ -8882,6 +8912,17 @@
       if (j === DS.i && m === DS.m) return;
       if (!geri && (j < DS.i || (j === DS.i && m < DS.m))) return;   /* öğretmen önde: zamanı gelince sürer, geri çekmez */
       if (j !== DS.i) dsAdimaGit(j, true, m); else dsIsaretAdim(m, true);
+    }
+    function ksDikkatJ(P, t, vj) {                                    /* DİKKAT VURGUSU SÜRÜKLE (02.12.2026): db/ds'li kısmın sarı kutusu kendi aralığında */
+      var c = -1, i, p, a, e;
+      for (i = 0; i < P.length; i++) {
+        p = P[i]; if (!p || (p.db == null && p.ds == null) || !ksVurguVar(p)) continue;
+        a = p.b + (+p.db > 0 ? +p.db : 0); e = +p.ds > 0 ? a + +p.ds : p.s;
+        if (t >= a - 0.02 && t < e) c = i;
+      }
+      if (c >= 0) return c;
+      p = vj >= 0 ? P[vj] : null;
+      return p && (p.db != null || p.ds != null) ? -1 : vj;
     }
     function ksVurguVar(p) { return !!p && p.sayfa >= 1 && isFinite(p.x1) && isFinite(p.x2) && isFinite(p.y1) && isFinite(p.y2) && p.x2 > p.x1 && p.y2 > p.y1; }
     function ksAcik(K) {                                              /* oynatıcı açık mı (kapatılmadı, gizli değil) */

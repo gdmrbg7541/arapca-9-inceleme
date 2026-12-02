@@ -2108,3 +2108,11 @@ html.ds-gecbek .ks-oyn { animation: dsGecYan .9s ease-in-out infinite alternate;
 .ks-alan.ks-ltr .ks-k:first-child { border-left-color: transparent; }
 .ks-alan.ks-ltr .ks-k.simdi { background: linear-gradient(90deg, rgba(245, 158, 11, .5) var(--ki, 0%), rgba(245, 158, 11, .2) var(--ki, 0%)); }
 .ks-alan.ks-ltr .ks-imlec { right: auto; margin-right: 0; margin-left: -2px; }
+
+/* TEK SARI KUTU (02.12.2026): ders modunda tek sarı kutu — kısımlar şeritten yönetilir */
+html.ds-ders .ds-ebd > .ds-yon.kisimli, html.ds-ders .ds-ebd > .ds-yon:not(.aktif) { display: none; }
+html.ds-ders .ds-ebd > .ds-yon.aktif:not(.kisimli) { background: transparent; outline: 3px solid #F59E0B; outline-offset: -1px; border-radius: 10px;
+  box-shadow: 0 0 0 7px rgba(245, 158, 11, .30); }
+
+/* YÖNERGE ZAMANI (02.12.2026): sessiz etkinliğin yönerge kutusu şeritteki süresi dışında gizli */
+html.ds-ders .ds-ebd > .ds-yon.zgizli { display: none; }
