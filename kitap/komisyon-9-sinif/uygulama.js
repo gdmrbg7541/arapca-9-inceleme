@@ -697,3 +697,21 @@
   }
   if (!kur()) { var n = 0, t = setInterval(function () { if (kur() || ++n > 40) clearInterval(t); }, 250); }
 })();
+
+/* ETKİNLİK TAM EKRAN OLMAZ (06.12.2026) — öğretmen: «html lere basınca bazıları tam ekran açılıyor sonra flipbooka dönemiyorum».
+   Etkinlik çerçevesi tam ekran olursa hemen çıkılır: kitabın «kapat» düğmesi hep görünür kalır. */
+(function () {
+  function bak() {
+    var e = document.fullscreenElement || document.webkitFullscreenElement;
+    if (e && e.tagName === 'IFRAME') { try { (document.exitFullscreen || document.webkitExitFullscreen).call(document); } catch (x) { } }
+  }
+  document.addEventListener('fullscreenchange', bak); document.addEventListener('webkitfullscreenchange', bak);
+})();
+
+/* ETKİNLİKTE GERİ = KİTABA DÖN (06.12.2026) — etkinlik (sistem/etkinlik-kapat.js) «geri»ye basılınca haber verir: etkinlik penceresi kapanır. */
+window.addEventListener('message', function (e) {
+  if (!e.data || e.data.kidef !== 'etkinlik-kapat') return;
+  var p = document.getElementById('pEtkinlik'), fr = document.getElementById('etkinlikCerceve');
+  if (!p || !p.classList.contains('acik') || !fr || e.source !== fr.contentWindow) return;
+  var b = p.querySelector('[data-kapat]'); if (b) b.click();
+});

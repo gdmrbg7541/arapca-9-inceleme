@@ -2126,3 +2126,58 @@ html.ds-ders .ds-ebd > .ds-yon.zgizli { display: none; }
 /* SESTEN ÇIKAR (05.12.2026): çubukta çıkarılan kısım taralı ve soluk */
 .ks-k.ks-at { opacity: .5; background-image: repeating-linear-gradient(135deg, rgba(220, 38, 38, .45) 0 3px, transparent 3px 7px) !important; }
 .ks-k.ks-at span { text-decoration: line-through; }
+
+/* METİN TAKİBİ (06.12.2026) — öğretmen: «okunan ses ile ilgili kelimenin gerçek zamanlı takibi» · «sarı kutu değil kelime altında çizgi olsun»:
+   «tk» kısımda kutu, karartma, numara, parlama yok; kelimenin altında kalın çizgi, kelimeden kelimeye kayar. */
+.ksv-perde > .ks-vurgu.ks-tk, .ksv-perde > .ks-vurgu.ks-tk.ks-yeni { background: transparent; outline: 0; box-shadow: none; border-radius: 0; animation: none;
+  transition: left .12s linear, top .12s linear, width .12s linear, height .12s linear; }
+.ksv-perde > .ks-vurgu.ks-tk::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: .55cqw; min-height: 3px; border-radius: 99px; background: #E8590C; box-shadow: 0 0 0 .12cqw rgba(232, 89, 12, .22); }
+.ksv-perde > .ks-vurgu.ks-tk > .ks-no { display: none !important; }
+.ks-kisim .ks-k.ks-adsiz:empty { min-width: 0; }
+@media (prefers-reduced-motion: reduce) { .ksv-perde > .ks-vurgu.ks-tk { transition: none; } }
+
+/* TAKİP HIZ ÇUBUĞU (06.12.2026) — metnin üstünde, metin genişliğinde: dokun / sürükle → 0,5×–1,5× */
+.ksv-perde > .ks-hiz { position: absolute; height: 3.3cqw; min-height: 22px; box-sizing: border-box; border-radius: 99cqw; background: rgba(255, 255, 255, .96); z-index: 3;
+  box-shadow: 0 .25cqw .9cqw rgba(15, 23, 42, .22), inset 0 0 0 .14cqw #94a3b8; pointer-events: auto; touch-action: none; cursor: ew-resize; direction: ltr;
+  -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+.ks-hiz > .ks-hiz-dolu { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 99cqw; background: rgba(232, 89, 12, .16); pointer-events: none; }
+.ks-hiz > span { position: absolute; top: 50%; transform: translate(-50%, -50%); font: 400 1.2cqw/1 Arakom, Poppins, system-ui, sans-serif; color: #64748b; pointer-events: none; white-space: nowrap; }
+.ks-hiz > span:first-of-type { transform: translate(45%, -50%); }
+.ks-hiz > span:last-of-type { transform: translate(-145%, -50%); }
+.ks-hiz > .ks-hiz-tut { position: absolute; top: 50%; transform: translate(-50%, -50%); min-width: 5cqw; height: 4.1cqw; min-height: 26px; padding: 0 .8cqw; box-sizing: border-box; border-radius: 99cqw;
+  background: #E8590C; color: #fff; font: 400 1.5cqw/4.1cqw Arakom, Poppins, system-ui, sans-serif; text-align: center; white-space: nowrap; box-shadow: 0 .2cqw .7cqw rgba(15, 23, 42, .3); pointer-events: none; }
+.sahne.kk-acik:not(.kk-gez):not(.kk-parmak) .kitap .yuz > .ksv-perde > .ks-hiz { pointer-events: none !important; }
+
+/* HIZ KUTUSU TEZGÂHTA (06.12.2026): çubuğun boyu Tezgâh'tan — içindeki yazılar ve tutamak çubuğun boyuna göre */
+.ksv-perde > .ks-hiz { container-type: size; min-height: 0; }
+.ks-hiz > span { font-size: 36cqh; }
+.ks-hiz > .ks-hiz-tut { height: 124cqh; min-height: 0; min-width: 150cqh; padding: 0 24cqh; font-size: 46cqh; line-height: 124cqh; }
+
+/* DERSTE KALEM (06.12.2026) — ders çubuğunda kalem düğmesi */
+.ds-bar .ds-kl { width: 34px; height: 34px; padding: 0; display: flex; align-items: center; justify-content: center; }
+.ds-bar .ds-kl svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.ds-bar .ds-kl.acik, html.kk-acik .ds-bar .ds-kl { background: #1E5BD8; color: #fff; }
+/* KALEM ŞERİDİ İKİ SATIR (06.12.2026) — öğretmen: «kalem popup ındaki araçları 2 satır yapalım»: üstte imleç + kalemler, altta işaretler + silgi / geri al */
+.kk-serit:not(.kk-kucuk):not(.kk-dikey) { flex-wrap: wrap; row-gap: 4px; border-radius: 24px; padding: 6px 9px 6px 6px; }
+.kk-serit:not(.kk-kucuk):not(.kk-dikey)::before { content: ''; flex-basis: 100%; height: 0; order: 2; }
+.kk-serit:not(.kk-kucuk):not(.kk-dikey) > .kk-tut, .kk-serit:not(.kk-kucuk):not(.kk-dikey) > .kk-kapa,
+.kk-serit:not(.kk-kucuk):not(.kk-dikey) > .kk-gezg, .kk-serit:not(.kk-kucuk):not(.kk-dikey) > .kk-renkler { order: 1; }
+.kk-serit:not(.kk-kucuk):not(.kk-dikey) > .kk-cevapla, .kk-serit:not(.kk-kucuk):not(.kk-dikey) > .kk-isler { order: 3; }
+.kk-serit:not(.kk-kucuk):not(.kk-dikey) > .kk-cevapla { margin-left: 0; padding-left: 2px; border-left: 0; }
+.kk-serit:not(.kk-kucuk):not(.kk-dikey) > .kk-isler { margin-left: auto; }
+.kk-serit:not(.kk-kucuk):not(.kk-dikey) { max-width: 392px; }
+/* HIZ ÇUBUĞU RAKAMSIZ (06.12.2026): sabit rakamlar yok, hız yalnız tutamaçta */
+.ks-hiz > span { display: none; }
+
+/* CEVAPTA ANİMASYONLU SVG (06.12.2026) — cevap adımında animasyonlu SVG (kutu: konum + boyut; içteki i: yön) */
+.ds-vek .cv-svg { overflow: visible; }
+.ds-vek .cv-svg > .cv-svg-ic { position: absolute; inset: 0; display: block; transform-origin: 50% 50%; }
+.ds-vek .cv-svg svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; overflow: visible; }
+.ds-vek .cv-svg.ds-ciz { animation: cvSvgGel .5s cubic-bezier(.2, 1.3, .4, 1) both; }
+@keyframes cvSvgGel { from { opacity: 0; transform: scale(.55); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .ds-vek .cv-svg.ds-ciz { animation: none; } }
+
+/* YERİNE YAZILAN CÜMLE (06.12.2026) — aynı kutuya sırayla yazılan cümle: kutu (zemini dahil) sağdan sola açılır */
+.ds-vek .ds-ciz.cv-yaz.cv-yerine { animation: dsCvYerine 1s cubic-bezier(.4, 0, .3, 1) both; }
+.ds-vek .ds-ciz.cv-yaz.cv-yerine b { animation: none; }
+@keyframes dsCvYerine { from { clip-path: inset(-20% -2% -20% 100%); } to { clip-path: inset(-20% -2% -20% -2%); } }

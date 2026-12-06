@@ -49,9 +49,15 @@
       return !(st && typeof st.depth === 'number' && st.depth > 0);
     } catch (e) { return true; }
   }
-  function kapatilir() { return tazeSekme() && kokEkran(); }
+  /* ETKİNLİKTE GERİ = KİTABA DÖN (06.12.2026) — etkinlik kitabın içindeki pencerede (iframe) açıksa sekme kapatılamaz; eskiden çerçeve «geldiği sayfaya»,
+     yani kitabın kendisine gidiyor, pencerenin içinde ikinci bir kitap açılıyordu. Çerçevede: paketin giriş sayfasının kök ekranında
+     geri → kitaba «etkinliği kapat» iletisi. */
+  var CERCEVE = (function () { try { return window.parent && window.parent !== window; } catch (e) { return true; } })();
+  function girisSayfasi() { return /(^|\/)(index\.html?)?$/i.test(location.pathname || ''); }
+  function kapatilir() { return CERCEVE ? (girisSayfasi() && kokEkran()) : (tazeSekme() && kokEkran()); }
 
   function kapat() {
+    if (CERCEVE) { try { window.parent.postMessage({ kidef: 'etkinlik-kapat' }, '*'); } catch (e) { } return; }   /* çerçeve hiçbir yere gitmez */
     try { window.close(); } catch (e) { }
     /* Kapanmadıysa: geldiği sayfa (aynı site) ya da site kökü */
     setTimeout(function () {
@@ -85,6 +91,7 @@
     var t = e.target && e.target.closest ? e.target.closest(GERI) : null;
     if (!t) return;
     if (t.classList && t.classList.contains('back-menu')) return;
+    if (t.hasAttribute && t.hasAttribute('data-target')) return;       /* oyunun kendi ekranları arasında: oyuna bırak */
     var o = (t.getAttribute && t.getAttribute('onclick')) || '';
     if (ICERDE.test(o)) return;
     e.preventDefault();
