@@ -124,6 +124,9 @@
   html.yanli.dar .yan-kapat { width: 38px; padding: 0; justify-content: center; align-self: center }
   html.yanli.dar .yan-kapat span { display: none }
   html.yanli.dar .yan-kapat svg { transform: rotate(180deg) }
+  /* DARALT KIRMIZI (04.12.2026) — öğretmen: «menüdeki daralt svg si kırmızı olsun biraz daha belirgin olsun» */
+  html.yanli .yan-kapat svg { width: 22px; height: 22px; stroke: #D3121A; stroke-width: 2.6 }
+  html.yanli .yan-kapat:hover svg { stroke: #B00E15 }
 
   /* ---------- ilerleme: yan çubuğun altında ---------- */
   html.yanli .yan-ilerleme {

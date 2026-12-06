@@ -1413,6 +1413,9 @@ html.ds-ders .ds-ebd > .ds-yon.aktif { background: rgba(250, 204, 21, .14); box-
 .ds-vek.ds-rk .cv-yaz b { color: var(--rk); }
 .ds-vek.ds-rk .cv-sekil svg, .ds-vek.ds-rk .cv-cizgi path, .ds-vek.ds-rk .cv-iz path, .ds-vek.ds-rk .cv-tick svg, .ds-vek.ds-rk .cv-dogru svg { stroke: var(--rk); }
 .ds-vek.ds-rk .cv-iz circle { fill: var(--rk); }
+/* TİKLER YEŞİL (04.12.2026) — öğretmen: «tikler yeşil olsun, tüm cevaplar kırmızı olsun derken yazıları kastetmiştim».
+   Kitabın varsayılan cevap rengi (ds-rkv) ✓ imini boyamaz; ✓ yeşil, ✗ kırmızı kalır. Tezgâh'ta cevaba kendi rengi verilirse o geçer. */
+.ds-vek.ds-rkv .cv-tick svg, .ds-vek.ds-rkv .cv-dogru svg { stroke: #1E8E3E; }
 .ds-vek.ds-rk .cv-ring, .ds-vek.ds-rk .cv-ring2, .ds-vek.ds-rk .cv-box, .ds-vek.ds-rk .cv-es { border-color: var(--rk); }
 
 /* CEVAP PANELİ (11.11.2026): derste cevaplı etkinlikte sağ kenarda okla açılan ayarlar */
@@ -2085,22 +2088,22 @@ html.ds-gecbek .ks-oyn { animation: dsGecYan .9s ease-in-out infinite alternate;
 .ds-vek .cv-hrk text { fill: #D3121A; font-family: 'Arakom', 'Amiri', 'Harmattan', serif; font-weight: 700; stroke: #fff; stroke-width: .5; paint-order: stroke; }
 
 /* EŞLEŞTİRME RENKLİ (01.12.2026): her eş ayrı renk (cevap rengi seçilmişse o) */
-.ds-vek:not(.ds-rk) .cv-cizgi path.es-0 { stroke: #1747A6; }
-.ds-vek:not(.ds-rk) .cv-es.es-0 { border-color: #1747A6; }
-.ds-vek:not(.ds-rk) .cv-cizgi path.es-1 { stroke: #D3121A; }
-.ds-vek:not(.ds-rk) .cv-es.es-1 { border-color: #D3121A; }
-.ds-vek:not(.ds-rk) .cv-cizgi path.es-2 { stroke: #0E8A3E; }
-.ds-vek:not(.ds-rk) .cv-es.es-2 { border-color: #0E8A3E; }
-.ds-vek:not(.ds-rk) .cv-cizgi path.es-3 { stroke: #C2410C; }
-.ds-vek:not(.ds-rk) .cv-es.es-3 { border-color: #C2410C; }
-.ds-vek:not(.ds-rk) .cv-cizgi path.es-4 { stroke: #7C3AED; }
-.ds-vek:not(.ds-rk) .cv-es.es-4 { border-color: #7C3AED; }
-.ds-vek:not(.ds-rk) .cv-cizgi path.es-5 { stroke: #0E7490; }
-.ds-vek:not(.ds-rk) .cv-es.es-5 { border-color: #0E7490; }
-.ds-vek:not(.ds-rk) .cv-cizgi path.es-6 { stroke: #BE185D; }
-.ds-vek:not(.ds-rk) .cv-es.es-6 { border-color: #BE185D; }
-.ds-vek:not(.ds-rk) .cv-cizgi path.es-7 { stroke: #854D0E; }
-.ds-vek:not(.ds-rk) .cv-es.es-7 { border-color: #854D0E; }
+.ds-vek:not(.ds-rk) .cv-cizgi path.es-0, .ds-vek.ds-rkv .cv-cizgi path.es-0 { stroke: #1747A6; }
+.ds-vek:not(.ds-rk) .cv-es.es-0, .ds-vek.ds-rkv .cv-es.es-0 { border-color: #1747A6; }
+.ds-vek:not(.ds-rk) .cv-cizgi path.es-1, .ds-vek.ds-rkv .cv-cizgi path.es-1 { stroke: #D3121A; }
+.ds-vek:not(.ds-rk) .cv-es.es-1, .ds-vek.ds-rkv .cv-es.es-1 { border-color: #D3121A; }
+.ds-vek:not(.ds-rk) .cv-cizgi path.es-2, .ds-vek.ds-rkv .cv-cizgi path.es-2 { stroke: #0E8A3E; }
+.ds-vek:not(.ds-rk) .cv-es.es-2, .ds-vek.ds-rkv .cv-es.es-2 { border-color: #0E8A3E; }
+.ds-vek:not(.ds-rk) .cv-cizgi path.es-3, .ds-vek.ds-rkv .cv-cizgi path.es-3 { stroke: #C2410C; }
+.ds-vek:not(.ds-rk) .cv-es.es-3, .ds-vek.ds-rkv .cv-es.es-3 { border-color: #C2410C; }
+.ds-vek:not(.ds-rk) .cv-cizgi path.es-4, .ds-vek.ds-rkv .cv-cizgi path.es-4 { stroke: #7C3AED; }
+.ds-vek:not(.ds-rk) .cv-es.es-4, .ds-vek.ds-rkv .cv-es.es-4 { border-color: #7C3AED; }
+.ds-vek:not(.ds-rk) .cv-cizgi path.es-5, .ds-vek.ds-rkv .cv-cizgi path.es-5 { stroke: #0E7490; }
+.ds-vek:not(.ds-rk) .cv-es.es-5, .ds-vek.ds-rkv .cv-es.es-5 { border-color: #0E7490; }
+.ds-vek:not(.ds-rk) .cv-cizgi path.es-6, .ds-vek.ds-rkv .cv-cizgi path.es-6 { stroke: #BE185D; }
+.ds-vek:not(.ds-rk) .cv-es.es-6, .ds-vek.ds-rkv .cv-es.es-6 { border-color: #BE185D; }
+.ds-vek:not(.ds-rk) .cv-cizgi path.es-7, .ds-vek.ds-rkv .cv-cizgi path.es-7 { stroke: #854D0E; }
+.ds-vek:not(.ds-rk) .cv-es.es-7, .ds-vek.ds-rkv .cv-es.es-7 { border-color: #854D0E; }
 
 /* VİDEO SOLDAN SAĞA (01.12.2026): videonun çubuğu soldan sağa */
 .ks-alan.ks-ltr .ks-dolu { left: 0; right: auto; }
@@ -2116,3 +2119,10 @@ html.ds-ders .ds-ebd > .ds-yon.aktif:not(.kisimli) { background: transparent; ou
 
 /* YÖNERGE ZAMANI (02.12.2026): sessiz etkinliğin yönerge kutusu şeritteki süresi dışında gizli */
 html.ds-ders .ds-ebd > .ds-yon.zgizli { display: none; }
+
+/* CEVAPLAR KIRMIZI (03.12.2026) */
+.yuz > .ds-cevap.ds-rkm .ds-ar, .yuz > .ds-cevap.ds-rkm .ds-tr { color: var(--rk); }
+
+/* SESTEN ÇIKAR (05.12.2026): çubukta çıkarılan kısım taralı ve soluk */
+.ks-k.ks-at { opacity: .5; background-image: repeating-linear-gradient(135deg, rgba(220, 38, 38, .45) 0 3px, transparent 3px 7px) !important; }
+.ks-k.ks-at span { text-decoration: line-through; }
