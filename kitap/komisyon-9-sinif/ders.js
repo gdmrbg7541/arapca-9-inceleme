@@ -632,7 +632,7 @@ window.KITAP_DERS = {
       {"t":"cevap","ad":"Cevap anahtarı","res":"cevap/s081_e04_k.webp","sef":1,"kx1":33.2,"ky1":14.1,"kx2":91.4,"ky2":41.8,"zm":2},
       {"t":"eb","ad":"5. Dinlediğin diyaloğa uygun bir başlık koy","y":51,"x":4.5,"tur":"yaz","zm":6},
       {"t":"yakin","y1":47.6,"y2":65.4,"zm":6},
-      {"t":"eb","ad":"6. Önceki diyaloğu dinle, listedeki kelimelerle boşlukları d","y":69.4,"x":19.2,"yr":[15.8,66.8,92.8,71.2],"yd":14.51,"tur":"bosluk","dinle":1,"zm":12},
+      {"t":"eb","ad":"6. Önceki diyaloğu dinle, listedeki kelimelerle boşlukları d","y":80.7,"x":7.8,"yr":[15.8,66.8,92.8,71.2],"yd":14.51,"tur":"bosluk","dinle":1,"zm":12},
       {"t":"yakin","y1":65.4,"y2":95.1,"zm":12},
       {"t":"kaynak","k":91,"bas":"ile","zm":12},
       {"t":"cevap","ad":"Cevap anahtarı","res":"cevap/s081_e06.webp","kx1":9,"ky1":72.1,"kx2":87.6,"ky2":93.9,"zm":14}
