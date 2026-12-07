@@ -3,7 +3,7 @@
 window.KITAP_ICINDEKILER = {
   "surum": 1,
   "kitap": "komisyon-9-sinif",
-  "guncelleme": "2026-12-06",
+  "guncelleme": "2026-12-07",
   "konular": [
     { "ad": "Kitabın tanıtımı", "ar": "التَّوْضيحات", "s": 8 },
     { "ad": "1. Ders: Selamlaşma", "ar": "التَّحِيَّة", "s": 12 },
@@ -102,7 +102,7 @@ window.KITAP_ICINDEKILER = {
       { "b": 34.23, "s": 39.44, "el": 1, "x1": 48, "y1": 31.1, "x2": 87, "y2": 34.8, "sayfa": 117 }
     ],
     "https://kidefarapca.com/kidefarapca-materyal-9/9-sinif-2026-2027/ses/IHL9_S117_E9_SES074.mp3": [
-      { "b": 0, "s": 10.37, "ad": "Yönerge", "x1": 29.8, "y1": 70.8, "x2": 93.8, "y2": 74.3, "sayfa": 117 },
+      { "b": 0, "s": 10.37, "ad": "Yönerge", "el": 1, "x1": 29.8, "y1": 70.4, "x2": 93.8, "y2": 74.3, "sayfa": 117 },
       { "b": 10.37, "s": 14.1, "x1": 25.4, "y1": 75.8, "x2": 80.6, "y2": 84.5, "sayfa": 117 }
     ],
     "https://kidefarapca.com/kidefarapca-materyal-9/9-sinif-2026-2027/ses/IHL9_S122_E3_SES075.mp3": [
@@ -332,7 +332,7 @@ window.KITAP_ICINDEKILER = {
       { "b": 13.18, "s": 16.3, "x1": 12.9, "y1": 14.1, "x2": 42.5, "y2": 28, "sayfa": 14 }
     ],
     "https://kidefarapca.com/kidefarapca-materyal-9/9-sinif-2026-2027/ses/IHL9_S14_E4_SES006.mp3": [
-      { "b": 0, "s": 8.2, "ad": "Yönerge", "x1": 16.7, "y1": 31, "x2": 92.6, "y2": 34.5, "sayfa": 14 },
+      { "b": 0, "s": 8.2, "ad": "Yönerge", "el": 1, "x1": 16.5, "y1": 30.3, "x2": 92.4, "y2": 34.2, "sayfa": 14 },
       { "b": 8.2, "s": 14.8, "cb": 1, "ca": "bas", "x1": 9.3, "y1": 36.9, "x2": 81.4, "y2": 43.9, "sayfa": 14 },
       { "b": 14.8, "s": 19.75, "cb": 1, "ca": "bas", "x1": 9.3, "y1": 44.6, "x2": 81.4, "y2": 51.6, "sayfa": 14 },
       { "b": 19.75, "s": 24.26, "cb": 1, "ca": "bas", "x1": 9.3, "y1": 52.1, "x2": 81.4, "y2": 59.1, "sayfa": 14 },

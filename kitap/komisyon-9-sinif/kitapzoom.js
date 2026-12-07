@@ -7148,11 +7148,18 @@
     function dsCvIzMi(s, j, b) {                                       /* YAZI DEVASA: bu birim bir yazılış mı */
       try { var Q = dsCevapVeri(dsAdimlar(s)[j]), u = Q && dsCvBirimler(Q)[b], m = u && /^(\d+):/.exec(u.k); return !!(m && Q[+m[1]] && Q[+m[1]].t === 'iz'); } catch (e) { return false; }
     }
+    /* YAZI DEVASA: SESLİ YAZILIŞTA YOK (07.12.2026) — inceleme yorumu (s.14, 17, 19): «öne gelip sonra kendi satırına geçiyor … ya geri gitmesin hepsi görünsün ya da
+       hiç öne gelmesin». Yazılış bir sese bağlıysa (aynı etkinlikte, bu adımdan önce ses adımı var) dev yakınlaşma yapılmaz. */
+    function dsCvSesli(s, j) {
+      try { var L = dsAdimlar(s); for (var k = Math.min(j, L.length) - 1; k >= 0; k--) { var x = L[k]; if (!x) continue; if (x.t === 'kaynak') return true; if (x.t === 'eb') break; } } catch (e) { }
+      return false;
+    }
     function dsOdakBirim(s, j, b) {                                    /* açılan cevabın kutusu */
       try {
         var a = dsAdimlar(s)[j], Q = dsCevapVeri(a); if (!Q) return;
         var N = dsCvNoktalar(Q).filter(function (n) { return n.b === b; })[0], r = N && N.x && N.x[0]; if (!r) return;
         var y1 = r[1], y2 = r[1] + r[3]; N.x.forEach(function (q) { if (q) { y1 = Math.min(y1, q[1]); y2 = Math.max(y2, q[1] + q[3]); } });
+        if (dsCvIzMi(s, j, b) && dsCvSesli(s, j)) return;               /* sesli yazılış: görüntü bantta kalır */
         if (dsCvIzMi(s, j, b)) {                                        /* YAZI DEVASA (06.12.2026): sırası gelen kelime ekranı doldurur */
           var px = r[2] * 0.22, py = r[3] * 0.45;
           dsYakinlasHemen(s, { x1: Math.max(0, r[0] - px), x2: Math.min(100, r[0] + r[2] + px), y1: Math.max(0, y1 - py), y2: Math.min(100, y2 + py), ay: 1, dev: 1 }, true);
