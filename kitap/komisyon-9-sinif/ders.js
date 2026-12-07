@@ -50,7 +50,6 @@ window.KITAP_DERS = {
       {"t":"yakin","y1":7,"y2":56.3,"sn":12.44,"zm":0},
       {"t":"kaynak","k":15,"bas":"ile","zm":0},
       {"t":"dv","sn":6.51,"v":"dalga","sk":"daire","b":50,"alan":[{"x1":76.1,"y1":11.7,"x2":82.3,"y2":16.2},{"x1":52.1,"y1":11.9,"x2":58.3,"y2":16,"m":"carpi"},{"x1":28.4,"y1":11.7,"x2":34.6,"y2":16.1,"m":"carpi"}],"zm":5.93},
-      {"t":"dv","mv":"tik","v":"dalga","ce":"gec","sk":"daire","b":50,"alan":[],"zm":5.98},
       {"t":"dv","sn":4.88,"v":"dalga","sk":"daire","b":50,"alan":[{"x1":76.1,"y1":27.8,"x2":82.3,"y2":32.1,"m":"tik"},{"x1":52.3,"y1":26.9,"x2":58.1,"y2":31.3,"m":"carpi"},{"x1":28.6,"y1":27,"x2":34.4,"y2":31.2,"m":"carpi"}],"zm":12.44},
       {"t":"dv","sn":4.49,"v":"dalga","sk":"daire","b":50,"alan":[{"x1":51.1,"y1":41.4,"x2":59.1,"y2":46.4,"m":"tik"},{"x1":28.3,"y1":41.5,"x2":35.3,"y2":46.5,"m":"carpi"},{"x1":75.2,"y1":41.6,"x2":83.1,"y2":46.6,"m":"carpi"}],"zm":17.33},
       {"t":"eb","ad":"1. (Telaffuz) Dinle, duyduğun kısa harekelerin noktalarını birleştir, sonra harfleri oku","y":63.9,"x":4.5,"tur":"dintik","dinle":1,"zm":27.12},
@@ -810,8 +809,8 @@ window.KITAP_DERS = {
       {"t":"kaynak","k":110,"bas":"ile","zm":0},
       {"t":"eb","ad":"2. Resme bak, gördüğünü basit kelimelerle söyle","y":50.6,"x":4.5,"tur":"yaz","zm":23},
       {"t":"yakin","y1":47.2,"y2":71.6,"zm":23},
-      {"t":"eb","ad":"3. Paragrafı dinle, içeriğine dikkat et","y":75,"x":4.5,"tur":"cevapsiz","dinle":1,"zm":29},
-      {"t":"yakin","y1":71.6,"y2":95.1,"zm":29},
+      {"t":"eb","ad":"3. Paragrafı dinle, içeriğine dikkat et","y":75,"x":4.5,"yr":[48.3,73.4,92.6,77.7],"tur":"cevapsiz","dinle":1,"zm":29},
+      {"t":"yakin","y1":72.3,"y2":95.1,"zm":29},
       {"t":"kaynak","k":109,"bas":"ile","zm":29},
       {"t":"kaynak","k":111,"zm":89.14}
     ],
@@ -830,7 +829,7 @@ window.KITAP_DERS = {
     "102": [
       {"t":"eb","ad":"7. Cümleleri dinle, uygun resimleri seç","y":8.7,"x":4.5,"tur":"sec","dinle":1,"zm":0},
       {"t":"kaynak","k":112,"bas":"ile","zm":0},
-      {"t":"cevap","ad":"Cevap anahtarı","res":"cevap/s102_e07_k.webp","sef":1,"kx1":14.3,"ky1":21.1,"kx2":84.4,"ky2":91,"zm":45.54}
+      {"t":"cevap","ad":"Cevap anahtarı","res":"cevap/s102_e07_k.webp","sef":1,"kx1":6.9,"ky1":21.1,"kx2":88.1,"ky2":91,"zm":45.54}
     ],
     "103": [
       {"t":"eb","ad":"8. Kelimeleri uygun yerlerine yerleştir","y":8.7,"x":4.5,"yr":[30.7,7.2,93.5,11.1],"tur":"tablo","zm":0},

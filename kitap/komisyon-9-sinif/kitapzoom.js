@@ -4605,7 +4605,7 @@
       f: '<path d="M2.6 6.6 L7.4 3.4"/>',
       k: '<path d="M2.6 6.6 L7.4 3.4"/>',
       s: '<circle cx="5" cy="5" r="2.1" fill="none"/>',
-      d: '<text x="5.2" y="6.9" text-anchor="middle" font-size="11">و</text>',
+      d: '<g transform="translate(0.654 13.07) scale(0.056)"><path class="hrk-d" d="M126.8 -107.8 102.8 -124.0Q66.8 -80.2 43.7 -80.2Q37.7 -80.2 26.0 -84.1Q41.3 -92.8 57.2 -104.3Q73.1 -115.9 89.9 -130.6Q71.6 -144.4 71.6 -157.6Q71.6 -166.9 74.9 -176.2Q78.2 -185.5 85.1 -195.1Q94.1 -208.0 106.4 -208.0Q126.8 -208.0 126.8 -181.6Q126.8 -167.8 117.5 -146.5Q119.9 -145.0 122.8 -142.9Q125.6 -140.8 129.2 -138.1ZM108.2 -164.5Q108.2 -171.4 103.2 -176.8Q98.3 -182.2 92.3 -182.2Q86.9 -182.2 86.9 -176.8Q86.9 -167.2 106.4 -154.0Q108.2 -160.3 108.2 -164.5Z"/></g>',   /* ÖTRE VAV GİBİ GÖRÜNMESİN (07.12.2026): Arakom ötre glifi (eskiden «و» harfi) */
       'ş': '<text x="5" y="7.4" text-anchor="middle" font-size="9">ّ</text>'
     };
     function dsCvHareke(r, h, b) {
@@ -6658,7 +6658,7 @@
         if (b2.classList.contains('calan')) return;                    /* kitabın sesi zaten çalıyor: düğme aç / kapa, basılmaz */
         if (a.kis || a.kc || dsKcIsaretli(k)) {                        /* KISIM İLERİ: «kis» — yalnız ilk kısım, sonra ileriyle · KISIM BEKLE: işaretli kısım varsa da */
           var Kk = (kok.KITAP_VERI || {}).kaynak || [], yk = Kk[+k] && Kk[+k].yol;
-          if (yk && ksKisimlar(yk).length) { dsKcKur(s, a, yk); dsKisimCal({ src: yk, i: 0, s: s }); return; }   /* KISIM CEVAP */
+          if (yk && ksKisimlar(yk).length) { dsKcKur(s, a, yk); dsKcBastan(s); dsKisimCal({ src: yk, i: 0, s: s }); return; }   /* KISIM CEVAP · YENİDEN ÇÖZÜM BAŞTAN (07.12.2026) */
         }
         try { b2.click(); } catch (e) { }
       }, 380);
@@ -6671,6 +6671,17 @@
        yapıldıktan sonra diğer kısma geçme özelliği ekleyelim". «kc»li kaynak adımı: kısım biter → o kısmın cevapları
        açılana dek bekle → sıradaki kısım. Cevabı olmayan kısımdan sonra hemen sıradaki. */
     var DS_KC = null;
+    /* YENİDEN ÇÖZÜM BAŞTAN (07.12.2026) — inceleme yorumu (s.102): «etkinliği üst üste çözümledim … cevaba tıklamadan sonraki kısmı yaklaştırıyor». «Cevap bekle»li
+       etkinliğin sesi baştan başlarken önceki denemenin cevapları silinir; yoksa işaretli satırlarda beklemeden geçiyordu. */
+    function dsKcBastan(s) {
+      try {
+        if (!DS_KC || !DS_KC.isr || !(DS_KC.j >= 0)) return;
+        var k = s + ':' + DS_KC.j, K = dsKlOku();
+        if (!(K[k] || (DS_CVA[k] && DS_CVA[k].length))) return;
+        dsKlSil(s, [DS_KC.j]); DS_CVA[k] = [];
+        var y = kkYuz(s), o = y && y.querySelector('.ds-cevap.ds-vek[data-ds="' + DS_KC.j + '"]'); if (o && o.parentNode) o.parentNode.removeChild(o);
+      } catch (e) { }
+    }
     function dsKcKur(s, a, yol) {
       DS_KC = null; var isr = ksKisimlar(yol).some(function (p) { return !!p.cb || !!p.ca; });   /* KISIM BEKLE: işaretli kısımlar */
       if (!a || (!a.kc && !isr)) return;

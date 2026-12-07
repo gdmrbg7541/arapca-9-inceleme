@@ -2181,3 +2181,9 @@ html.ds-ders .ds-ebd > .ds-yon.zgizli { display: none; }
 .ds-vek .ds-ciz.cv-yaz.cv-yerine { animation: dsCvYerine 1s cubic-bezier(.4, 0, .3, 1) both; }
 .ds-vek .ds-ciz.cv-yaz.cv-yerine b { animation: none; }
 @keyframes dsCvYerine { from { clip-path: inset(-20% -2% -20% 100%); } to { clip-path: inset(-20% -2% -20% -2%); } }
+
+/* ÖTRE VAV GİBİ GÖRÜNMESİN (07.12.2026) — ötre: dolgulu glif (çizgi gibi çizilmez, belirir) */
+.ds-vek .cv-hrk path.hrk-d { fill: #D3121A; stroke: #D3121A; stroke-width: 4; stroke-linejoin: round; }
+.ds-vek .ds-ciz svg path.hrk-d { stroke-dasharray: none; animation: hrkDGel .45s ease-out both; }
+@keyframes hrkDGel { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .ds-vek .ds-ciz svg path.hrk-d { animation: none; } }
