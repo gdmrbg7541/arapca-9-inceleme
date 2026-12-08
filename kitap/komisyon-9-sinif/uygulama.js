@@ -205,7 +205,8 @@
     var k = K.kaynak[i];
     olay((K.olay || 'kitap6') + '_kaynak', { kaynak_turu: k.tur, kaynak_adi: k.ad, kitap_sayfasi: k.s });
     if (k.tur === 'ses') return sesCal(i);
-    if (k.tur === 'video' || k.tur === 'sarki') {
+    var sayfaMi = /\.html?(\?|#|$)/i.test(k.yol || '');          /* ÜNİTE ŞARKISI (08.12.2026): sözlü şarkı sayfası etkinlik penceresinde */
+    if ((k.tur === 'video' || k.tur === 'sarki') && !sayfaMi) {
       panelAc('#pVideo');
       $('#videoRozet').textContent = TUR_AD[k.tur];
       $('#videoBaslik').textContent = k.ad + ' · s. ' + k.s;
@@ -220,8 +221,9 @@
       sesDurdur();
       return;
     }
-    if (k.tur === 'etkinlik') {
+    if (k.tur === 'etkinlik' || (k.tur === 'sarki' && sayfaMi)) {
       panelAc('#pEtkinlik');
+      var rz = $('#pEtkinlik .rozet'); if (rz) rz.textContent = TUR_AD[k.tur] || 'Etkinlik';   /* şarkıda rozet «Şarkı» */
       $('#etkinlikBaslik').textContent = k.ad + ' · s. ' + k.s;
       $('#etkinlikYeni').href = k.yol;
       yukleniyorGoster('#pEtkinlik', 'Etkinlik açılıyor…');
