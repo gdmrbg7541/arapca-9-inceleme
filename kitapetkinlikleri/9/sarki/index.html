@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ünite Şarkısı</title>
+<!-- ÜNİTE ŞARKISI (08.12.2026) — öğretmen: «ünite şarkısı qr kodu tıklayınca video gibi açılıyor ama sadece ses var, html şarkı
+     sözlerinin olduğu içerik açılmıyor, sayfa 79». Kitaptaki karekod EBA'da sözlü şarkı sayfasını açıyor (Etkileşimli Kitap);
+     flipbook ise yalnız mp3'ü video panelinde açıyordu. Bu sayfa aynı sözleri ve satır zamanlarını kitabın görünümüyle gösterir:
+     çalan satır yanar, satıra dokununca şarkı oradan sürer. Tek dosya; #u=1..4 ünite. -->
+<link rel="stylesheet" href="../../../arakom.css">
+<style>
+  :root { --ink:#122040; --ink2:#2A3C63; --muted:#6C7794; --line:#E2E7F0; --paper:#FFFDF8; --gold:#E3A02A; --teal:#17817E; --zemin:#EEF1F5; }
+  * { box-sizing:border-box; }
+  html, body { height:100%; margin:0; }
+  body { font-family:'Arakom', sans-serif; background:var(--zemin); color:var(--ink); display:flex; flex-direction:column; -webkit-user-select:none; user-select:none; }
+  b, strong, h1 { font-weight:normal; }
+  header { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:14px 22px; background:#fff; border-bottom:1px solid var(--line); }
+  h1 { margin:0; font-size:clamp(26px, 4vw, 40px); color:var(--ink); }
+  .rozet { font-size:clamp(14px, 1.8vw, 18px); color:var(--teal); background:#E8F4F3; border-radius:999px; padding:6px 14px; white-space:nowrap; }
+  main { flex:1; overflow-y:auto; padding:26px 18px 30px; scroll-behavior:smooth; }
+  .satir { display:block; width:100%; max-width:980px; margin:0 auto 12px; padding:14px 22px; border:2px solid transparent; border-radius:18px;
+           background:var(--paper); font:inherit; color:var(--ink2); font-size:clamp(24px, 3.4vw, 40px); line-height:1.7; text-align:center;
+           cursor:pointer; transition:background .25s, color .25s, border-color .25s, transform .25s; }
+  .satir:hover { border-color:var(--line); }
+  .satir.yanan { background:#FFF4DC; border-color:var(--gold); color:var(--ink); transform:scale(1.02); }
+  .satir.gecti { color:var(--muted); }
+  footer { background:#fff; border-top:1px solid var(--line); padding:12px 22px 16px; direction:ltr; }
+  .cubuk { position:relative; height:12px; border-radius:6px; background:var(--line); cursor:pointer; touch-action:none; }
+  .dolu { position:absolute; inset:0 auto 0 0; width:0; border-radius:6px; background:var(--teal); }
+  .tut { position:absolute; top:50%; width:22px; height:22px; margin:-11px 0 0 -11px; border-radius:50%; background:#fff; border:3px solid var(--teal); left:0; }
+  .alt { display:flex; align-items:center; gap:14px; margin-top:10px; font-family:system-ui, sans-serif; }
+  .zaman { color:var(--muted); font-size:16px; min-width:110px; font-variant-numeric:tabular-nums; }
+  .bos { flex:1; }
+  button.d { width:54px; height:54px; border-radius:50%; border:1px solid var(--line); background:#fff; color:var(--ink); display:grid; place-items:center; cursor:pointer; padding:0; }
+  button.d svg { width:26px; height:26px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+  button.d.ana { width:66px; height:66px; background:var(--teal); border-color:var(--teal); color:#fff; }
+  button.d.ana svg { fill:currentColor; stroke:none; width:30px; height:30px; }
+  button.d.acik { background:#E8F4F3; border-color:var(--teal); color:var(--teal); }
+  button.hiz { width:auto; min-width:64px; padding:0 14px; border-radius:27px; font:16px system-ui, sans-serif; }
+</style>
+</head>
+<body>
+<header><h1 id="baslik"></h1><span class="rozet" id="rozet"></span></header>
+<main id="sozler"></main>
+<footer>
+  <div class="cubuk" id="cubuk" role="slider" aria-label="Şarkının yeri"><div class="dolu" id="dolu"></div><div class="tut" id="tut"></div></div>
+  <div class="alt">
+    <span class="zaman" id="zaman">0:00 / 0:00</span>
+    <span class="bos"></span>
+    <button type="button" class="d" id="basa" title="Başa dön" aria-label="Başa dön"><svg viewBox="0 0 24 24"><path d="M5 5v14"/><path d="M19 6l-10 6 10 6z"/></svg></button>
+    <button type="button" class="d ana" id="cal" title="Çal / durdur" aria-label="Çal"><svg viewBox="0 0 24 24" id="calIk"><path d="M8 5v14l11-7z"/></svg></button>
+    <button type="button" class="d" id="dongu" title="Tekrarla" aria-label="Tekrarla" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></svg></button>
+    <button type="button" class="d hiz" id="hiz" title="Hız" aria-label="Hız">1×</button>
+    <span class="bos"></span>
+    <span class="zaman"></span>
+  </div>
+</footer>
+<audio id="ses" preload="auto"></audio>
+<script>
+(function () {
+  var MAT = 'https://kidefarapca.com/kidefarapca-materyal-9/9-sinif-2026-2027/sarki/';
+  /* sözler ve satır başlangıçları (sn): EBA'daki ünite şarkısı sayfalarından (karekodlar s.11, 79, 121, 167) */
+  var S = {
+    1: { r: 'الصَّفُّ: ٩ - الوَحْدَةُ: ١', b: 'هَيّا نَتَعارَفْ', z: [0, 6, 11, 17, 23, 28, 34, 41, 48], s: [
+      'هَيّا نَتَعارَفْ يا طُلّاب وَنَبْدَأْ مَعًا بِالسَّلام', 'هَيّا اِسْتَمِعْ وَأَجِبْ نَتَعَلَّمُ أَجْمَل كَلام', 'السَّلامُ عَلَيْكُم وَعَلَيْكُم السَّلام',
+      'أَهْلًا وَسَهْلًا يا طُلّاب أَهْلًا بِكَ يا أُسْتَاذ', 'صَباح الخَيْر صَباح النّور', 'مَساء الخَيْر مَساء النّور',
+      'مَرْحَبًا مَرْحَبًا يا أَصْدِقاء مَرْحَبًا بِك يا أُسْتاذ', 'كَيْف حالُك يا طالِب؟ أَنا بِخَيْر، الحَمْد لِله', 'إِلى اللِّقاء إِلى اللِّقاء مَع السَّلامَة، في أَمان الله'] },
+    2: { r: 'الصَّفُّ: ٩ - الوَحْدَةُ: ٢', b: 'أَنَا في المَدْرَسَة', z: [7, 15, 22, 30, 41, 50, 60], s: [
+      'في كُلّ صَباح في المَدْرَسَة أَرى الأَصْدِقاء وَالمُعَلِّمَة', 'أَكْتُبُ الدَّرْس مِن السَّبّورَة وَأَقْرَأُ الكُتُب في المَكْتَبَة',
+      'أُصَلّي الظُّهْر في المَسْجِد وَأَلْعَبُ في الحَديقَة بِسُرور', 'وَأَعْمَلُ في المُخْتَبَر دائِمًا فَالجَهْل ظَلام وَالعِلْم نور',
+      'دَفاتِري وَكُتُبي وَأَقْلامي وَمُعَلِّمي هُو الأَغْلى عِنْدِي', 'مَدْرَسَتِي الأَجْمَل في عَيْني فَالْمَدْرَسَة مِفْتاح النَّجاح',
+      'مَدْرَسَتِي مِفْتاح النَّجاح الْمَدْرَسَة مِفْتاح النَّجاح'] },
+    3: { r: 'الصَّفُّ: ٩ - الوَحْدَةُ: ٣', b: 'أَنا في البَيْت', z: [5, 10, 15, 21, 26, 32, 37, 42], s: [
+      'أَعيشُ مَع أُسْرَتي أَبي وَأُمّي وَأَخي', 'هُنا بَيْتي وَغُرْفَتي فيها كُلّ سَعادَتي', 'أَبي طَبيب مُجِدّ أُمّي مُدَرِّسَة رائِعَة',
+      'أَخي طَبّاخ ماهِر يَعْمَلُ في المَطْعَم', 'أُساعِدُ أُمّي وَأَبي في المَطْبَخ وَالصّالَة', 'أُنَظِّفُ غُرْفَتي أُرَتِّبُ مَكْتَبَتي',
+      'أَحْتَرِمُ مُعَلِّمي أُحِبُّ مَدْرَسَتي', 'أُسْرَتي يا أُسْرَتي أَنْتِ سِرّ سَعادَتي'] },
+    4: { r: 'الصَّفُّ: ٩ - الوَحْدَةُ: ٤', b: 'يَوْم مِنْ حَياتي', z: [5, 16, 27, 36, 45, 56], s: [
+      'اِسْتَيْقَظْتُ مُبَكِّرًا في الأَمْس في السّاعَة السّادِسَة وَالنِّصْف', 'تَوَضَّأْتُ وَصَلَّيْتُ الفَجْر وَتَناوَلْتُ الزَّيْتون مَع الخُبْز',
+      'لَبِسْتُ المِعْطَف وَالجَوْرَب وَخَرَجْتُ سَريعًا مِن البَيْت', 'رَكِبْتُ الحافِلَة مِن المَوْقِف دَخَلْتُ المَدْرَسَة في الوَقْت',
+      'وَرَجَعْتُ إِلى البَيْت ظُهْرًا وَأَكَلْتُ الدَّجاج مَع الأُرْز', 'ذاكَرْتُ دُروسي مَع أُخْتي وَنِمْتُ في التّاسِعَة وَالنِّصْف'] }
+  };
+  /* ünite: #u=2 (yerel dosyada da sağlam; Safari file:// sorgu dizesine güvenilmez) ya da ?u=2 */
+  var um = /[#?&]u=(\d)/.exec(location.hash + '&' + location.search), u = um ? +um[1] : 1; if (!S[u]) u = 1;
+  var D = S[u], $ = function (id) { return document.getElementById(id); };
+  var ses = $('ses'), sozler = $('sozler'), son = -2;
+  document.title = u + '. Ünite Şarkısı';
+  $('baslik').textContent = D.b; $('rozet').textContent = D.r;
+  ses.src = MAT + 'unite_' + u + '_sarki.mp3';
+  D.s.forEach(function (t, i) {
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'satir'; b.textContent = t;
+    b.addEventListener('click', function () { ses.currentTime = D.z[i] + 0.01; if (ses.paused) cal(); guncelle(); });
+    sozler.appendChild(b);
+  });
+  var R = [].slice.call(sozler.children);
+  function dk(s) { s = Math.max(0, Math.floor(s || 0)); return Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); }
+  function satirNo(t) { var k = -1; for (var i = 0; i < D.z.length; i++) if (t >= D.z[i]) k = i; return k; }
+  function guncelle() {
+    var t = ses.currentTime || 0, d = ses.duration || 0, o = d ? t / d * 100 : 0;
+    $('dolu').style.width = o + '%'; $('tut').style.left = o + '%';
+    $('zaman').textContent = dk(t) + ' / ' + dk(d);
+    var k = satirNo(t);
+    if (k !== son) {
+      son = k;
+      R.forEach(function (r, i) { r.classList.toggle('yanan', i === k); r.classList.toggle('gecti', k >= 0 && i < k); });
+      if (k >= 0) R[k].scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  }
+  var IK_CAL = '<path d="M8 5v14l11-7z"/>', IK_DUR = '<path d="M6 5h4v14H6zM14 5h4v14h-4z"/>';
+  function cal() { var p = ses.play(); if (p && p.catch) p.catch(function () { }); }
+  ses.addEventListener('play', function () { $('calIk').innerHTML = IK_DUR; $('cal').setAttribute('aria-label', 'Durdur'); });
+  ses.addEventListener('pause', function () { $('calIk').innerHTML = IK_CAL; $('cal').setAttribute('aria-label', 'Çal'); });
+  ses.addEventListener('timeupdate', guncelle); ses.addEventListener('loadedmetadata', guncelle); ses.addEventListener('seeked', guncelle);
+  ses.addEventListener('ended', function () { son = -2; guncelle(); });
+  $('cal').addEventListener('click', function () { if (ses.paused) cal(); else ses.pause(); });
+  $('basa').addEventListener('click', function () { ses.currentTime = 0; guncelle(); });
+  $('dongu').addEventListener('click', function () { ses.loop = !ses.loop; this.classList.toggle('acik', ses.loop); this.setAttribute('aria-pressed', ses.loop ? 'true' : 'false'); });
+  var HIZ = [1, 0.75, 1.25], hi = 0;
+  $('hiz').addEventListener('click', function () { hi = (hi + 1) % HIZ.length; ses.playbackRate = HIZ[hi]; this.textContent = String(HIZ[hi]).replace('.', ',') + '×'; });
+  var cub = $('cubuk');
+  function yerAl(e) { var r = cub.getBoundingClientRect(), x = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)); if (ses.duration) { ses.currentTime = x * ses.duration; guncelle(); } }
+  cub.addEventListener('pointerdown', function (e) { cub.setPointerCapture(e.pointerId); yerAl(e); });
+  cub.addEventListener('pointermove', function (e) { if (cub.hasPointerCapture(e.pointerId)) yerAl(e); });
+  document.addEventListener('keydown', function (e) { if (e.key === ' ') { e.preventDefault(); $('cal').click(); } });
+  guncelle(); cal();
+})();
+</script>
+</body>
+</html>
