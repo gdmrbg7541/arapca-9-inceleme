@@ -1031,9 +1031,11 @@ window.KITAP_DERS = {
       {"t":"eb","ad":"1. Cümleleri dinle, tekrar et, resimlerle anlamların","y":15.2,"x":4.5,"tur":"cevapsiz","dinle":1,"zm":0},
       {"t":"yakin","y1":11.8,"y2":56,"zm":0},
       {"t":"kaynak","k":128,"bas":"ile","zm":0},
-      {"t":"eb","ad":"2. Cümleleri dinle, resimlerle anlamlarını düşün","y":59.4,"x":4.5,"tur":"cevapsiz","dinle":1,"zm":36.33},
-      {"t":"yakin","y1":56,"y2":95.1,"zm":36.33},
-      {"t":"kaynak","k":129,"bas":"ile","zm":36.33}
+      {"t":"kaynak","k":130,"zm":34.33},
+      {"t":"eb","ad":"2. Cümleleri dinle, resimlerle anlamlarını düşün","y":59.4,"x":4.5,"tur":"cevapsiz","dinle":1,"zm":52.83},
+      {"t":"yakin","y1":56,"y2":95.1,"zm":52.83},
+      {"t":"kaynak","k":129,"bas":"ile","zm":52.83},
+      {"t":"kaynak","k":131,"zm":81.93}
     ],
     "127": [
       {"t":"eb","ad":"3. Kelimeleri dinle, tekrar et, resimlerle farkı fark et","y":8.7,"x":4.5,"tur":"cevapsiz","dinle":1,"zm":0},
@@ -1075,7 +1077,8 @@ window.KITAP_DERS = {
       {"t":"cevap","ad":"Cevap anahtarı","res":"cevap/s131_e03.webp","kx1":34.5,"ky1":12,"kx2":58.5,"ky2":24.9,"zm":2},
       {"t":"eb","ad":"4. Cümleleri oku, meslek adının altını çiz","y":41.9,"x":4.5,"tur":"sec","zm":6},
       {"t":"yakin","y1":38.5,"y2":68.8,"zm":6},
-      {"t":"yakin","y1":64.8,"y2":95.1,"zm":0}
+      {"t":"yakin","y1":64.8,"y2":95.1,"zm":0},
+      {"t":"cevap","ad":"Cevap anahtarı","kx1":15,"ky1":52,"kx2":86,"ky2":95,"cv":[{"t":"pick","x":[[67.6,58.4,6.6,2.8],[29.3,58.1,7.3,2.8],[69.5,74.2,7.0,2.6],[31.4,74.1,7.7,2.8],[68.0,90.5,8.6,2.6],[30.3,90.8,9.4,2.6]],"ok":[0,1,2,3,4,5],"m":"alt"}],"zm":8}
     ],
     "132": [
       {"t":"eb","ad":"5. Resmin numarasını uygun cümlenin önüne yaz","y":8.7,"x":4.5,"tur":"eslestir","zm":0},
@@ -1226,11 +1229,12 @@ window.KITAP_DERS = {
     "147": [
       {"t":"eb","ad":"4. Dinlediğin diyalogda geçen resimleri seç","y":8.7,"x":4.5,"tur":"sec","dinle":1,"zm":0},
       {"t":"yakin","y1":5.4,"y2":49,"zm":0},
-      {"t":"cevap","ad":"Cevap anahtarı","res":"cevap/s147_e04_k.webp","sef":1,"kx1":16.1,"ky1":13.3,"kx2":91.8,"ky2":47,"zm":2},
-      {"t":"eb","ad":"5. Cümleleri dinle, uygun resmi seç","y":52.3,"x":4.5,"tur":"sec","dinle":1,"zm":6},
-      {"t":"yakin","y1":49,"y2":95.1,"zm":6},
-      {"t":"kaynak","k":151,"bas":"ile","zm":6},
-      {"t":"cevap","ad":"Cevap anahtarı","res":"cevap/s147_e05_k.webp","sef":1,"kx1":34.1,"ky1":61.4,"kx2":85.6,"ky2":93.4,"zm":47.96}
+      {"t":"kaynak","k":148,"bas":"ile","zm":0},
+      {"t":"cevap","ad":"Cevap anahtarı","res":"cevap/s147_e04_k.webp","sef":1,"kx1":16.1,"ky1":13.3,"kx2":91.8,"ky2":47,"zm":56},
+      {"t":"eb","ad":"5. Cümleleri dinle, uygun resmi seç","y":52.3,"x":4.5,"tur":"sec","dinle":1,"zm":60},
+      {"t":"yakin","y1":49,"y2":95.1,"zm":60},
+      {"t":"kaynak","k":151,"bas":"ile","zm":60},
+      {"t":"cevap","ad":"Cevap anahtarı","res":"cevap/s147_e05_k.webp","sef":1,"kx1":34.1,"ky1":61.4,"kx2":85.6,"ky2":93.4,"zm":101.96}
     ],
     "148": [
       {"t":"eb","ad":"6. Sesleri dinle, resme uygun sesi seç","y":8.7,"x":4.5,"tur":"sec","dinle":1,"zm":0},
@@ -1370,6 +1374,8 @@ window.KITAP_DERS = {
     ],
     "163": [
       {"t":"eb","ad":"4. Resimlerden yararlanarak soruları cevapla","y":8.4,"x":4.5,"tur":"yaz","zm":0},
+      {"t":"yakin","y1":5,"y2":52,"zm":0},
+      {"t":"yakin","y1":48,"y2":95.1,"zm":0},
       {"t":"cevap","ad":"Cevap anahtarı","res":"cevap/s163_e04.webp","kx1":14.9,"ky1":11.7,"kx2":78.1,"ky2":55.7,"zm":2}
     ],
     "164": [

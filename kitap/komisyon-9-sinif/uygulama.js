@@ -201,7 +201,7 @@
   var calanK = null;
   /* Analytics olayı: hangi ses/etkinlik/video açıldı (gtag yoksa sessizce geçer) */
   function olay(ad, veri) { try { if (window.gtag) window.gtag('event', ad, veri); } catch (e) {} }
-  function basitYerel(k) { try { return !!(k && k.tur === 'eba' && k.yerel && window.KitapBasit && window.KitapBasit()); } catch (e) { return false; } }
+  function basitYerel(k) { return !!(k && k.tur === 'eba' && k.yerel); }   /* EBA'YA HİÇ GİTMEDEN (10.12.2026): kopyası varsa her modda kitabın içinden */
   function ac(i) {
     var k = K.kaynak[i];
     if (basitYerel(k)) k = { tur: 'etkinlik', ad: k.ad, s: k.s, no: k.no, yol: k.yerel };   /* BASİT MOD · EBA'YA GİTMEDEN (09.12.2026): kitabın içindeki kopya */
@@ -319,7 +319,7 @@
       ? '<a class="gizle-kucuk" href="' + k.yol + '" download title="Bilgisayara indir">İndir</a>' : '';
     return '<div class="ksatir"><span class="ik i-' + k.tur + '">' + SVG[k.tur] + '</span>' +
       '<span class="ad">' + k.ad + (k.s ? '<small>Kitap sayfası ' + k.s + '</small>' : '') + '</span>' +
-      '<span class="dgm"><button data-ac="' + i + '">' + (k.tur === 'ses' ? 'Dinle' : (k.tur === 'eba' ? 'EBA’da aç' : 'Aç')) + '</button>' +
+      '<span class="dgm"><button data-ac="' + i + '">' + (k.tur === 'ses' ? 'Dinle' : (k.tur === 'eba' && !k.yerel ? 'EBA’da aç' : 'Aç')) + '</button>' +
       (k.s ? '<button data-sayfa="' + k.s + '" class="gizle-kucuk">Sayfaya git</button>' : '') + indir + '</span></div>';
   }
   function kaynakKur() {

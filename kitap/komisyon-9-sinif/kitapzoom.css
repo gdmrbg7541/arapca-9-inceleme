@@ -2196,3 +2196,10 @@ html.ds-ders .ds-ebd > .ds-yon.zgizli { display: none; }
 /* EK KUTUDA TİK (09.12.2026): resimdeki kutunun köşesinde beyaz zeminli yeşil ✓ (kitabın cevap rengi boyamaz) */
 .ds-vek .cv-ektik { background: #fff; border: .25cqw solid #1E8E3E; border-radius: 50%; box-shadow: 0 .2cqw .6cqw rgba(0,0,0,.18); }
 .ds-vek .cv-ektik svg, .ds-vek.ds-rk .cv-ektik svg { stroke: #1E8E3E !important; }
+/* ALTI ÇİZİLİR (09.12.2026): «m»: alt — kelimenin altına sağdan sola çizgi */
+.ds-vek .cv-alt { color: #D3121A; }
+.ds-vek.ds-rk:not(.ds-rkv) .cv-alt { color: var(--rk); }
+.ds-vek .cv-alt::before { content: ''; position: absolute; left: 0; right: 0; bottom: -.15cqw; height: .32cqw; min-height: 2px; background: currentColor; border-radius: .2cqw; transform-origin: right center; }
+.ds-vek .ds-ciz.cv-alt::before { animation: dsCvAltCiz .45s ease-out both; }
+@keyframes dsCvAltCiz { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@media (prefers-reduced-motion: reduce) { .ds-vek .ds-ciz.cv-alt::before { animation: none !important; } }
