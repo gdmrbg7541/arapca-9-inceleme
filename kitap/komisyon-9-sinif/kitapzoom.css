@@ -2205,7 +2205,9 @@ html.ds-ders .ds-ebd > .ds-yon.zgizli { display: none; }
 @media (prefers-reduced-motion: reduce) { .ds-vek .ds-ciz.cv-alt::before { animation: none !important; } }
 /* KELİME RENKLE DOLAR (10.12.2026): okunan kelime sağdan sola teal dolar (şarkılardaki gibi) */
 .yuz > .ks-kk { position: absolute; inset: 0; pointer-events: none; z-index: 15; }   /* KARAOKE TUVAL: karışım yok */
-.yuz > .ks-kk > i { position: absolute; display: block; clip-path: inset(-25% 0 -25% 100%); }
+.yuz > .ks-kk > i { position: absolute; display: block; --kd: -6%;   /* KARAOKE AKIŞ: sağdan sola yumuşak kenarla dolar */
+  -webkit-mask-image: linear-gradient(to left, #000 calc(var(--kd) - 6%), transparent calc(var(--kd) + 6%));
+  mask-image: linear-gradient(to left, #000 calc(var(--kd) - 6%), transparent calc(var(--kd) + 6%)); }
 .yuz > .ks-kk > i > canvas { display: block; width: 100%; height: 100%; }
 .yuz > .ks-kk > i > svg { display: block; width: 100%; height: 100%; overflow: visible; }
 .yuz > .ks-kk > i.ks-kk-simdi { filter: none; }

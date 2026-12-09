@@ -9409,7 +9409,7 @@
     function ksKaraokeSil(K) { if (K.kkEl && K.kkEl.parentNode) K.kkEl.parentNode.removeChild(K.kkEl); K.kkEl = null; K.kkImza = ''; }
     function ksKaraoke(K, P, t, vj) {
       var p = vj >= 0 ? P[vj] : null, s = p ? +p.sayfa : 0, L = [];
-      if (s) P.forEach(function (q) { if (q && +q.sayfa === s && Array.isArray(q.kk)) L = L.concat(q.kk.filter(function (w) { return Array.isArray(w) && w.length >= 6; })); });
+      if (s) P.forEach(function (q) { if (q && +q.sayfa === s && Array.isArray(q.kk)) q.kk.forEach(function (w) { if (Array.isArray(w) && w.length >= 6) L.push(w.slice(0, 6).concat([+q.b, +q.s])); }); });   /* KARAOKE AKIŞ: kısmın başı / sonu */
       var y = L.length ? kkYuz(s) : null, im = y && y.querySelector('img'), src = im && (im.currentSrc || im.src);
       if (!src) { ksKaraokeSil(K); return; }
       var imza = s + '|' + L.length + '|' + src;
@@ -9434,8 +9434,8 @@
       }
       var E = K.kkEl.children;
       for (var n = 0; n < L.length && n < E.length; n++) {
-        var w = L[n], o = t <= w[4] || t >= w[5] ? 0 : (t - w[4]) / Math.max(0.05, w[5] - w[4]), v = (100 - o * 100).toFixed(1) + '%';
-        if (E[n]._o !== v) { E[n]._o = v; E[n].style.clipPath = 'inset(-25% 0 -25% ' + v + ')'; E[n].classList.toggle('ks-kk-simdi', o > 0 && o < 1); }
+        var w = L[n], o = t < w[6] || t >= w[7] || t <= w[4] ? 0 : t >= w[5] ? 1 : (t - w[4]) / Math.max(0.05, w[5] - w[4]), v = (o * 112 - 6).toFixed(1) + '%';   /* KARAOKE AKIŞ: cümle bitene dek dolu */
+        if (E[n]._o !== v) { E[n]._o = v; E[n].style.setProperty('--kd', v); E[n].classList.toggle('ks-kk-simdi', o > 0 && o < 1); }
       }
     }
     function ksVurguSil(K) {
