@@ -9029,6 +9029,7 @@
           if (p.vy) o.vy = 1;                                             /* KISIM VURGU SEÇ (11.11.2026) */
           if (p.tk) o.tk = 1;                                             /* METİN TAKİBİ (06.12.2026): kelime kelime — altı çizgili */
           if (Array.isArray(p.hk) && p.hk.length === 4 && +p.hk[2] > +p.hk[0] && +p.hk[3] > +p.hk[1]) o.hk = p.hk.map(Number);   /* HIZ KUTUSU TEZGÂHTA (06.12.2026): hız çubuğunun yeri */
+          if (Array.isArray(p.kk)) { var kkL = p.kk.filter(function (w) { return Array.isArray(w) && w.length >= 6 && +w[2] > +w[0] && +w[3] > +w[1]; }); if (kkL.length) o.kk = kkL; }   /* KELİME RENKLE DOLAR (10.12.2026) */
           if (p.tk && Array.isArray(p.kw)) { var kwL = p.kw.filter(function (w) { return Array.isArray(w) && w.length >= 4 && +w[2] > +w[0] && +w[3] > +w[1]; }); if (kwL.length) o.kw = kwL; if (+p.ke > 0) o.ke = +p.ke; }   /* TAKİP ÖBEK ÖBEK (06.12.2026): öbeğin kelimeleri */
           if (zsCerceveli(p) && +p.sayfa >= 1) {                     /* KISIM VURGUSU: sayfadaki yeri */
             o.x1 = dsYuzde(p.x1, 0); o.y1 = dsYuzde(p.y1, 0); o.x2 = dsYuzde(p.x2, 100); o.y2 = dsYuzde(p.y2, 100); o.sayfa = Math.floor(+p.sayfa);
@@ -9291,6 +9292,7 @@
       if (K.sayfaGor && ksAcik(K)) { vj = k >= 0 ? k : (g > 0 && !el.ended && (g < P.length || tv < P[g - 1].s + 0.4) ? g - 1 : -1); if (vj >= 0 && !ksVurguVar(P[vj])) vj = -1; }   /* CEVAPTA SES YOK (09.12.2026): son kısım bitince sarı kutu kalkar (sesin kuyruğu kısım değil) */
       vj = ksDikkatJ(P, tv, vj);                                         /* DİKKAT VURGUSU SÜRÜKLE (02.12.2026) */
       ksVurguYaz(K, vj >= 0 && P[vj] && P[vj].vy ? -1 : vj);          /* KISIM VURGU SEÇ: vurgusuz kısım parlamaz (görünüm yine kayar) */
+      try { ksKaraoke(K, P, tv, vj); } catch (e) { }                  /* KELİME RENKLE DOLAR (10.12.2026) */
       if (vj !== K.tkj) { K.tkj = vj; if (vj >= 0 && !el.paused && !el.ended) dsKutuyaKay(P[vj]); try { dsKcVurguGoster(); } catch (e) { } }   /* SARI KUTUYU TAKİP (03.11.2026) */
       var sn = d > 0 ? ksSaat(ksEf(K, t)) + ' / ' + ksSaat(de) : ksSaat(t);
       if (sn !== K.sn) {
@@ -9402,8 +9404,35 @@
       if (!K.src || K.kap.hidden) return false;
       return K.kap.classList.contains('panel') ? K.kap.classList.contains('acik') : true;
     }
+    /* KELİME RENKLE DOLAR (10.12.2026) — kısımda «kk»: [[x1, y1, x2, y2, başla, bit], …]. Sayfadaki kelime, sayfa resminin koyu pikselleri
+       teal boyanarak sağdan sola dolar (şarkılardaki karaoke); okunan dolu kalır. Aynı sayfadaki bütün «kk» kelimeleri bir katmanda. */
+    function ksKaraokeSil(K) { if (K.kkEl && K.kkEl.parentNode) K.kkEl.parentNode.removeChild(K.kkEl); K.kkEl = null; K.kkImza = ''; }
+    function ksKaraoke(K, P, t, vj) {
+      var p = vj >= 0 ? P[vj] : null, s = p ? +p.sayfa : 0, L = [];
+      if (s) P.forEach(function (q) { if (q && +q.sayfa === s && Array.isArray(q.kk)) L = L.concat(q.kk.filter(function (w) { return Array.isArray(w) && w.length >= 6; })); });
+      var y = L.length ? kkYuz(s) : null, im = y && y.querySelector('img'), src = im && (im.currentSrc || im.src);
+      if (!src) { ksKaraokeSil(K); return; }
+      var imza = s + '|' + L.length + '|' + src;
+      if (K.kkImza !== imza || !(K.kkEl && K.kkEl.isConnected)) {
+        ksKaraokeSil(K); K.kkImza = imza;
+        var c = document.createElement('div'); c.className = 'ks-kk'; c.setAttribute('aria-hidden', 'true');
+        c.innerHTML = L.map(function (w) {
+          var id = 'ksKk' + (++DS_RK_N), g = w[2] - w[0], h = w[3] - w[1];
+          return '<i style="left:' + w[0] + '%;top:' + w[1] + '%;width:' + g + '%;height:' + h + '%"><svg viewBox="' + w[0] + ' ' + w[1] + ' ' + g + ' ' + h + '" preserveAspectRatio="none">' +
+            '<defs><filter id="' + id + '" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 0.03 0 0 0 0 0.52 0 0 0 0 0.53 -1.063 -3.576 -0.361 0 4.7"/></filter></defs>' +
+            '<image href="' + kkEsc(src) + '" x="0" y="0" width="100" height="100" preserveAspectRatio="none" filter="url(#' + id + ')"/></svg></i>';
+        }).join('');
+        y.appendChild(c); K.kkEl = c;
+      }
+      var E = K.kkEl.children;
+      for (var n = 0; n < L.length && n < E.length; n++) {
+        var w = L[n], o = t <= w[4] ? 0 : t >= w[5] ? 1 : (t - w[4]) / Math.max(0.05, w[5] - w[4]), v = (100 - o * 100).toFixed(1) + '%';
+        if (E[n]._o !== v) { E[n]._o = v; E[n].style.clipPath = 'inset(-25% 0 -25% ' + v + ')'; E[n].classList.toggle('ks-kk-simdi', o > 0 && o < 1); }
+      }
+    }
     function ksVurguSil(K) {
       var el = K.vel; K.vel = null;
+      ksKaraokeSil(K);
       if (el && el.parentNode && el.parentNode.parentNode) el.parentNode.parentNode.removeChild(el.parentNode);
     }
     function ksKarsi(s) {                                              /* iki sayfa açıkken vurgulu sayfanın karşısındaki açık sayfa */
