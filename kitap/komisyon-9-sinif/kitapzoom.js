@@ -9418,15 +9418,23 @@
         var c = document.createElement('div'); c.className = 'ks-kk'; c.setAttribute('aria-hidden', 'true');
         c.innerHTML = L.map(function (w) {
           var id = 'ksKk' + (++DS_RK_N), g = w[2] - w[0], h = w[3] - w[1];
-          return '<i style="left:' + w[0] + '%;top:' + w[1] + '%;width:' + g + '%;height:' + h + '%"><svg viewBox="' + w[0] + ' ' + w[1] + ' ' + g + ' ' + h + '" preserveAspectRatio="none">' +
-            '<defs><filter id="' + id + '" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 0.03 0 0 0 0 0.52 0 0 0 0 0.53 -1.063 -3.576 -0.361 0 4.7"/></filter></defs>' +
-            '<image href="' + kkEsc(src) + '" x="0" y="0" width="100" height="100" preserveAspectRatio="none" filter="url(#' + id + ')"/></svg></i>';
+          return '<i style="left:' + w[0] + '%;top:' + w[1] + '%;width:' + g + '%;height:' + h + '%"><canvas></canvas></i>';   /* KARAOKE TUVAL (10.12.2026) */
         }).join('');
         y.appendChild(c); K.kkEl = c;
+        var ciz = function () {                                            /* KARAOKE TUVAL: kelime bölgesi bir kez, tuvalde teal */
+          var W = im.naturalWidth, Hh = im.naturalHeight; if (!(W > 0 && Hh > 0)) return;
+          [].forEach.call(c.querySelectorAll('canvas'), function (cv, n) {
+            var w = L[n]; if (!w) return;
+            var sx = w[0] / 100 * W, sy = w[1] / 100 * Hh, sw = Math.max(1, (w[2] - w[0]) / 100 * W), sh = Math.max(1, (w[3] - w[1]) / 100 * Hh);
+            cv.width = Math.max(1, Math.round(sw * 2)); cv.height = Math.max(1, Math.round(sh * 2));
+            try { var x = cv.getContext('2d'); x.drawImage(im, sx, sy, sw, sh, 0, 0, cv.width, cv.height); x.globalCompositeOperation = 'screen'; x.fillStyle = '#D32F2F'; x.fillRect(0, 0, cv.width, cv.height); } catch (e) { }
+          });
+        };
+        if (im.complete && im.naturalWidth) ciz(); else im.addEventListener('load', function () { if (K.kkEl === c) ciz(); }, { once: true });
       }
       var E = K.kkEl.children;
       for (var n = 0; n < L.length && n < E.length; n++) {
-        var w = L[n], o = t <= w[4] ? 0 : t >= w[5] ? 1 : (t - w[4]) / Math.max(0.05, w[5] - w[4]), v = (100 - o * 100).toFixed(1) + '%';
+        var w = L[n], o = t <= w[4] || t >= w[5] ? 0 : (t - w[4]) / Math.max(0.05, w[5] - w[4]), v = (100 - o * 100).toFixed(1) + '%';
         if (E[n]._o !== v) { E[n]._o = v; E[n].style.clipPath = 'inset(-25% 0 -25% ' + v + ')'; E[n].classList.toggle('ks-kk-simdi', o > 0 && o < 1); }
       }
     }
