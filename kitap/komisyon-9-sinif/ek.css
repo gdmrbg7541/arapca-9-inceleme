@@ -221,3 +221,6 @@ input[type=range][dir=rtl]{background:linear-gradient(270deg,var(--gold) var(--d
 /* Sayfaya atlarken (git) yapraklar anında yerine oturuyor; katmanlar
    yarım saniye beklemesin. */
 .kitap.atla .katman{transition:none !important}
+
+/* ŞARKI GENİŞ (09.12.2026): «açılan etkinlik kutusu yatay olarak %95 kaplasın» — ünite şarkısı penceresi */
+#pEtkinlik.sarkiGenis{width:95vw;max-width:none;height:min(90vh,1100px)}

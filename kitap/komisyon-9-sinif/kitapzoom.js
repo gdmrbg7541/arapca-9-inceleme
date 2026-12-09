@@ -4592,7 +4592,7 @@
           }
         } catch (e) { }
         if (!K.length) return false;
-        dsCvGrup(a, K[0]).filter(function (x) { return L.indexOf(x) < 0; }).forEach(function (x) { L.push(x); if (!dsKcCevap(DS.s, J, x)) dsCvSesCal(DS.s, J, x); dsOdakBirim(DS.s, J, x); });   /* KISIM CEVAP · ODAK KAYAR */   /* CEVAP TEKER TEKER (06.11.2026): her ileride bir cevap · CEVAP SESİ */
+        dsCvGrup(a, K[0]).filter(function (x) { return L.indexOf(x) < 0; }).forEach(function (x) { L.push(x); if (!dsKcCevap(DS.s, J, x) && !a.sz) dsCvSesCal(DS.s, J, x); dsOdakBirim(DS.s, J, x); });   /* CEVAPTA SES YOK (09.12.2026): «sz» ileriyle de */   /* KISIM CEVAP · ODAK KAYAR */   /* CEVAP TEKER TEKER (06.11.2026): her ileride bir cevap · CEVAP SESİ */
       } else {
         if (!L.length) return false;
         L.pop();                                                        /* CEVAP TEKER TEKER: geri son açılanı kapatır */
@@ -9288,7 +9288,7 @@
       }
       if (K.kb && P[k]) K.kb.style.setProperty('--ki', Math.max(0, Math.min(100, (t - P[k].b) / Math.max(0.01, P[k].s - P[k].b) * 100)).toFixed(1) + '%');   /* çalan kısım kendi içinde dolar */
       var vj = -1;                                                     /* KISIM VURGUSU: çalan (arada: bir önceki) kısmın yeri */
-      if (K.sayfaGor && ksAcik(K)) { vj = k >= 0 ? k : (g > 0 && !el.ended ? g - 1 : -1); if (vj >= 0 && !ksVurguVar(P[vj])) vj = -1; }
+      if (K.sayfaGor && ksAcik(K)) { vj = k >= 0 ? k : (g > 0 && !el.ended && (g < P.length || tv < P[g - 1].s + 0.4) ? g - 1 : -1); if (vj >= 0 && !ksVurguVar(P[vj])) vj = -1; }   /* CEVAPTA SES YOK (09.12.2026): son kısım bitince sarı kutu kalkar (sesin kuyruğu kısım değil) */
       vj = ksDikkatJ(P, tv, vj);                                         /* DİKKAT VURGUSU SÜRÜKLE (02.12.2026) */
       ksVurguYaz(K, vj >= 0 && P[vj] && P[vj].vy ? -1 : vj);          /* KISIM VURGU SEÇ: vurgusuz kısım parlamaz (görünüm yine kayar) */
       if (vj !== K.tkj) { K.tkj = vj; if (vj >= 0 && !el.paused && !el.ended) dsKutuyaKay(P[vj]); try { dsKcVurguGoster(); } catch (e) { } }   /* SARI KUTUYU TAKİP (03.11.2026) */
@@ -9312,8 +9312,25 @@
        döner. Ses durunca bekler; sesten sonraki adımlara yine ileri ile. Şeritte zamanlanmamış sayfada (zm yok) yalnız ileri. */
     var DS_SESON = '', DS_SEST = { el: null, t: 0 };
     function dsSesZm(L) {                                            /* adımların zamanı (Tezgâh'ın szZm kuralı) */
-      var t = null;
-      return L.map(function (a) { var v = a && typeof a.zm === 'number' && isFinite(a.zm) ? a.zm : NaN; t = (v >= 0 && (t === null || v >= t)) ? v : (t === null ? 0 : t + 2); return t; });
+      var t = null, Z = [];
+      L.forEach(function (a, i) {
+        var v = a && typeof a.zm === 'number' && isFinite(a.zm) ? a.zm : NaN, w = dsSkZm(L, i, Z); if (w != null) v = w;
+        t = (v >= 0 && (t === null || v >= t)) ? v : (t === null ? 0 : t + 2); Z.push(t);
+      });
+      return Z;
+    }
+    /* KISIM BİTİNCE (09.12.2026) — öğretmen: «125 11. etkinlikte 3 ses kısmını dinledikten sonra cevap vurguları açılmalı»:
+       adımda sk (sesin kısımlar dizisindeki sıra) varsa zamanı = etkinlikteki önceki sesin adımı + o kısmın sonu. SESLE İLERLEME
+       sesin kendi saatine baktığı için adım tam kısım bitince gelir; geri sarınca geri çekilir, hız (hz) kaydırmaz. */
+    function dsSkZm(L, i, Z) {
+      var a = L[i]; if (!a || a.t === 'eb' || typeof a.sk !== 'number' || !(a.sk >= 0)) return null;
+      var Kn = (kok.KITAP_VERI || {}).kaynak || [];
+      for (var k = i - 1; k >= 0 && L[k] && L[k].t !== 'eb'; k--) {
+        var x = L[k]; if (x.t !== 'kaynak' || x.k == null || !Kn[+x.k] || !Kn[+x.k].yol) continue;
+        var p = (ksKisimlar(Kn[+x.k].yol) || [])[a.sk];
+        return p && isFinite(+p.s) && Z[k] != null ? Z[k] + (+p.s) : null;
+      }
+      return null;
     }
     function dsSesIsr(a, z0, ust) {                                  /* cevabın işaretlerinin zamanı (Tezgâh'ın szIsrSinir kuralı) */
       var t = z0, v = dsIsaretler(a).map(function (m) { var x = m && typeof m.zm === 'number' && isFinite(m.zm) ? m.zm : NaN; t = x >= t ? x : t + 0.8; return t; }), k;

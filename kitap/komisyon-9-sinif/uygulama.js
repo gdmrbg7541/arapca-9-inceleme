@@ -225,6 +225,7 @@
     }
     if (k.tur === 'etkinlik' || (k.tur === 'sarki' && sayfaMi)) {
       panelAc('#pEtkinlik');
+      $('#pEtkinlik').classList.toggle('sarkiGenis', k.tur === 'sarki');   /* ŞARKI GENİŞ (09.12.2026): şarkı penceresi yatayda %95 */
       var rz = $('#pEtkinlik .rozet'); if (rz) rz.textContent = TUR_AD[k.tur] || 'Etkinlik';   /* şarkıda rozet «Şarkı» */
       $('#etkinlikBaslik').textContent = k.ad + ' · s. ' + k.s;
       $('#etkinlikYeni').href = k.yol;
