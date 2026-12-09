@@ -1138,7 +1138,7 @@ window.KITAP_DERS = {
       {"t":"kaynak","k":145,"zm":49.14},
       {"t":"eb","ad":"2. Yukarıdakine benzer bir diyalog yap","y":50.3,"x":4.5,"tur":"cevapsiz","zm":72.14},
       {"t":"yakin","y1":46.9,"y2":59.5,"zm":72.14},
-      {"t":"eb","ad":"3. Diyaloğu sözlü tamamla, arkadaşınla söyle","y":62.9,"x":4.5,"tur":"bosluk","zm":78.14},
+      {"t":"eb","ad":"3. Diyaloğu sözlü tamamla, arkadaşınla söyle","y":62.9,"x":4.5,"tur":"cevapsiz","zm":78.14},
       {"t":"yakin","y1":59.5,"y2":95.1,"zm":78.14}
     ],
     "139": [

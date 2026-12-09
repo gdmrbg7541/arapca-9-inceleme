@@ -96,7 +96,7 @@
       if (alt) alt.classList.toggle('yan-bos', !!yan && !!ilerleme.children.length);
     }
 
-    var genis = window.matchMedia('(min-width: 760px)');
+    var genis = window.matchMedia('(min-width: 760px) and (min-height: 521px)');   /* MOBİL MENÜ: yatay telefonda yan çubuk yok */
     yerlestir(genis.matches);
     var dinle = function (e) { yerlestir(e.matches); window.dispatchEvent(new Event('resize')); };
     if (genis.addEventListener) genis.addEventListener('change', dinle);
@@ -953,3 +953,144 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', kur); else kur();
 })();
+
+/* MOBİL MENÜ BAŞ (10.12.2026) */
+/* ============================================================
+   MOBİL MENÜ (10.12.2026) — öğretmen: «Flipbookların menüsünü mobil için elden geçir, taşıyorlar daha kompakt
+   ve akordiyon sistemi kullanabilirsin».
+   Telefonda (dar ya da yatay-alçak ekran: kitapyan.js «genis» değilse) html'e «mobil» sınıfı konur:
+     · üst çubuk: kitap adı · İçindekiler · Ders · Menü (≡)
+     · Menü → çekmece, iki akordiyon bölümü: «Araçlar» (bütün araç düğmeleri, yazılı) ve
+       «Ünite ve sayfa» (ünite düğmeleri, sayfaya git); biri açılınca öbürü kapanır
+     · alt çubuk tek sıra: sayfa · kaydıraç · ileri / geri
+   Düğmeler taşınır, kopyalanmaz (dinleyicileri yerinde); geniş ekrana dönünce eski yerlerine gider.
+   Sonradan eklenen düğmeler (Ders, Kalem, Basit mod…) .araclar'a girdiği için çekmecede kendiliğinden görünür.
+   ============================================================ */
+(function () {
+  'use strict';
+  var H = document.documentElement;
+  var SORGU = '(min-width: 760px) and (min-height: 521px)';
+  var IK = {
+    menu: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
+    kapat: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>',
+    arac: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg>',
+    gez: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h6.5a2 2 0 0 1 2 2V20a2 2 0 0 0-2-2H4z"/><path d="M20 5.5h-6.5a2 2 0 0 0-2 2V20a2 2 0 0 1 2-2H20z"/></svg>',
+    ok: '<svg class="mm-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>'
+  };
+  var ANAHTAR = 'kitap_mmBolum';
+  var M = null;                     /* kurulunca: {ust, araclar, cek, ort, hizli, dugme, yer:{}} */
+
+  function yerTut(el) { return { el: el, anne: el.parentNode, komsu: el.nextSibling }; }
+  function geriKoy(k) {
+    if (!k || !k.el || !k.anne) return;
+    if (k.el.parentNode === k.anne) return;
+    if (k.komsu && k.komsu.parentNode === k.anne) k.anne.insertBefore(k.el, k.komsu); else k.anne.appendChild(k.el);
+  }
+  function bolum(ad, baslik, ik) {
+    var s = document.createElement('section'); s.className = 'mm-bolum'; s.dataset.b = ad;
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'mm-bas'; b.setAttribute('aria-expanded', 'false');
+    b.innerHTML = ik + '<span>' + baslik + '</span>' + IK.ok;
+    var g = document.createElement('div'); g.className = 'mm-govde';
+    s.appendChild(b); s.appendChild(g);
+    b.addEventListener('click', function () { bolumAc(s.classList.contains('acik') ? null : ad, true); });
+    return s;
+  }
+  function bolumAc(ad, kaydet) {
+    if (!M) return;
+    [].forEach.call(M.cek.querySelectorAll('.mm-bolum'), function (s) {
+      var a = s.dataset.b === ad; s.classList.toggle('acik', a);
+      s.querySelector('.mm-bas').setAttribute('aria-expanded', a ? 'true' : 'false');
+    });
+    if (kaydet) { try { localStorage.setItem(ANAHTAR, ad || ''); } catch (e) { } }
+  }
+  function cekmece(ac) {
+    if (!M) return;
+    H.classList.toggle('mm-acik', !!ac);
+    M.dugme.setAttribute('aria-expanded', ac ? 'true' : 'false');
+    M.dugme.innerHTML = (ac ? IK.kapat : IK.menu) + '<span>Menü</span>';
+    if (ac) {
+      var son = null; try { son = localStorage.getItem(ANAHTAR); } catch (e) { }
+      if (son === null) son = 'arac';
+      bolumAc(son || null, false);
+      M.cek.scrollTop = 0;
+    }
+  }
+  function kur() {
+    var ust = document.querySelector('.ust'), araclar = ust && ust.querySelector('.araclar');
+    if (!ust || !araclar) return false;
+    var hizli = document.createElement('div'); hizli.className = 'mm-hizli';
+    var dugme = document.createElement('button'); dugme.type = 'button'; dugme.className = 'tus mm-dugme';
+    dugme.setAttribute('aria-label', 'Menü'); dugme.title = 'Menü'; dugme.setAttribute('aria-expanded', 'false');
+    dugme.innerHTML = IK.menu + '<span>Menü</span>';
+    var cek = document.createElement('div'); cek.className = 'mm-cekmece'; cek.setAttribute('role', 'dialog'); cek.setAttribute('aria-label', 'Menü');
+    cek.appendChild(bolum('arac', 'Araçlar', IK.arac));
+    cek.appendChild(bolum('gez', 'Ünite ve sayfa', IK.gez));
+    var ort = document.createElement('div'); ort.className = 'mm-ort';
+    ust.appendChild(hizli); ust.appendChild(dugme); ust.appendChild(cek);
+    document.body.appendChild(ort);
+    M = { ust: ust, araclar: araclar, cek: cek, ort: ort, hizli: hizli, dugme: dugme, yer: {} };
+    dugme.addEventListener('click', function () { cekmece(!H.classList.contains('mm-acik')); });
+    ort.addEventListener('click', function () { cekmece(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && H.classList.contains('mm-acik')) cekmece(false); });
+    /* araç seçilince çekmece kapansın (yakınlaştırma ± açık kalır) */
+    cek.addEventListener('click', function (e) {
+      var b = e.target.closest('.tus, .kz-uniteler button, .git-tus');
+      if (!b || b.classList.contains('mm-dugme') || b.closest('.yan-zoom')) return;
+      setTimeout(function () { cekmece(false); }, 60);
+    });
+    var git = document.getElementById('gitInput');
+    if (git) git.addEventListener('keydown', function (e) { if (e.key === 'Enter') setTimeout(function () { cekmece(false); }, 60); });
+    return true;
+  }
+  /* taşınacaklar: [seçici, hedef] — hedef: 'hizli' | 'arac' | 'gez' */
+  var TASI = [['#tIcindekiler', 'hizli'], ['#tDers', 'hizli'], ['.araclar', 'arac'], ['.kz-uniteler', 'gez'], ['.git', 'gez']];
+  function govde(ad) { return M.cek.querySelector('.mm-bolum[data-b="' + ad + '"] .mm-govde'); }
+  function yerlestir() {
+    if (!M) return;
+    var mob = H.classList.contains('mobil');
+    TASI.forEach(function (t) {
+      var el = t[0] === '.araclar' ? M.araclar : document.querySelector(t[0]);
+      if (!el) return;
+      var hedef = t[1] === 'hizli' ? M.hizli : govde(t[1]);
+      if (mob) {
+        if (el.parentNode === hedef) return;
+        if (!M.yer[t[0]] || (el.parentNode !== M.yer[t[0]].anne)) M.yer[t[0]] = yerTut(el);   /* şimdiki (geniş) yeri */
+        hedef.appendChild(el);
+      } else if (el.parentNode === hedef) {
+        geriKoy(M.yer[t[0]]);
+      }
+    });
+    /* yazısı olmayan araç düğmesine (Kalem gibi) kısa ad */
+    if (mob) [].forEach.call(M.araclar.querySelectorAll('.tus'), function (b) {
+      if (b.querySelector('.mm-et') || [].some.call(b.children, function (c) { return c.tagName === 'SPAN' && !c.classList.contains('kk-ust-x') && c.textContent.trim(); })) return;
+      var t = (b.getAttribute('aria-label') || b.getAttribute('title') || '').replace(/\s*\([^)]*\)\s*$/, '').split(/[—\-:,\/]/)[0].trim();
+      if (!t) return;
+      var s = document.createElement('span'); s.className = 'mm-et'; s.textContent = t.length > 18 ? t.slice(0, 17) + '…' : t; b.appendChild(s);
+    });
+    /* «Ünite ve sayfa» boşsa bölüm görünmesin */
+    var g = govde('gez'); g.parentNode.hidden = !g.children.length;
+  }
+  function uygula(genis) {
+    H.classList.toggle('mobil', !genis);
+    if (genis) cekmece(false);
+    yerlestir();
+  }
+  function basla() {
+    if (!kur()) return;
+    var mq = window.matchMedia(SORGU);
+    uygula(mq.matches);
+    var d = function (e) { uygula(e.matches); };
+    if (mq.addEventListener) mq.addEventListener('change', d); else mq.addListener(d);
+    /* sonradan gelen parçalar (ünite düğmeleri, Ders düğmesi): yerine otursun */
+    if (window.MutationObserver) {
+      var bek = 0;
+      new MutationObserver(function () {
+        if (bek || !H.classList.contains('mobil')) return;
+        bek = requestAnimationFrame(function () { bek = 0; yerlestir(); });
+      }).observe(document.body, { childList: true, subtree: true });
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(basla, 0); });
+  else setTimeout(basla, 0);
+})();
+/* MOBİL MENÜ SON */

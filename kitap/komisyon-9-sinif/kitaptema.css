@@ -93,7 +93,7 @@ input[type=range]::-moz-range-thumb { border-color: var(--yesil) }
   background: linear-gradient(90deg, var(--yesil) 0 22%, #17817E 22% 42%,
     #2E86DE 42% 62%, #E67E22 62% 80%, #6B4BB4 80% 100%);
 }
-@media (min-width: 760px) {
+@media (min-width: 760px) and (min-height: 521px) {
   html.yanli .serit {
     background: linear-gradient(180deg, var(--yesil) 0 22%, #17817E 22% 42%,
       #2E86DE 42% 62%, #E67E22 62% 80%, #6B4BB4 80% 100%);
@@ -194,7 +194,7 @@ html .ust .marka.ks-marka:hover .ks-sag {
 }
 
 /* ---------- yan çubuk: iki satırlı kart ---------- */
-@media (min-width: 760px) {
+@media (min-width: 760px) and (min-height: 521px) {
   html.yanli .ust .marka.ks-marka {
     padding: 8px 9px 9px; column-gap: 6px;
   }
@@ -243,7 +243,7 @@ html .ust .marka.ks-marka:hover .ks-sag {
    ============================================================ */
 
 /* içindekiler, kitap seçicinin hemen altına (yalnız yan çubukta) */
-@media (min-width: 760px) {
+@media (min-width: 760px) and (min-height: 521px) {
   html.yanli .ust .araclar > #tIcindekiler { order: -2 }
   html.yanli .ust .araclar > .ayrac        { order: -1 }
 }
@@ -305,7 +305,7 @@ html.yanli .yan-zoom .sayac { color: #2563EB }
    kenarına dayalı (sol = 0) ve çubuğun üstüne biniyor; panel kapanınca
    çubuk geri görünür. Yani üstteki .panel.yan kuralı her ende geçerli,
    yan çubuğa göre ayrı bir kural yok. */
-@media (min-width: 760px) {
+@media (min-width: 760px) and (min-height: 521px) {
   html.yanli .panel.yan { left: 0 }
   html.yanli .panel.yan:not(.acik) { transform: translateX(-102%) }
   /* panel çubuğun üstünde kalsın (çubuk z-index: 50) */

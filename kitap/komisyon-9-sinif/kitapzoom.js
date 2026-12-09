@@ -2799,7 +2799,7 @@
     function kkAyarYerlestir() {
       var a = KK.ayar, t = KK.tus;
       if (!a) return;
-      var h = document.documentElement, yan = h.classList.contains('yanli') && window.innerWidth >= 760;
+      var h = document.documentElement, yan = h.classList.contains('yanli') && window.innerWidth >= 760 && !h.classList.contains('mobil');   /* MOBİL MENÜ */
       var ic = !!(t && t.parentNode && yan && !h.classList.contains('dar') && t.closest && t.closest('.ust'));
       if (ic) {                                              /* yan çubukta Kalem düğmesinin hemen altında */
         if (a.previousElementSibling !== t || a.parentNode !== t.parentNode) t.parentNode.insertBefore(a, t.nextSibling);

@@ -16,7 +16,7 @@
    kitapyan.js html'e "yanli" sınıfını koyar, daraltınca "dar" ekler.
    ============================================================ */
 
-@media (min-width: 760px) {
+@media (min-width: 760px) and (min-height: 521px) {
 
   html.yanli {
     --yan: 188px;          /* açık en */
@@ -200,7 +200,7 @@
 .yan-ilerleme:empty { display: none }
 /* yan çubuk kapalıyken (telefon) .konum alt şeride indiği için üstte
    düğmeler sağa yaslanır, kitap adı taşmasın diye kısalır */
-@media (max-width: 759px) {
+@media (max-width: 759px), (max-height: 520px) {
   .ust .araclar { margin-left: auto }
   .ust .marka { min-width: 0; overflow: hidden }
   .ust .marka b { overflow: hidden; text-overflow: ellipsis }
@@ -227,7 +227,7 @@
 /* ikiz oklar yalnız yan çubuklu geniş ekranda; dar ekranda oklar zaten
    iki yanda duruyor, kopya üst üste binerdi. */
 .ok.ikiz { display: none }
-@media (min-width: 760px) { html.yanli .ok.ikiz { display: grid } }
+@media (min-width: 760px) and (min-height: 521px) { html.yanli .ok.ikiz { display: grid } }
 
 /* Eşlenmiş oklar: birine değince/basınca öbürü de aynı görünümü alır
    (02.10.2026). Renk :hover ile aynı; açık temada kitaptema.css eziyor. */
@@ -235,7 +235,7 @@
 .ok.es-basili { filter: brightness(.93) }
 /* YAN ÇUBUK GENİŞ · SAYFA ÇUBUĞU (25.11.2026) — öğretmen: "sol sidebar menüsü daha geniş olsun ve sayfalar için var olan
    ilerleme çizgisinde daha kolay ilerlenebilsin, sayfa ilerleme çubuğunun orada da ileri geri tuşu olsun" */
-@media (min-width: 760px) {
+@media (min-width: 760px) and (min-height: 521px) {
   html.yanli { --yan: 240px; }
   html.yanli.dar { --yan: var(--yan-dar); }
   html.yanli .yan-ilerleme .konum { font-size: 13px; }
@@ -476,3 +476,93 @@ html.yanli .yan-ilerleme .git label { flex: 1 1 auto; min-width: 0 }
 .git .git-tus:active { transform: translateY(1px) }
 .git .git-tus svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round }
 #tIndir.pasif, #tIndir:disabled { opacity: .38; filter: grayscale(1); pointer-events: none; cursor: default }
+
+/* MOBİL MENÜ BAŞ (10.12.2026) */
+/* ============================================================
+   MOBİL MENÜ (10.12.2026) — kitapyan.js «mobil» sınıfını koyar (dar ya da yatay-alçak ekran).
+   Üst çubuk: kitap adı · İçindekiler · Ders · Menü. Çekmece: «Araçlar» ve «Ünite ve sayfa» akordiyonu.
+   Alt çubuk tek sıra: sayfa · kaydıraç · ileri / geri.
+   ============================================================ */
+.mm-hizli, .mm-dugme, .mm-cekmece, .mm-ort, .tus > .mm-et { display: none; }
+html.mobil .mm-govde .araclar .tus > .mm-et { display: block !important; }
+html.mobil { --cubuk: 50px; }
+html.mobil .ust { gap: 6px; padding: 0 8px 0 10px; height: var(--cubuk); }
+html.mobil .ust .marka { flex: 1 1 auto; min-width: 0; overflow: hidden; }
+html.mobil .ust .marka b { overflow: hidden; text-overflow: ellipsis; font-size: 15px; }
+html.mobil .ust .marka span, html.mobil .ust .konum { display: none; }
+html.mobil .mm-hizli { display: flex; align-items: center; gap: 4px; flex: none; }
+html.mobil .mm-hizli .tus { width: 40px; height: 40px; padding: 0; justify-content: center; }
+html.mobil .mm-hizli .tus > span { display: none; }
+html.mobil .mm-dugme { display: inline-flex; align-items: center; justify-content: center; gap: 5px; width: auto; height: 40px; padding: 0 11px 0 9px; flex: none; }
+html.mobil .mm-dugme > span { display: inline; font-size: 13px; font-weight: 700; }
+html.mobil .mm-dugme svg { width: 20px; height: 20px; }
+html.mobil.mm-acik .mm-dugme { background: var(--gold, #E3A02A); color: #221503; }
+
+/* çekmece: üst çubuğun hemen altında, sayfanın üstünde */
+html.mobil .mm-cekmece { display: block; position: absolute; top: 100%; left: 8px; right: 8px; margin-top: 6px; z-index: 60;
+  max-height: calc(100dvh - var(--cubuk) - 24px); overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
+  background: #fff; color: #1F2430; border-radius: 16px; box-shadow: 0 18px 50px rgba(15, 23, 42, .28), 0 0 0 1px rgba(15, 23, 42, .06);
+  padding: 6px; opacity: 0; transform: translateY(-6px); pointer-events: none; visibility: hidden;
+  transition: opacity .16s ease, transform .16s ease, visibility 0s linear .16s; }
+html.mobil.mm-acik .mm-cekmece { opacity: 1; transform: none; pointer-events: auto; visibility: visible; transition: opacity .16s ease, transform .16s ease; }
+html.mobil .mm-ort { display: block; position: fixed; inset: 0; z-index: 49; background: rgba(15, 23, 42, .28); opacity: 0; pointer-events: none; transition: opacity .16s ease; }
+html.mobil.mm-acik .mm-ort { opacity: 1; pointer-events: auto; }
+
+/* akordiyon */
+.mm-bolum + .mm-bolum { border-top: 1px solid #EEF1F5; }
+.mm-bolum[hidden] { display: none; }
+.mm-bas { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 48px; padding: 0 10px; border: 0; background: none;
+  color: #1F2430; font: 700 14.5px/1.2 inherit; text-align: left; cursor: pointer; border-radius: 11px; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.mm-bas > span { flex: 1; }
+.mm-bas svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.mm-bas > svg:first-child { color: #16A085; }
+.mm-bas .mm-ok { color: #94A3B8; transition: transform .18s ease; }
+.mm-bolum.acik > .mm-bas .mm-ok { transform: rotate(180deg); }
+.mm-bas:active { background: #F1F5F9; }
+.mm-govde { display: none; padding: 2px 4px 10px; }
+.mm-bolum.acik > .mm-govde { display: block; }
+
+/* «Araçlar»: düğmeler yazılı, üç sütun */
+html.mobil .mm-govde > .araclar { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin: 0 !important; }
+html.mobil .mm-govde > .araclar > .ayrac { display: none !important; }
+html.mobil .mm-govde .araclar .tus { width: auto !important; height: auto !important; min-height: 64px; padding: 8px 4px !important; margin: 0;
+  display: flex !important; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+  border-radius: 12px; background: #F6F8FB; color: #1F2430; border: 1px solid #E8ECF2; }
+html.mobil .mm-govde .araclar .tus[hidden], html.mobil .mm-govde .araclar .tus.kz-yardim:not(.gor) { display: none !important; }
+html.mobil .mm-govde .araclar .tus svg { width: 22px; height: 22px; }
+html.mobil .mm-govde .araclar .tus > span, html.mobil .mm-govde .araclar .tus > span.yan-et { display: block !important; font-size: 11.5px; font-weight: 600;
+  line-height: 1.15; text-align: center; white-space: normal; color: inherit; }
+html.mobil .mm-govde .araclar .tus.aktif { background: var(--gold, #E3A02A); border-color: var(--gold, #E3A02A); color: #221503; }
+html.mobil .mm-govde .araclar .tus.pasif { opacity: .45; }
+html.mobil .mm-govde .araclar .tus .kk-ust-x { display: none !important; }
+/* yakınlaştırma üçlüsü: telefonda iki parmakla yakınlaşılır */
+html.mobil .mm-govde .araclar .yan-zoom { display: none !important; }
+
+/* «Ünite ve sayfa» */
+html.mobil .mm-govde > .kz-uniteler { display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: 6px; margin: 0 0 10px; }
+html.mobil .mm-govde > .kz-uniteler button { height: 44px; font-size: 14px; }
+html.mobil .mm-govde > .git { display: flex !important; align-items: center; gap: 8px; color: #4B5563; font-size: 13.5px; }
+html.mobil .mm-govde > .git label { flex: 1; }
+html.mobil .mm-govde > .git input { width: 86px; height: 42px; font-size: 16px; text-align: center; border-radius: 10px; border: 1.5px solid #D5DBE3; background: #fff; color: #1F2430; }
+html.mobil .mm-govde > .git .git-tus { width: 46px; height: 42px; border-radius: 10px; }
+
+/* alt çubuk: tek sıra */
+html.mobil .alt { height: 56px; padding: 0 10px; gap: 8px; }
+html.mobil .sahne { bottom: 56px; }
+html.mobil .alt .kaydirac { display: flex !important; flex-direction: row !important; flex-wrap: nowrap !important; align-items: center; gap: 8px; width: 100%; height: auto !important; position: static !important; }
+html.mobil .alt .kaydirac > * { margin: 0 !important; }
+html.mobil .alt #sayfaEt { flex: none; min-width: 30px; text-align: center; font-size: 14px; font-weight: 700; }
+html.mobil .alt .kz-cubuk { flex: 1 1 auto; min-width: 0; padding: 0 !important; }
+html.mobil .alt .kz-dugmeler { flex: none; width: auto !important; gap: 6px; }
+html.mobil .alt .kz-dugmeler .kz-ok { width: 44px; height: 40px; flex: none; }
+html.mobil .alt .kz-dugmeler .kz-ok > span { display: none; }
+html.mobil .alt .kz-dugmeler .kz-ok svg { width: 20px; height: 20px; }
+html.mobil .alt .kz-alt { display: contents; }
+/* yatay telefon: çubuklar biraz daha ince */
+@media (max-height: 520px) {
+  html.mobil { --cubuk: 46px; }
+  html.mobil .alt { height: 48px; }
+  html.mobil .sahne { bottom: 48px; }
+  html.mobil .mm-hizli .tus, html.mobil .mm-dugme { height: 36px; }
+}
+/* MOBİL MENÜ SON */
