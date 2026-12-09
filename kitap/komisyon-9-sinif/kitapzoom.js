@@ -9410,7 +9410,7 @@
     function ksKaraoke(K, P, t, vj) {
       var p = vj >= 0 ? P[vj] : null, s = p ? +p.sayfa : 0, L = [];
       if (s) P.forEach(function (q) { if (q && +q.sayfa === s && Array.isArray(q.kk)) q.kk.forEach(function (w) { if (Array.isArray(w) && w.length >= 6) L.push(w.slice(0, 6).concat([+q.b, +q.s])); }); });   /* KARAOKE AKIŞ: kısmın başı / sonu */
-      var y = L.length ? kkYuz(s) : null, im = y && y.querySelector('img'), src = im && (im.currentSrc || im.src);
+      var y = L.length ? kkYuz(s) : null, imL = y ? [].slice.call(y.querySelectorAll('img')) : [], imM = imL.filter(function (i) { return /\/katman\/metin\//.test(i.currentSrc || i.src || ''); })[0], im = imM || imL[0], src = im && (im.currentSrc || im.src);   /* KARAOKE KATMAN: net yazı katmanı önce */
       if (!src) { ksKaraokeSil(K); return; }
       var imza = s + '|' + L.length + '|' + src;
       if (K.kkImza !== imza || !(K.kkEl && K.kkEl.isConnected)) {
@@ -9426,8 +9426,9 @@
           [].forEach.call(c.querySelectorAll('canvas'), function (cv, n) {
             var w = L[n]; if (!w) return;
             var sx = w[0] / 100 * W, sy = w[1] / 100 * Hh, sw = Math.max(1, (w[2] - w[0]) / 100 * W), sh = Math.max(1, (w[3] - w[1]) / 100 * Hh);
-            cv.width = Math.max(1, Math.round(sw * 2)); cv.height = Math.max(1, Math.round(sh * 2));
-            try { var x = cv.getContext('2d'); x.drawImage(im, sx, sy, sw, sh, 0, 0, cv.width, cv.height); x.globalCompositeOperation = 'screen'; x.fillStyle = '#D32F2F'; x.fillRect(0, 0, cv.width, cv.height); } catch (e) { }
+            var rb = im.getBoundingClientRect(), dp = window.devicePixelRatio || 1, pw = (w[2] - w[0]) / 100 * (rb.width || W), ph = (w[3] - w[1]) / 100 * (rb.height || Hh), kat = Math.min(8, Math.max(2, pw * dp * 2 / sw));   /* KARAOKE KATMAN: ekrandaki boya göre */
+            cv.width = Math.max(1, Math.round(sw * kat)); cv.height = Math.max(1, Math.round(sh * kat));
+            try { var x = cv.getContext('2d'); x.drawImage(im, sx, sy, sw, sh, 0, 0, cv.width, cv.height); x.globalCompositeOperation = imM ? 'source-in' : 'screen'; x.fillStyle = '#D32F2F'; x.fillRect(0, 0, cv.width, cv.height); } catch (e) { }
           });
         };
         if (im.complete && im.naturalWidth) ciz(); else im.addEventListener('load', function () { if (K.kkEl === c) ciz(); }, { once: true });
