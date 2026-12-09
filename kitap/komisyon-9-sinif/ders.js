@@ -3,7 +3,7 @@
 window.KITAP_DERS = {
   "surum": 1,
   "kitap": "komisyon-9-sinif",
-  "guncelleme": "2026-12-07",
+  "guncelleme": "2026-12-09",
   "sayfa": {
     "12": [
       {"t":"eb","ad":"1. Resme bak, gördüğünü basit kelimelerle söyle","y":29.7,"x":4.5,"tur":"yaz","zm":0},
@@ -795,8 +795,7 @@ window.KITAP_DERS = {
     ],
     "99": [
       {"t":"eb","ad":"13. Resimlerden yararlanarak bulmacayı çöz","y":8.3,"x":4.5,"tur":"bulmaca","zm":0},
-      {"t":"yakin","y1":5,"y2":37.8,"zm":0},
-      {"t":"yakin","y1":33.8,"y2":66.6,"zm":0},
+      {"t":"yakin","y1":5,"y2":67.2,"zm":0},
       {"t":"cevap","ad":"Cevap anahtarı","res":"cevap/s099_e13_k.webp","sef":1,"kx1":10.5,"ky1":22.4,"kx2":86.2,"ky2":66.7,"zm":2},
       {"t":"eb","ad":"14. Cümleyi dinle, tekrar et, noktaları birleştir ve","y":69.9,"x":4.5,"tur":"harf","dinle":1,"zm":6},
       {"t":"yakin","y1":66.6,"y2":95.1,"zm":6},
@@ -807,7 +806,7 @@ window.KITAP_DERS = {
       {"t":"eb","ad":"1. Sunumu izle, tekrar et, içeriğini düşün","y":32,"x":4.5,"tur":"cevapsiz","zm":0},
       {"t":"yakin","y1":28.6,"y2":47.2,"zm":0},
       {"t":"kaynak","k":110,"bas":"ile","zm":0},
-      {"t":"eb","ad":"2. Resme bak, gördüğünü basit kelimelerle söyle","y":50.6,"x":4.5,"tur":"yaz","zm":23},
+      {"t":"eb","ad":"2. Resme bak, gördüğünü basit kelimelerle söyle","y":50.6,"x":4.5,"yr":[30,49,92.6,53.3],"tur":"yaz","zm":23},
       {"t":"yakin","y1":47.2,"y2":71.6,"zm":23},
       {"t":"eb","ad":"3. Paragrafı dinle, içeriğine dikkat et","y":75,"x":4.5,"yr":[48.3,73.4,92.6,77.7],"tur":"cevapsiz","dinle":1,"zm":29},
       {"t":"yakin","y1":72.3,"y2":95.1,"zm":29},
@@ -970,7 +969,7 @@ window.KITAP_DERS = {
       {"t":"eb","ad":"7. Cümleleri dinle, duyduğuna göre tamamla","y":8.3,"x":4.5,"tur":"bosluk","dinle":1,"zm":0},
       {"t":"yakin","y1":5,"y2":34.9,"zm":0},
       {"t":"kaynak","k":118,"bas":"ile","zm":0},
-      {"t":"cevap","ad":"Cevap anahtarı","res":"cevap/s117_e07.webp","kx1":29.5,"ky1":11.6,"kx2":63.5,"ky2":34.5,"zm":46.92},
+      {"t":"cevap","ad":"Cevap anahtarı","res":"cevap/s117_e07.webp","kx1":29.5,"ky1":11.6,"kx2":63.5,"ky2":34.5,"cv":[{"t":"fill","x":[[67,13.12,13.38,2.91],[57.19,17.84,13.38,2.91],[57.57,22.57,13.38,2.91],[67,27.3,13.38,2.91],[67,32.02,13.38,2.91]],"a":["أَدْرُسُ","أَغْلِقي","اِفْتَح","أَقْرَأُ","أُصَلّي"]}],"zm":46.92},
       {"t":"eb","ad":"8. Altı çizili yerleri verilen kelimelerle değiştire","y":38.2,"x":4.5,"tur":"cevapsiz","zm":48.92},
       {"t":"yakin","y1":34.9,"y2":68.2,"zm":48.92},
       {"t":"cevap","ad":"Benzer diyalog","kx1":50,"ky1":46,"kx2":76,"ky2":62.3,"cv":[{"t":"fill","x":[[60.5,46.7,9.9,3.6],[65.6,50.6,8.8,3.4],[52.1,50.6,9.8,3.4],[61.5,54.2,8.9,3.5],[55,54.2,6.2,3.5],[59.1,58.5,6,3.4]],"a":["الطّالِب؟","الطّالِب","المَكْتَبَة.","المَكْتَبَة","بَعيدَة؟","بَعيدَة."],"fs":2.6,"zr":["#ffffff","#ffffff","#ffffff","#ffffff","#ffffff","#ffffff"]}],"zm":50.92},

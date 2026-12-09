@@ -1,3 +1,4 @@
+/* BASİT MOD ilk adres */ try { window.__kzIlkAdres = window.__kzIlkAdres || location.search; } catch (e) { }
 /* ============================================================================
    ORTAK YAKINLAŞTIRMA VE GEZİNME MOTORU            kitapzoom.js   (02.10.2026)
    ----------------------------------------------------------------------------
@@ -507,6 +508,10 @@
       if (!e.target.closest(YOKSAY) && !kkYanki(e)) {                       /* YÖNERGE VURGUSU (03.11.2026): yönergeye dokununca ders o etkinliğin BAŞINDAN; */
         var yn0 = dsYonAltta(e.clientX, e.clientY);                          /* etkinliğin içi dersi ortasından açmaz (eski «dokun ders aç» kalktı) */
         if (yn0) { dsSorKapat(); dsEbBasla(yn0.s, yn0.g); sonBolge = Date.now(); return; }
+      }
+      if (!e.target.closest(YOKSAY) && !kkYanki(e) && basitAcik()) {        /* BASİT MOD: etkinliğin alanına dokunuş → ders o etkinlikten */
+        var be0 = basitEtkAltta(e.clientX, e.clientY);
+        if (be0) { dsSorKapat(); dsEbBasla(be0.s, be0.g); sonBolge = Date.now(); return; }
       }
       if (!e.target.closest(YOKSAY) && !kkYanki(e)) {                       /* KISMIN YERİ DERS KAPALIYKEN DE (02.11.2026) */
         var kp0 = dsKisimAltta(e.clientX, e.clientY);
@@ -3994,7 +3999,8 @@
     function dsAdimlar(s) {
       if (!(+s >= 1)) return [];                                 /* 0: ekranda adımlı sayfa yok */
       var v = dsVeri(), L = v && v.sayfa[String(s)];
-      return Array.isArray(L) ? L.filter(dsGecerli) : [];
+      L = Array.isArray(L) ? L.filter(dsGecerli) : [];
+      return (L.length && basitSayfa(s)) ? L.filter(basitAdim) : L;   /* BASİT MOD: vurgu ve cevap adımları yok */
     }
     /* ADIMLI SAYFADA BÜYÜTME YOK (02.11.2026) — öğretmen: "ders modu eklenen sayfada bi
        yere dokununca flipbook motorundaki yaklaştırma özelliği devreye giriyor, buna gerek
@@ -4072,6 +4078,7 @@
     function dsTusGuncelle() {
       var y = dsYetki();
       if (y && !DS.yuk) dsYukle();
+      basitTusGuncelle();                                           /* BASİT MOD düğmesi */
       var b = DS.tus; if (!b) return;
       var once = b.hidden;
       b.hidden = !(y && dsVeri() && (DS.aktif || dsGorunenAdimli().length));   /* yalnız adımı olan sayfada (ders açıkken her sayfada) */
@@ -5885,6 +5892,7 @@
     /* BOŞ ETKİNLİK (13.11.2026): adımları yalnız yakınlaştırma olan etkinlikte ders modu yok (düğme, yönerge vurgusu, dokunuş) */
     function dsEtkDolu(s) {
       var L = dsAdimlar(s);
+      if (basitSayfa(s)) return dsEtkinlikler(s).filter(function (g) { for (var i = g.bas; i <= g.son; i++) if (L[i] && L[i].t === 'yakin' && dsBantVar(L[i])) return true; return false; });   /* BASİT MOD */
       return dsEtkinlikler(s).filter(function (g) { for (var i = g.bas; i <= g.son; i++) { var a = L[i]; if (a && a.t !== 'yakin' && a.t !== 'eb' && !dsVideoAdim(a)) return true; } return false; });
     }
     function dsEbDugme(g) {                                          /* düğmenin yeri (% sayfa) */
@@ -6102,6 +6110,93 @@
       dsSorKapat(); dsEbBasla(hed.s, hed.e.g);
       return true;
     }
+    /* ==============================================================
+       BASİT MOD (09.12.2026) — öğretmen: «basit mod … sunum modları olmayan ama ses kısmı olabilir, ses vurguları ve
+       otomatik kısımlar olmasın, sonra zamanla sayfa sayfa sunum modu oluştururuz» · «ders modundaki gibi çalışacak tek fark
+       adım adım vurgu ve cevaplar açılmayacak».
+       Ayar: ders.js / icindekiler.js → "basit": {"acik": 0|1, "hazir": [sayfa, …]}. Öncelik: adresteki ?mod= › bu cihazdaki
+       seçim (yan menüde «Basit mod») › kitabın ayarı. Hazır sayfa: her şey sunum modundaki gibi.
+       ============================================================== */
+    var BASIT_AN = 'kzMod|' + (function () { try { return location.pathname; } catch (e) { return ''; } })();
+    var BASIT_URL = (function () {
+      var m = /[?&]mod=(basit|sunum)(?:&|$)/.exec(kok.__kzIlkAdres || ''), v = m ? m[1] : '';
+      try { if (v) localStorage.setItem(BASIT_AN, v); else v = localStorage.getItem(BASIT_AN) || ''; } catch (e) { }
+      return v === 'basit' || v === 'sunum' ? v : '';
+    })();
+    var BASIT_KC = null;
+    var BASIT_ADIM = { eb: 1, yakin: 1, ortu: 1 };                    /* basit sayfada kalan adımlar */
+    function basitAdim(a) { return !!(a && BASIT_ADIM[a.t]); }
+    function basitAyar() {
+      if (BASIT_URL === 'sunum') return null;
+      var b = null;
+      try { var d = kok.KITAP_DERS; if (d && d.basit && typeof d.basit === 'object') b = d.basit; } catch (e) { }
+      if (!b) { try { var v = icVeri(); if (v && v.basit && typeof v.basit === 'object') b = v.basit; } catch (e) { } }
+      if (b && (b.acik || BASIT_URL === 'basit')) return b;
+      return BASIT_URL === 'basit' ? { acik: 1, hazir: (b && b.hazir) || [] } : null;
+    }
+    function basitAcik() { return !!basitAyar(); }
+    function basitSayfa(s) {                                          /* basit modda ve bu sayfa «hazır» değil */
+      var b = basitAyar(); if (!b) return false;
+      var H = Array.isArray(b.hazir) ? b.hazir : [];
+      for (var i = 0; i < H.length; i++) if (+H[i] === +s) return false;
+      return true;
+    }
+    function basitKisim(K) {                                          /* yalnız hazır sayfadaki seslerin kısımları (ses bütün kalır ya da bütün gider: dizinler bozulmaz) */
+      var b = basitAyar(), imza = JSON.stringify((b && b.hazir) || []);
+      if (BASIT_KC && BASIT_KC.K === K && BASIT_KC.imza === imza) return BASIT_KC.V;
+      var V = {};
+      Object.keys(K).forEach(function (u) {
+        var L = K[u]; if (!Array.isArray(L)) return;
+        if (L.some(function (p) { return p && +p.sayfa >= 1 && !basitSayfa(+p.sayfa); })) V[u] = L;
+      });
+      BASIT_KC = { K: K, imza: imza, V: V };
+      return V;
+    }
+    function basitEtkAltta(x, y) {                                    /* ders kapalıyken dokunuş, basit sayfada bir etkinliğin alanında mı */
+      if (!dsVeri() || !dsYetki() || dsIzleyen()) return null;
+      var bul = null;
+      kkGorunen().forEach(function (s) {
+        if (bul || !basitSayfa(s) || !dsAdimlar(s).length) return;
+        var p = dsSayfaNokta(s, x, y); if (!p) return;
+        var A = [];
+        dsEtkDolu(s).forEach(function (g) {
+          var u = dsEtkUzanim(s, g);
+          if (u && p.y >= u.y1 - 0.5 && p.y <= u.y2 + 0.5) A.push({ g: g, h: u.y2 - u.y1 });
+        });
+        if (!A.length) return;
+        A.sort(function (a, b) { return a.h - b.h; });
+        bul = { s: s, g: A[0].g };
+      });
+      return bul;
+    }
+    function basitTusGuncelle() {                                     /* yan menüde «Basit mod»: bu cihazda açar / kapatır */
+      try {
+        var b = document.getElementById('tBasit');
+        var gor = !!(dsYetki() && dsVeri() && !dsIzleyen());
+        if (!b) {
+          if (!gor) return;
+          b = document.createElement('button');
+          b.type = 'button'; b.className = 'tus etiketli kz-basit-tus'; b.id = 'tBasit';
+          b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12h8"/></svg><span>Basit mod</span>';
+          b.addEventListener('click', function (e) {
+            if (kkYanki(e)) return;
+            var ac = !basitAcik();
+            try { localStorage.setItem(BASIT_AN, ac ? 'basit' : 'sunum'); } catch (x) { }
+            kkTost(ac ? 'Basit mod açılıyor: vurgu ve cevap yalnız hazır sayfalarda' : 'Basit mod kapanıyor: sunum modu her sayfada');
+            setTimeout(function () { try { location.reload(); } catch (x) { } }, 350);
+          });
+          var tam = document.getElementById('tTamEkran');
+          if (tam && tam.parentNode) tam.parentNode.insertBefore(b, tam); else return;
+        }
+        b.hidden = !gor;
+        var acik = basitAcik();
+        b.setAttribute('aria-pressed', acik ? 'true' : 'false');
+        b.classList.toggle('aktif', acik);
+        b.title = acik ? 'Basit mod açık — kapatınca sunum modu her sayfada' : 'Basit mod: ders modu yalnız yakınlaştırmayla; vurgu ve cevap yalnız hazır sayfalarda';
+        b.setAttribute('aria-label', 'Basit mod');
+      } catch (e) { }
+    }
+    kok.KitapBasit = function () { return basitAcik(); };
     function dsEbBasla(s, g) {                                       /* ders bu etkinliğin başından */
       var taban = g.ebi >= 0 ? g.ebi : g.bas;                         /* ETKİNLİK DEĞİŞİNCE (04.11.2026): yalnız bu etkinlik açık */
       if (DS.aktif) {
@@ -6133,6 +6228,7 @@
           return false;
         });
       });
+      if (sec && basitSayfa(sec.s)) return null;                         /* BASİT MOD: ses düğmesi yalnız sesi çalar */
       return sec;
     }
     /* YALNIZ DÜĞMEYE DOKUNUŞ (26.11.2026) — öğretmen: "sunum moduna girebilmek için sarı vurgulu yönergeye veya ilgili karekoda
@@ -8885,7 +8981,7 @@
       oyn: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.6v12.8L18.6 12z"/></svg>',
       dur: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.2" y="5.2" width="4.1" height="13.6" rx="1.2"/><rect x="13.7" y="5.2" width="4.1" height="13.6" rx="1.2"/></svg>'
     };
-    function ksVeri() { var V = icVeri(); return (V && V.kisim && typeof V.kisim === 'object') ? V.kisim : null; }
+    function ksVeri() { var V = icVeri(), K = (V && V.kisim && typeof V.kisim === 'object') ? V.kisim : null; return (K && basitAcik()) ? basitKisim(K) : K; }   /* BASİT MOD: kısım yalnız hazır sayfada */
     var KS_ANAH = {}, KS_ANAH_N = 0, KS_ANAHK = { V: null, M: {} }, KS_ISR = null, KS_KC = null;   /* KISIM HIZLI (01.12.2026): s.24/25'te ders açılırken sayfa 40 sn donuyordu (ksAnah binlerce kez) */
     function ksAnah(y) {
       var k = String(y || ''), v = KS_ANAH[k]; if (v !== undefined) return v;
@@ -9794,6 +9890,7 @@
       pinch: function () { return { akici: AKICI, aktif: pinchAktif, kilit: !!flip.kilitli }; },  /* deneme için (24.10.2026) */
       ip: ipDis,                           /* ayraç ipi (27.10.2026) */
       ders: dsDis,                         /* ders modu (29.10.2026) */
+      basit: function () { return { acik: basitAcik(), ayar: basitAyar() }; },   /* BASİT MOD (09.12.2026) */
       tazele: YT,                          /* yerel tazeleme (29.10.2026) */
       icindekiler: icDis,                  /* içindekiler (29.10.2026) */
       dokun: dkDis,                        /* dokunma alanları (30.10.2026) */

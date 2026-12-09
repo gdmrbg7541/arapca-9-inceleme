@@ -66,7 +66,7 @@
       b.style.left = h.x + '%'; b.style.top = h.y + '%';
       b.style.width = h.w + '%'; b.style.height = h.h + '%';
       b.dataset.k = h.k;
-      b.title = k.ad + (k.tur === 'eba' ? ' — EBA’da açılır (internet gerekir)' : '');
+      b.title = k.ad + (k.tur === 'eba' && !k.yerel ? ' — EBA’da açılır (internet gerekir)' : '');
       b.setAttribute('aria-label', k.ad);
       b.innerHTML = SVG[k.tur] + '<b>' + (k.tur === 'eba' ? (k.et || 'EBA') : (TUR_AD[k.tur] + ' ' + k.no)) + '</b>';
       b.addEventListener('click', function (e) { e.stopPropagation(); ac(h.k); });
@@ -201,8 +201,10 @@
   var calanK = null;
   /* Analytics olayı: hangi ses/etkinlik/video açıldı (gtag yoksa sessizce geçer) */
   function olay(ad, veri) { try { if (window.gtag) window.gtag('event', ad, veri); } catch (e) {} }
+  function basitYerel(k) { try { return !!(k && k.tur === 'eba' && k.yerel && window.KitapBasit && window.KitapBasit()); } catch (e) { return false; } }
   function ac(i) {
     var k = K.kaynak[i];
+    if (basitYerel(k)) k = { tur: 'etkinlik', ad: k.ad, s: k.s, no: k.no, yol: k.yerel };   /* BASİT MOD · EBA'YA GİTMEDEN (09.12.2026): kitabın içindeki kopya */
     olay((K.olay || 'kitap6') + '_kaynak', { kaynak_turu: k.tur, kaynak_adi: k.ad, kitap_sayfasi: k.s });
     if (k.tur === 'ses') return sesCal(i);
     var sayfaMi = /\.html?(\?|#|$)/i.test(k.yol || '');          /* ÜNİTE ŞARKISI (08.12.2026): sözlü şarkı sayfası etkinlik penceresinde */
