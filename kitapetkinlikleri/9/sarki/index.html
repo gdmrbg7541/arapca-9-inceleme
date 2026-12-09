@@ -18,13 +18,19 @@
   header { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:14px 22px; background:#fff; border-bottom:1px solid var(--line); }
   h1 { margin:0; font-size:clamp(26px, 4vw, 40px); color:var(--ink); }
   .rozet { font-size:clamp(14px, 1.8vw, 18px); color:var(--teal); background:#E8F4F3; border-radius:999px; padding:6px 14px; white-space:nowrap; }
-  main { flex:1; overflow-y:auto; padding:26px 18px 30px; scroll-behavior:smooth; }
-  .satir { display:block; width:100%; max-width:980px; margin:0 auto 12px; padding:14px 22px; border:2px solid transparent; border-radius:18px;
-           background:var(--paper); font:inherit; color:var(--ink2); font-size:clamp(24px, 3.4vw, 40px); line-height:1.7; text-align:center;
+  main { flex:1; overflow-y:auto; padding:22px 2.5vw 30px; scroll-behavior:smooth; }
+  .satir { display:block; width:100%; max-width:none; margin:0 auto 14px; padding:16px 26px; border:2px solid transparent; border-radius:18px;
+           background:var(--paper); font:inherit; color:var(--ink2); font-size:clamp(34px, 5.4vw, 76px); line-height:1.6;   /* SÖZLER BÜYÜK (09.12.2026) */ text-align:center;
            cursor:pointer; transition:background .25s, color .25s, border-color .25s, transform .25s; }
   .satir:hover { border-color:var(--line); }
   .satir.yanan { background:#FFF4DC; border-color:var(--gold); color:var(--ink); transform:scale(1.02); }
   .satir.gecti { color:var(--muted); }
+  /* ŞARKI KARAOKE (09.12.2026): çalan satırda kelime kelime renk dolması (sağdan sola) */
+  .satir .k { display:inline-block; padding:0 .06em; border-radius:10px; }
+  .satir.yanan .k { color:transparent; -webkit-text-fill-color:transparent; -webkit-background-clip:text; background-clip:text;
+                    background-image:linear-gradient(to left, var(--teal) 0, var(--teal) calc(var(--p, 0%) - 6%), #A9B3C7 calc(var(--p, 0%) + 6%), #A9B3C7 100%);
+                    background-size:100% 100%; background-repeat:no-repeat; transition:filter .2s; }
+  .satir.yanan .k.su { filter:drop-shadow(0 0 6px rgba(23,129,126,.35)); }
   footer { background:#fff; border-top:1px solid var(--line); padding:12px 22px 16px; direction:ltr; }
   .cubuk { position:relative; height:12px; border-radius:6px; background:var(--line); cursor:pointer; touch-action:none; }
   .dolu { position:absolute; inset:0 auto 0 0; width:0; border-radius:6px; background:var(--teal); }
@@ -38,9 +44,17 @@
   button.d.ana svg { fill:currentColor; stroke:none; width:30px; height:30px; }
   button.d.acik { background:#E8F4F3; border-color:var(--teal); color:var(--teal); }
   button.hiz { width:auto; min-width:64px; padding:0 14px; border-radius:27px; font:16px system-ui, sans-serif; }
+  /* YENİ SEKME (09.12.2026): tarayıcı sesi kendiliğinden başlatmazsa büyük başlat düğmesi */
+  #baslat { position:fixed; inset:0; z-index:50; display:none; align-items:center; justify-content:center; flex-direction:column; gap:18px;
+            background:rgba(255,253,248,.78); border:0; cursor:pointer; font:inherit; color:var(--ink); -webkit-tap-highlight-color:transparent; }
+  #baslat.acik { display:flex; }
+  #baslat .daire { width:clamp(120px, 16vw, 190px); height:clamp(120px, 16vw, 190px); border-radius:50%; background:var(--teal); display:flex; align-items:center; justify-content:center; box-shadow:0 10px 30px rgba(23,129,126,.35); }
+  #baslat .daire svg { width:50%; height:50%; fill:#fff; margin-left:6%; }
+  #baslat span { font-size:clamp(24px, 3vw, 38px); }
 </style>
 </head>
 <body>
+<button type="button" id="baslat" aria-label="Şarkıyı başlat"><div class="daire"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div><span>Şarkıyı başlat</span></button>
 <header><h1 id="baslik"></h1><span class="rozet" id="rozet"></span></header>
 <main id="sozler"></main>
 <footer>
@@ -87,12 +101,42 @@
   document.title = u + '. Ünite Şarkısı';
   $('baslik').textContent = D.b; $('rozet').textContent = D.r;
   ses.src = MAT + 'unite_' + u + '_sarki.mp3';
+  /* ŞARKI KARAOKE: kelime zamanları — satırın söylenme aralığı (bu satırın başı → sonraki satırın başı − 0,3 sn),
+     kelimelere hece (üstün/esre/ötre/tenvin) sayısıyla orantılı bölünür */
+  function hece(w) { return Math.max(1, (w.match(/[\u064B-\u0650]/g) || []).length) + 0.4; }
+  var ort = D.z.length > 1 ? (D.z[D.z.length - 1] - D.z[0]) / (D.z.length - 1) : 5;
+  var KZ = D.s.map(function (t, i) {
+    var b = D.z[i], e = (i + 1 < D.z.length ? D.z[i + 1] : b + ort) - 0.3;
+    var ws = t.split(/\s+/), top = ws.reduce(function (a, w) { return a + hece(w); }, 0), x = b;
+    return ws.map(function (w) { var d = (e - b) * hece(w) / top, z = [x, x + d]; x += d; return z; });
+  });
   D.s.forEach(function (t, i) {
-    var b = document.createElement('button'); b.type = 'button'; b.className = 'satir'; b.textContent = t;
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'satir';
+    t.split(/\s+/).forEach(function (w, j) {                       /* ŞARKI KARAOKE: her kelime ayrı */
+      if (j) b.appendChild(document.createTextNode(' '));
+      var k = document.createElement('span'); k.className = 'k'; k.textContent = w;
+      k.addEventListener('click', function (e) { e.stopPropagation(); var z = KZ[i][j]; ses.currentTime = z[0] + 0.01; if (ses.paused) cal(); guncelle(); });
+      b.appendChild(k);
+    });
     b.addEventListener('click', function () { ses.currentTime = D.z[i] + 0.01; if (ses.paused) cal(); guncelle(); });
     sozler.appendChild(b);
   });
   var R = [].slice.call(sozler.children);
+  var K = R.map(function (r) { return [].slice.call(r.querySelectorAll('.k')); });
+  function kelimeler() {                                          /* ŞARKI KARAOKE: dolma yüzdeleri */
+    var t = ses.currentTime || 0, k = satirNo(t);
+    K.forEach(function (ks, i) {
+      if (i !== k) { if (ks._d) { ks.forEach(function (s) { s.style.removeProperty('--p'); s.classList.remove('su'); }); ks._d = 0; } return; }
+      ks._d = 1;
+      ks.forEach(function (s, j) {
+        var z = KZ[i][j], p = t <= z[0] ? 0 : t >= z[1] ? 100 : (t - z[0]) / (z[1] - z[0]) * 100;
+        var pp = p <= 0 ? '-8%' : p >= 100 ? '108%' : (p * 1.16 - 8).toFixed(1) + '%';
+        if (s._p !== pp) { s.style.setProperty('--p', pp); s._p = pp; }
+        s.classList.toggle('su', p > 0 && p < 100);
+      });
+    });
+  }
+  (function dongu() { kelimeler(); requestAnimationFrame(dongu); })();
   function dk(s) { s = Math.max(0, Math.floor(s || 0)); return Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); }
   function satirNo(t) { var k = -1; for (var i = 0; i < D.z.length; i++) if (t >= D.z[i]) k = i; return k; }
   function guncelle() {
@@ -107,7 +151,15 @@
     }
   }
   var IK_CAL = '<path d="M8 5v14l11-7z"/>', IK_DUR = '<path d="M6 5h4v14H6zM14 5h4v14h-4z"/>';
-  function cal() { var p = ses.play(); if (p && p.catch) p.catch(function () { }); }
+  /* BASLAT (09.12.2026): yeni sekmede tarayıcı kendiliğinden çalmayı engeller; o zaman büyük düğme çıkar,
+     düğme bütün ekranı kapladığı için ekranın herhangi bir yerine dokununca şarkı başlar ve takip yürür. */
+  var bas = document.getElementById('baslat');
+  function cal() {
+    var p = ses.play();
+    if (p && p.then) p.then(function () { bas.classList.remove('acik'); }, function (e) { if (e && e.name === 'NotAllowedError') bas.classList.add('acik'); });
+  }
+  bas.addEventListener('click', function (e) { e.stopPropagation(); bas.classList.remove('acik'); cal(); });
+  ses.addEventListener('play', function () { bas.classList.remove('acik'); });
   ses.addEventListener('play', function () { $('calIk').innerHTML = IK_DUR; $('cal').setAttribute('aria-label', 'Durdur'); });
   ses.addEventListener('pause', function () { $('calIk').innerHTML = IK_CAL; $('cal').setAttribute('aria-label', 'Çal'); });
   ses.addEventListener('timeupdate', guncelle); ses.addEventListener('loadedmetadata', guncelle); ses.addEventListener('seeked', guncelle);
@@ -122,7 +174,16 @@
   cub.addEventListener('pointerdown', function (e) { cub.setPointerCapture(e.pointerId); yerAl(e); });
   cub.addEventListener('pointermove', function (e) { if (cub.hasPointerCapture(e.pointerId)) yerAl(e); });
   document.addEventListener('keydown', function (e) { if (e.key === ' ') { e.preventDefault(); $('cal').click(); } });
-  guncelle(); cal();
+  guncelle();
+  /* SES GÖRÜNTÜYLE (09.12.2026): «önce ses açılıyor sonra görüntü geliyor». Ses artık sayfa yüklenip (kitabın
+     «Etkinlik açılıyor…» perdesi kalkar), yazı tipi gelip sözler ekrana çizildikten ve ses çalmaya hazır olduktan sonra başlar. */
+  function hazir(f) {
+    var n = 3, bir = function () { if (--n === 0) requestAnimationFrame(function () { requestAnimationFrame(function () { setTimeout(f, 120); }); }); };
+    if (document.readyState === 'complete') bir(); else addEventListener('load', bir, { once: true });
+    (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(bir, bir);
+    if (ses.readyState >= 3) bir(); else { var b1 = false, g = function () { if (!b1) { b1 = true; bir(); } }; ses.addEventListener('canplay', g, { once: true }); setTimeout(g, 4000); }
+  }
+  hazir(cal);
 })();
 </script>
 </body>
