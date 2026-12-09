@@ -4438,9 +4438,9 @@
           if (wi >= 0 && Array.isArray(q.kl) && q.kl[wi]) R.push({ b: r, kv: wi, x: [q.kl[wi]] });
           return;
         }
-        if (m[2]) { var e = q.p[+m[3]]; R.push({ b: r, es: 1, x: [X[e[0]], X[e[1]]] }); } else R.push({ b: r, x: [X[+m[3]]].concat(q.t === 'pick' ? dsCvEk(q, +m[3]) : []) });   /* EK KUTU */
+        if (m[2]) { var e = q.p[+m[3]]; R.push({ b: r, es: 1, x: [X[e[0]], X[e[1]]] }); } else R.push({ b: r, x: [X[+m[3]]].concat(q.t === 'pick' && !q.ekd ? dsCvEk(q, +m[3]) : []) });   /* EK KUTU · EK KUTU DOKUNULMAZ (09.12.2026): «ekd» */
       });
-      Q.forEach(function (q) { if (q && q.t === 'pick' && !dsKav(q)) (q.x || []).forEach(function (x, j) { if (x && (q.ok || []).indexOf(j) < 0) R.push({ b: 'y', x: [x].concat(dsCvEk(q, j)) }); }); });   /* EK KUTU: yanlış şıkkın resimdeki yeri de ✗ */
+      Q.forEach(function (q) { if (q && q.t === 'pick' && !dsKav(q)) (q.x || []).forEach(function (x, j) { if (x && (q.ok || []).indexOf(j) < 0) R.push({ b: 'y', x: [x].concat(q.ekd ? [] : dsCvEk(q, j)) }); }); });   /* EK KUTU: yanlış şıkkın resimdeki yeri de ✗ (ekd: yalnız kelime) */
       return R;
     }
     function dsCvVurguKur(s, a, j) {
@@ -4715,10 +4715,10 @@
         if (!q) return;
         var X = q.x || [], B = function (i) { return rk[qi + ':' + i]; };
         if (q.t === 'pick' && dsKav(q)) dsKav(q).forEach(function (w, n) { h += dsKavCiz(X, w, 'cv-fill cv-kav kav-' + (n % 10), B(w[0]), oran); });   /* KELİME AVI LİSTE: renk · çapraz kelime eğik kapsül */   /* KELİME AVI */
-        else if (q.t === 'pick') (q.ok || []).forEach(function (i) { var r = X[i], m = q.m || 'ring'; if (!r) return; if (m === 'hrk') { h += dsCvHareke((q.bx && q.bx[i]) || r, (q.h || [])[i], B(i)); return; }   /* HAREKE ÇİZİM (01.12.2026) */ if (m === 'renk') { h += dsCvRenk((q.bx && q.bx[i]) || r, B(i), y); return; } h += dsCvKutu(r, 'cv-' + m, m === 'tick' ? DS_CV_TIK : '', B(i)); dsCvEk(q, i).forEach(function (r2) { h += dsCvKutu(r2, 'cv-ring2 cv-ek', '', B(i)); }); });   /* EK KUTU (04.12.2026) */   /* HAREKE KIRMIZI (01.12.2026) */
+        else if (q.t === 'pick') (q.ok || []).forEach(function (i) { var r = X[i], m = q.m || 'ring'; if (!r) return; if (m === 'hrk') { h += dsCvHareke((q.bx && q.bx[i]) || r, (q.h || [])[i], B(i)); return; }   /* HAREKE ÇİZİM (01.12.2026) */ if (m === 'renk') { h += dsCvRenk((q.bx && q.bx[i]) || r, B(i), y); return; } h += dsCvKutu(r, 'cv-' + m, m === 'tick' ? DS_CV_TIK : '', B(i)); dsCvEk(q, i).forEach(function (r2) { h += dsCvKutu(r2, 'cv-ring2 cv-ek', '', B(i)); if (q.ekm === 'tik') { var tw = 3.2, th = tw / (+((kok.KITAP_VERI || {}).oran) > 0 ? +kok.KITAP_VERI.oran : 1.41); h += dsCvKutu([r2[0] + r2[2] - tw * 0.55, r2[1] - th * 0.45, tw, th], 'cv-tick cv-ektik', DS_CV_TIK, B(i)); } }); });   /* EK KUTU (04.12.2026) · EK KUTUDA TİK (09.12.2026): «ekm» tik */   /* HAREKE KIRMIZI (01.12.2026) */
         else if (q.t === 'tf') X.forEach(function (r, i) { if (!r) return; var d = +(q.a || [])[i] === 1; h += dsCvKutu(r, d ? 'cv-dogru' : 'cv-yanlis', d ? DS_CV_TIK : DS_CV_CARPI, B(i)); });
         else if (q.t === 'shape') X.forEach(function (r, i) { var sk = DS_CV_SEKIL[(q.a || [])[i]]; if (r && sk) h += dsCvKutu(r, 'cv-sekil', '<svg viewBox="0 0 40 40" aria-hidden="true">' + sk + '</svg>', B(i)); });
-        else if (q.t === 'fill' || q.t === 'seq') X.forEach(function (r, i) { var t = (q.a || [])[i]; if (r && t != null && t !== '') h += dsCvZr(q.zr && q.zr[i], dsCvKutu(r, 'cv-yaz' + (dsCvYerineMi(X, i) ? ' cv-yerine' : '') + (q.ince ? ' cv-bit' : '') + (q.sf === 1 || (Array.isArray(q.sf) && q.sf.indexOf(i) >= 0) ? ' cv-seffaf' : ''), q.ince ? dsCvYazi(String(t), r, q.fs, oran).replace('<b lang', '<b class="cv-ince" lang') : dsCvYazi(String(t), r, q.fs, oran), dsCvBg(q, i, rk, B))); });   /* SEÇİNCE YAZ: bağlı şıkla birlikte açılır · BULMACA: birden çok şıkka bağlı harf */
+        else if (q.t === 'fill' || q.t === 'seq') X.forEach(function (r, i) { var t = (q.a || [])[i]; var lz = q.t === 'fill' && Array.isArray(q.ls) && Array.isArray(q.ls[i]) && q.ls[i].length === 4 ? q.ls[i] : null; if (r && t != null && t !== '' && lz && B(i) != null) h += dsCvKutu(lz, 'cv-ustciz', '', B(i));   /* LİSTEDEN ÜSTÜ ÇİZİLİR (09.12.2026) */ if (r && t != null && t !== '') h += dsCvZr(q.zr && q.zr[i], dsCvKutu(r, 'cv-yaz' + (dsCvYerineMi(X, i) ? ' cv-yerine' : '') + (q.ince ? ' cv-bit' : '') + (q.sf === 1 || (Array.isArray(q.sf) && q.sf.indexOf(i) >= 0) ? ' cv-seffaf' : ''), q.ince ? dsCvYazi(String(t), r, q.fs, oran).replace('<b lang', '<b class="cv-ince" lang') : dsCvYazi(String(t), r, q.fs, oran), dsCvBg(q, i, rk, B))); });   /* SEÇİNCE YAZ: bağlı şıkla birlikte açılır · BULMACA: birden çok şıkka bağlı harf */
         else if (q.t === 'svg') X.forEach(function (r, i) { var sv = dsCvSvg((q.s || [])[i], (q.d || [])[i], (q.ay || [])[i]); if (r && sv) h += dsCvKutu(r, 'cv-svg', sv, B(i)); });   /* CEVAPTA ANİMASYONLU SVG (06.12.2026) */
         else if (q.t === 'iz') X.forEach(function (r, i) { var Y = (q.iz || [])[i]; if (r && Y) h += dsCvIz(r, Y, B(i), oran, q.hz); });   /* YAZI HIZI (11.11.2026) */   /* YAZILIŞ */
         else if (q.t === 'match') {
@@ -4763,6 +4763,8 @@
     function dsKlSil(s, J) {                                           /* silgi: etkinliğin yazılanları */
       var K = dsKlOku();
       J.forEach(function (j) { delete K[s + ':' + j]; if (dsKlCanli(s, j) && dsCvVurguMu(dsAdimlar(s)[j])) { DS_CVA[s + ':' + j] = []; dsCvUygula0(s, j); } });
+      try { var yz = kkYuz(s); if (yz) J.forEach(function (j) { [].forEach.call(yz.querySelectorAll('.ds-cvd[data-cvd="' + j + '"] i'), function (e) {   /* SİLGİ ÇARPILARI DA SİLER (09.12.2026) */
+        [].forEach.call(e.querySelectorAll('.dvm'), function (v) { v.parentNode.removeChild(v); }); e.classList.remove('dv-yanlis'); e.classList.remove('dv-isaretli'); }); }); } catch (e) { }
       dsKlYaz(); dsKlCiz(); try { dsBarYaz(); } catch (e) { }
     }
     function dsKlCiz() {                                               /* derste olmayan yazılı cevaplar sayfanın üstünde */
@@ -6568,7 +6570,7 @@
       var aE = L[i], QE = aE && aE.t === 'cevap' && dsCvMod(aE) ? dsCevapVeri(aE) : null;   /* EŞLEŞTİRME BEKLER (25.11.2026): eşleştirme bitmeden «birlikte» adım açılmaz */
       if (QE && QE.some(function (q) { return q && q.t === 'match'; }) && dsCvL(s, i).length < dsCvN(aE)) return;
       if (n.t === 'cevap' && n.sb) { dsSesSonuBekle(s, i); return; }   /* DİNLE SEÇ (30.11.2026): ses bitince açılır */
-      if (n.bas === 'ile') { dsAdimaGit(i + 1, true); return; }
+      if (n.bas === 'ile' && !(typeof n.zm === 'number' && typeof L[i].zm === 'number' && n.zm - L[i].zm > 3)) { dsAdimaGit(i + 1, true); return; }   /* «BİRLİKTE» ZAMANDAN ÖNCE GELMEZ (09.12.2026): şeritte belirgin sonraysa beklenir */
       if (n.bas === 'sonra') {
         var gk = Math.max(0, Math.min(60, +n.gk || 0));
         DS_ZT = setTimeout(function () { if (DS.aktif && DS.s === s && DS.i === i) dsAdimaGit(i + 1, true); }, gk * 1000);
@@ -8998,11 +9000,14 @@
     function ksKisimlar(src) {                                        /* KISIM HIZLI (01.12.2026): aynı iş içinde hesap bir kez, her çağrıya kopya */
       var V = ksVeri(); if (!V || !src) return [];
       if (!KS_KC || KS_KC.V !== V) { KS_KC = { V: V, M: {} }; Promise.resolve().then(function () { KS_KC = null; }); }
-      var kc = String(src), C = KS_KC.M[kc];
-      if (!C) C = KS_KC.M[kc] = ksKisimlar0(V, src);
+      var ps = ksPs(), kc = ps + '|' + String(src), C = KS_KC.M[kc];   /* BAŞKA SAYFANIN YÖNERGESİ (09.12.2026): derste sayfaya göre */
+      if (!C) C = KS_KC.M[kc] = ksKisimlar0(V, src, ps);
       return C.map(function (o) { var c = {}, x; for (x in o) c[x] = o[x]; if (o.gy) c.gy = { x1: o.gy.x1, y1: o.gy.y1, x2: o.gy.x2, y2: o.gy.y2, sayfa: o.gy.sayfa }; return c; });
     }
-    function ksKisimlar0(V, src) {                                    /* çalan dosyanın kısımları (sıralı, geçerli olanlar) */
+    /* BAŞKA SAYFANIN YÖNERGESİ OKUNMAZ (09.12.2026) — öğretmen: «101/5 yönergeyi doğru okumuyor». İki sayfanın ortak sesinde (s.100 sesi 101/5'te,
+       s.80 sesi 81/6'da) derste açık sayfa başkaysa, öbür sayfanın yönergesini okuyan kısım çalınmaz (sesten çıkarılmış gibi). Ders kapalıyken değişmez. */
+    function ksPs() { return DS.aktif ? (+DS.s || 0) : 0; }
+    function ksKisimlar0(V, src, ps) {                                    /* çalan dosyanın kısımları (sıralı, geçerli olanlar) */
       var a = ksAnah(src), L = null, kk;
       if (KS_ANAHK.V !== V) KS_ANAHK = { V: V, M: {} };                  /* dosya → anahtar eşlemesi */
       kk = KS_ANAHK.M[a];
@@ -9031,7 +9036,8 @@
           }
           return o;
         })
-        .sort(function (x, y) { return x.b - y.b; });
+        .sort(function (x, y) { return x.b - y.b; })
+        .map(function (o) { if (ps && !o.at && o.sayfa >= 1 && o.sayfa !== ps && ksYonergeMi(o) === true) { o.at = 1; o.sy = 1; delete o.cb; } return o; });   /* BAŞKA SAYFANIN YÖNERGESİ */
     }
     /* ÇUBUKTA HEP RAKAM (03.11.2026) — öğretmen: "zaman çizgisinde hep rakamlar olsun, yönerge için rakam yazmasın,
        türkçe yönerge yazsın … böylelikle otomotik olarak yönerge dışındakilerin rakamı tutmuş olur". */
@@ -9195,8 +9201,8 @@
     function ksGuncelle(K, zorla) {
       if (!K) return;
       var el = K.el, src = el.getAttribute('src') || '', zp = (ZS.el === el && ZS.P.length) ? ZS.P : null, P, i;
-      if (zorla || src !== K.src || K.v !== KS.v || zp !== K.zp) {    /* dosya / veri / dinleme etkinliği değişti */
-        K.src = src; K.v = KS.v; K.zp = zp;
+      if (zorla || src !== K.src || K.v !== KS.v || zp !== K.zp || K.ps !== ksPs()) {    /* dosya / veri / dinleme etkinliği değişti · BAŞKA SAYFANIN YÖNERGESİ: dersin sayfası */
+        K.src = src; K.v = KS.v; K.zp = zp; K.ps = ksPs();
         var L = ksKisimlar(src);
         K.konum = !L.length && !!zp;
         K.P = L.length ? L : (zp ? zp.map(function (p) { return { b: +p.b, s: +p.s, ad: '' }; }) : []);

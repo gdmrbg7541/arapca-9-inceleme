@@ -1369,7 +1369,13 @@ html.ds-ders .ds-ebd > .ds-yon.aktif { background: rgba(250, 204, 21, .14); box-
 @keyframes dsCvCiz { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
 .ds-vek .ds-ciz.cv-ring, .ds-vek .ds-ciz.cv-ring2, .ds-vek .ds-ciz.cv-box, .ds-vek .ds-ciz.cv-fill, .ds-vek .ds-ciz.cv-es { animation: dsCvPop .4s cubic-bezier(.3, 1.4, .5, 1) both; }
 @keyframes dsCvPop { from { transform: scale(.5); opacity: 0; } to { transform: none; opacity: 1; } }
-@media (prefers-reduced-motion: reduce) { .ds-vek .ds-ciz, .ds-vek .ds-ciz * { animation: none !important; } }
+/* LİSTEDEN ÜSTÜ ÇİZİLİR (09.12.2026): cevap açılınca listedeki kelimenin üstüne sağdan sola çizgi */
+.ds-vek .cv-ustciz { color: #D3121A; }
+.ds-vek.ds-rk:not(.ds-rkv) .cv-ustciz { color: var(--rk); }
+.ds-vek .cv-ustciz::before { content: ''; position: absolute; left: 0; right: 0; top: 30%; height: .3cqw; min-height: 2px; transform: translateY(-50%); background: currentColor; border-radius: .2cqw; transform-origin: right center; }   /* kelime kutusunun %30'u: harflerin gövdesi (taban çizgisi ~%37) */
+.ds-vek .ds-ciz.cv-ustciz::before { animation: dsCvUstCiz .45s ease-out both; }
+@keyframes dsCvUstCiz { from { transform: translateY(-50%) scaleX(0); } to { transform: translateY(-50%) scaleX(1); } }
+@media (prefers-reduced-motion: reduce) { .ds-vek .ds-ciz, .ds-vek .ds-ciz *, .ds-vek .ds-ciz.cv-ustciz::before { animation: none !important; } }
 
 /* VURGU SADE (06.11.2026): dokunma vurgusu daha az büyür (aynı adlı keyframes öncekinin yerine geçer) */
 @keyframes dvDalga {
@@ -2187,3 +2193,6 @@ html.ds-ders .ds-ebd > .ds-yon.zgizli { display: none; }
 .ds-vek .ds-ciz svg path.hrk-d { stroke-dasharray: none; animation: hrkDGel .45s ease-out both; }
 @keyframes hrkDGel { from { opacity: 0; } to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .ds-vek .ds-ciz svg path.hrk-d { animation: none; } }
+/* EK KUTUDA TİK (09.12.2026): resimdeki kutunun köşesinde beyaz zeminli yeşil ✓ (kitabın cevap rengi boyamaz) */
+.ds-vek .cv-ektik { background: #fff; border: .25cqw solid #1E8E3E; border-radius: 50%; box-shadow: 0 .2cqw .6cqw rgba(0,0,0,.18); }
+.ds-vek .cv-ektik svg, .ds-vek.ds-rk .cv-ektik svg { stroke: #1E8E3E !important; }
