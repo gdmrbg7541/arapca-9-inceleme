@@ -1094,3 +1094,62 @@
   else setTimeout(basla, 0);
 })();
 /* MOBİL MENÜ SON */
+
+/* ÜST ARAÇLAR BAŞ (11.12.2026) */
+/* ============================================================
+   ÜST ARAÇLAR (11.12.2026) — öğretmen: «sol menüden ileri geri tuşunu kaldıralım, kitabın üstüne bazı araçları alalım:
+   tam ekran, düğmeler, ipli sayfaya git, indir, hata bildir». Biçim kitapyan.css'te.
+   Düğmeler TAŞINIR (dinleyicileri yerinde); telefonda (html.mobil) .araclar'daki eski yerine döner ki mobil menü
+   çekmecesi onları eskisi gibi göstersin. Sonradan gelen düğme (Hata bildir) gelince şeride alınır.
+   ============================================================ */
+(function () {
+  'use strict';
+  var H = document.documentElement;
+  var SIRA = ['tTamEkran', 'tIpucu', 'tIpGit', 'tIndir', 'tHataBildir'];
+  var S = null, yer = {}, bek = 0;
+  function serit() {
+    if (S) return S;
+    S = document.createElement('div'); S.className = 'ua-serit'; S.setAttribute('role', 'toolbar'); S.setAttribute('aria-label', 'Araçlar');
+    document.body.appendChild(S); return S;
+  }
+  function genis() { return H.classList.contains('yanli') && !H.classList.contains('mobil'); }
+  function yerles() {
+    bek = 0;
+    var ar = document.querySelector('.ust .araclar'); if (!ar) return;
+    var g = genis(), s = serit(), L = [];
+    SIRA.forEach(function (id) { var b = document.getElementById(id); if (b) L.push(b); });
+    if (g) {
+      L.forEach(function (b) { if (b.parentNode !== s) yer[b.id] = { anne: b.parentNode, komsu: b.nextSibling }; });
+      /* istenen dizi: düğmeler, Hata bildir'den önce ayırıcı — yalnız farklıysa yeniden diz (gözlemci döngüye girmesin) */
+      var D = [];
+      L.forEach(function (b) {
+        if (b.id === 'tHataBildir' && D.length) { var a = s.querySelector('.ua-ayir'); if (!a) { a = document.createElement('i'); a.className = 'ua-ayir'; } D.push(a); }
+        D.push(b);
+      });
+      var ayni = s.children.length === D.length && D.every(function (e, i) { return s.children[i] === e; });
+      if (!ayni) { var es = s.querySelector('.ua-ayir'); if (es && D.indexOf(es) < 0) es.remove(); D.forEach(function (e) { s.appendChild(e); }); }
+    } else {
+      L.forEach(function (b) {
+        if (b.parentNode !== s) return;
+        var k = yer[b.id];
+        if (k && k.anne && k.anne !== s && k.anne.isConnected) { if (k.komsu && k.komsu.parentNode === k.anne) k.anne.insertBefore(b, k.komsu); else k.anne.appendChild(b); }
+        else ar.appendChild(b);
+      });
+    }
+    var v = g && L.length > 0;
+    if (H.classList.contains('ua-var') !== v) H.classList.toggle('ua-var', v);
+  }
+  function zamanla() { if (!bek) bek = requestAnimationFrame(yerles); }
+  function basla() {
+    yerles();
+    if (window.MutationObserver) {
+      new MutationObserver(zamanla).observe(H, { attributes: true, attributeFilter: ['class'] });
+      new MutationObserver(function () { if (genis()) zamanla(); }).observe(document.body, { childList: true, subtree: true });
+    }
+    window.addEventListener('resize', zamanla);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(basla, 30); });
+  else setTimeout(basla, 30);
+  window.addEventListener('load', function () { setTimeout(zamanla, 50); });
+})();
+/* ÜST ARAÇLAR SON */

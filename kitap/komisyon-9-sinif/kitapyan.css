@@ -566,3 +566,39 @@ html.mobil .alt .kz-alt { display: contents; }
   html.mobil .mm-hizli .tus, html.mobil .mm-dugme { height: 36px; }
 }
 /* MOBİL MENÜ SON */
+
+/* ÜST ARAÇLAR BAŞ (11.12.2026) */
+/* ============================================================
+   ÜST ARAÇLAR (11.12.2026) — öğretmen: «sol menü çok kalabalık olmuş: sol menüden ileri geri tuşunu kaldıralım
+   zaten kitapta var, kitabın üstüne bazı araçları alalım: tam ekran, düğmeler, ipli sayfaya git, indir, hata bildir;
+   en altta Daralt'ın altında gereksiz bir Menü düğmesi var».
+   Geniş ekranda (sol menü açıkken) bu beş düğme kitabın üstündeki ince şeride taşınır (kitapyan.js); telefonda
+   (html.mobil) yerlerine döner, mobil menü çekmecesi eskisi gibi.
+   ============================================================ */
+.ua-serit { display: none; }
+html.yanli:not(.mobil) .ua-serit {
+  display: flex; align-items: center; gap: 2px; position: fixed; z-index: 45; top: 7px; height: 42px; padding: 3px;
+  left: calc(var(--yan) + 5px + (100vw - var(--yan) - 5px) / 2); transform: translateX(-50%);
+  background: #fff; border: 1px solid rgba(31, 36, 48, .10); border-radius: 14px; box-shadow: 0 4px 16px -6px rgba(18, 32, 64, .28);
+  max-width: calc(100vw - var(--yan) - 40px); }
+html.yanli:not(.mobil).ua-var .sahne { top: 56px; }
+html.yanli:not(.mobil) .ua-serit .tus { width: auto; height: 34px; padding: 0 10px 0 8px; display: inline-flex; align-items: center; gap: 6px;
+  border-radius: 10px; background: transparent; white-space: nowrap; flex: none; margin: 0; }
+html.yanli:not(.mobil) .ua-serit .tus:hover { background: rgba(22, 160, 133, .10); color: var(--yesilK, #0E7C66); }
+html.yanli:not(.mobil) .ua-serit .tus.aktif { background: var(--yesil, #16A085); color: #fff; }
+html.yanli:not(.mobil) .ua-serit .tus svg { width: 18px; height: 18px; flex: none; }
+html.yanli:not(.mobil) .ua-serit .tus > span { display: inline !important; font-size: 13px; font-weight: 600; line-height: 1; }
+html.yanli:not(.mobil) .ua-serit .tus > span:empty { display: none !important; }
+html.yanli:not(.mobil) .ua-serit .ua-ayir { width: 1px; height: 22px; background: rgba(31, 36, 48, .12); margin: 0 3px; flex: none; }
+@media (max-width: 1180px) {      /* dar geniş ekran: yalnız simge (adı üstüne gelince görünür) */
+  html.yanli:not(.mobil) .ua-serit .tus > span { display: none !important; }
+  html.yanli:not(.mobil) .ua-serit .tus { width: 38px; padding: 0; justify-content: center; }
+}
+/* ders / sunum açıkken şerit yok, kitap yine en üstten başlar */
+html.ds-acik .ua-serit, html.ds-ders .ua-serit { display: none !important; }
+html.ds-acik.ua-var .sahne, html.ds-ders.ua-var .sahne { top: 0 !important; }
+/* sol menüde ileri / geri yok (kitabın iki yanındaki oklar var); telefonda alt çubukta kalır */
+html.yanli:not(.mobil) .kaydirac .kz-dugmeler { display: none !important; }
+/* «Menü» düğmesi yalnız telefonda (Daralt'ın altında görünüyordu) */
+html:not(.mobil) .mm-dugme, html:not(.mobil) .mm-hizli { display: none !important; }
+/* ÜST ARAÇLAR SON */
