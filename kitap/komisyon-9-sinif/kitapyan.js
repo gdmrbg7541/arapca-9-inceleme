@@ -1308,6 +1308,15 @@
     if (ip >= 1) isaret(ip, IK_IP, 'İpli sayfa (kaldığım yer)', function () { var t = document.getElementById('tIpGit'); if (t) t.click(); else git(ip); });
     bolgeIsaretle();
   }
+  /* ŞERİT KÜÇÜLT = KALEMİ KAPAT (11.12.2026) — öğretmen: «popup daraltma tuşu otomatik kalemden çıksın»:
+     kalem şeridindeki «küçült» düğmesi şeridi küçültmek yerine kalemi kapatır */
+  document.addEventListener('click', function (e) {
+    var k = e.target && e.target.closest ? e.target.closest('.kk-serit [data-kk="kapa"]') : null;
+    if (!k) return;
+    e.preventDefault(); e.stopPropagation(); if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+    var b = document.querySelector('[data-kk="bitti"]');
+    if (b) b.click(); else { var t = document.getElementById('tKalem'); if (t && H.classList.contains('kk-acik')) t.click(); }
+  }, true);
   function zamanla() { if (!bek) bek = requestAnimationFrame(yerles); }
   function basla() {
     yerles();

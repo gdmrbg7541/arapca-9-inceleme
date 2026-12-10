@@ -658,4 +658,11 @@ html.ua-alt-var .zoom-bilgi { bottom: 66px !important; }
 .ua-isaret svg { width: 14px; height: 14px; }
 .ua-isaret:hover svg { transform: scale(1.25); }
 .ua-alt .ua-uc-no { display: block; flex: none; font: 700 12px/1 system-ui, sans-serif; color: #5b6471; min-width: 22px; text-align: center; }
+/* KALEM ŞERİDİ SADE (11.12.2026) — öğretmen: «kalem popup kısmında fare imlecini kaldıralım»: «İmleç (gez)» düğmesi yok */
+.kk-serit [data-kk="gez"] { display: none !important; }
+/* TAŞIMA TUTAMAĞI BÜYÜK (11.12.2026) — öğretmen: «taşıma kısmı daha büyük olsun»: kalem şeridini taşıyan ⠿ tutamak */
+.kk-serit [data-kk="tut"] { min-width: 40px !important; width: 40px !important; min-height: 40px !important; height: 40px !important;
+  border-radius: 12px !important; background: rgba(31, 36, 48, .07) !important; cursor: grab !important; display: grid !important; place-items: center !important; }
+.kk-serit [data-kk="tut"]:active { cursor: grabbing !important; background: rgba(31, 36, 48, .14) !important; }
+.kk-serit [data-kk="tut"] svg { width: 26px !important; height: 26px !important; }
 /* ÜST ARAÇLAR SON */
