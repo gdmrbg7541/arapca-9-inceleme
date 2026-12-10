@@ -1133,7 +1133,7 @@ window.KITAP_DERS = {
       {"t":"cevap","ad":"Cevap anahtarı","res":"cevap/s137_e08.webp","kx1":24.3,"ky1":63.3,"kx2":68.7,"ky2":85.2,"rk":"#000000","zm":64.53}
     ],
     "138": [
-      {"t":"eb","ad":"1. Diyaloğu dinle, sonra arkadaşınla karşılıklı söyle","y":14.1,"x":4.5,"tur":"cevapsiz","zm":0},
+      {"t":"eb","ad":"1. Diyaloğu dinle, sonra arkadaşınla karşılıklı söyle","y":14.1,"x":4.5,"tur":"takip","dinle":1,"zm":0},
       {"t":"yakin","y1":10.7,"y2":46.9,"zm":0},
       {"t":"kaynak","k":144,"bas":"ile","zm":0},
       {"t":"kaynak","k":145,"zm":49.14},
