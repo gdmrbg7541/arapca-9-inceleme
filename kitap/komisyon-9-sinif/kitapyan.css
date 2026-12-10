@@ -666,3 +666,11 @@ html.ua-alt-var .zoom-bilgi { bottom: 66px !important; }
 .kk-serit [data-kk="tut"]:active { cursor: grabbing !important; background: rgba(31, 36, 48, .14) !important; }
 .kk-serit [data-kk="tut"] svg { width: 26px !important; height: 26px !important; }
 /* ÜST ARAÇLAR SON */
+/* KALEM İKİ ADIM (11.12.2026): kalem açık, ayarlar kapalıyken Kalem'in altında aşağı ok */
+header.ust #tKalem .ua-kk-ok { display: none; }
+html.kk-acik:not(.kk-ay-ust):not(.mobil) header.ust #tKalem { position: relative; padding-bottom: 16px !important; }
+html.kk-acik:not(.kk-ay-ust):not(.mobil) header.ust #tKalem .ua-kk-ok { display: block; position: absolute; left: 50%; bottom: 1px; transform: translateX(-50%);
+  width: 22px; height: 15px; line-height: 0; pointer-events: none; }
+html.kk-acik:not(.kk-ay-ust):not(.mobil) header.ust #tKalem .ua-kk-ok svg { width: 22px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2.6;
+  stroke-linecap: round; stroke-linejoin: round; animation: uaKkOk 1.6s ease-in-out infinite; }
+@keyframes uaKkOk { 0%, 100% { transform: translateY(-1px); } 50% { transform: translateY(2px); } }

@@ -1157,6 +1157,7 @@
         else ar.appendChild(b);
       });
     }
+    kalemOk();
     var kb = document.getElementById('tKalem');      /* sol menüde Kalem'in de yazısı olsun */
     if (kb && !kb.querySelector('.yan-et')) { var ks = document.createElement('span'); ks.className = 'yan-et'; ks.textContent = 'Kalem'; var xx = kb.querySelector('.kk-ust-x'); if (xx) kb.insertBefore(ks, xx); else kb.appendChild(ks); }
     if (g) otoKur();
@@ -1308,18 +1309,33 @@
     if (ip >= 1) isaret(ip, IK_IP, 'İpli sayfa (kaldığım yer)', function () { var t = document.getElementById('tIpGit'); if (t) t.click(); else git(ip); });
     bolgeIsaretle();
   }
-  /* ŞERİT KÜÇÜLT = KALEMİ KAPAT (11.12.2026) — öğretmen: «popup daraltma tuşu otomatik kalemden çıksın»:
-     kalem şeridindeki «küçült» düğmesi şeridi küçültmek yerine kalemi kapatır */
+  /* ŞERİT KÜÇÜLT = YÜZEN İMLEÇ (11.12.2026) — öğretmen: «daraltınca kalem popup yüzme moduna geçmeli ve yazmamalı»:
+     küçült düğmesi motorun kendi işini yapar (küçük yuvarlak şerit + imleç); kalemi kapatmaz */
+  /* KALEM İKİ ADIM (11.12.2026) — öğretmen: «ilk dokunuşta popup açılmalı, soldaki kaleme ikinci basınca menü açılmalı»:
+     kalem kapalıyken sol menüdeki Kalem yalnız şeridi açar (ayarlar kapalı); altında aşağı ok belirir;
+     ikinci basış (ya da ok) kalem ayarlarını açar */
+  var kkOnce = null;
   document.addEventListener('click', function (e) {
-    var k = e.target && e.target.closest ? e.target.closest('.kk-serit [data-kk="kapa"]') : null;
-    if (!k) return;
-    e.preventDefault(); e.stopPropagation(); if (e.stopImmediatePropagation) e.stopImmediatePropagation();
-    var b = document.querySelector('[data-kk="bitti"]');
-    if (b) b.click(); else { var t = document.getElementById('tKalem'); if (t && H.classList.contains('kk-acik')) t.click(); }
+    var t = e.target && e.target.closest ? e.target.closest('#tKalem') : null;
+    kkOnce = (t && !e.target.closest('.kk-ust-x')) ? H.classList.contains('kk-acik') : null;
   }, true);
+  document.addEventListener('click', function (e) {
+    var o = kkOnce; kkOnce = null;
+    if (o !== false || !H.classList.contains('kk-acik')) return;
+    var x = document.querySelector('.kk-ayar [data-kk="ayarx"]');
+    if (x) x.click();
+  }, false);
+  function kalemOk() {
+    var kb = document.getElementById('tKalem');
+    if (!kb || kb.querySelector('.ua-kk-ok')) return;
+    var s = document.createElement('span');
+    s.className = 'ua-kk-ok'; s.setAttribute('aria-hidden', 'true'); s.title = 'Kalem ayarları';
+    s.innerHTML = '<svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>';
+    kb.appendChild(s);
+  }
   function zamanla() { if (!bek) bek = requestAnimationFrame(yerles); }
   function basla() {
-    yerles();
+    yerles(); kalemOk(); setTimeout(kalemOk, 1500);
     if (window.MutationObserver) {
       new MutationObserver(zamanla).observe(H, { attributes: true, attributeFilter: ['class'] });
       new MutationObserver(function () { if (genis()) zamanla(); }).observe(document.body, { childList: true, subtree: true });
