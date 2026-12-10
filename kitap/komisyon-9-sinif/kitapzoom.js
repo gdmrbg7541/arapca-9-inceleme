@@ -4441,7 +4441,7 @@
         }
         if (m[2]) { var e = q.p[+m[3]]; R.push({ b: r, es: 1, x: [X[e[0]], X[e[1]]] }); } else R.push({ b: r, x: [X[+m[3]]].concat(q.t === 'pick' && !q.ekd ? dsCvEk(q, +m[3]) : []) });   /* EK KUTU · EK KUTU DOKUNULMAZ (09.12.2026): «ekd» */
       });
-      Q.forEach(function (q) { if (q && q.t === 'pick' && !dsKav(q)) (q.x || []).forEach(function (x, j) { if (x && (q.ok || []).indexOf(j) < 0) R.push({ b: 'y', x: [x].concat(q.ekd ? [] : dsCvEk(q, j)) }); }); });   /* EK KUTU: yanlış şıkkın resimdeki yeri de ✗ (ekd: yalnız kelime) */
+      Q.forEach(function (q) { if (q && q.t === 'pick' && !dsKav(q)) (q.x || []).forEach(function (x, j) { if (x && (q.ok || []).indexOf(j) < 0) R.push({ b: 'y', ks: Array.isArray(q.ks) ? q.ks[j] : null, x: [x].concat(q.ekd ? [] : dsCvEk(q, j)) }); }); });   /* YANLIŞ ŞIK DA KISMINDA (10.12.2026): «ks» */   /* EK KUTU: yanlış şıkkın resimdeki yeri de ✗ (ekd: yalnız kelime) */
       return R;
     }
     function dsCvVurguKur(s, a, j) {
@@ -4455,7 +4455,7 @@
           if (!r) return;
           var e = document.createElement('i'), pd = 0.35;
           e.style.left = (r[0] - pd) + '%'; e.style.top = (r[1] - pd) + '%'; e.style.width = (r[2] + 2 * pd) + '%'; e.style.height = (r[3] + 2 * pd) + '%';
-          e.setAttribute('data-b', String(p.b)); e.className = 'dv-dok' + (p.kv != null ? ' dv-kav kav-' + (p.kv % 10) : '') + (p.kv != null || p.grup ? ' dv-liste' : '');   /* KELİME AVI LİSTE · LİSTE ÜSTÜ ÇİZİLİ */
+          e.setAttribute('data-b', String(p.b)); if (p.ks != null) e.setAttribute('data-ks', String(p.ks)); e.className = 'dv-dok' + (p.kv != null ? ' dv-kav kav-' + (p.kv % 10) : '') + (p.kv != null || p.grup ? ' dv-liste' : '');   /* KELİME AVI LİSTE · LİSTE ÜSTÜ ÇİZİLİ */
           e.addEventListener('pointerdown', function (ev) { ev.stopPropagation(); e._dv = { x: ev.clientX, y: ev.clientY, t: Date.now() }; });
           e.addEventListener('click', function (ev) {
             ev.preventDefault(); ev.stopPropagation();
@@ -6952,6 +6952,8 @@
             if (k == null || e._ksSrc !== src) {
               k = -1; var b = e.getAttribute('data-b');
               if (b != null && b !== 'y' && src) { var q0 = dsCvKisim(s, j, +b); if (q0 && ksAnah(q0.src) === ksAnah(src)) k = q0.i; }
+              var ksY = b === 'y' && src ? /^(\d+):([\d.]+)$/.exec(e.getAttribute('data-ks') || '') : null, KnY = (kok.KITAP_VERI || {}).kaynak || [];   /* YANLIŞ ŞIK DA KISMINDA (10.12.2026) */
+              if (ksY && KnY[+ksY[1]] && ksAnah(KnY[+ksY[1]].yol) === ksAnah(src)) P.forEach(function (q, n) { if (k < 0 && +ksY[2] >= q.b && +ksY[2] < q.s) k = n; });
               if (k < 0) {
                 var cx = parseFloat(e.style.left) + parseFloat(e.style.width) / 2, cy = parseFloat(e.style.top) + parseFloat(e.style.height) / 2;
                 P.forEach(function (q, n) { if (k < 0 && ksVurguVar(q) && +q.sayfa === +s && cx >= q.x1 && cx <= q.x2 && cy >= q.y1 && cy <= q.y2) k = n; });
