@@ -2212,3 +2212,7 @@ html.ds-ders .ds-ebd > .ds-yon.zgizli { display: none; }
 .yuz > .ks-kk > i > svg { display: block; width: 100%; height: 100%; overflow: visible; }
 .yuz > .ks-kk > i.ks-kk-simdi { filter: none; }
 .yaprak.cevrildi > .yuz.on > .ks-kk, .yaprak:not(.cevrildi) > .yuz.arka > .ks-kk { visibility: hidden; }
+
+/* ZAMİR RENGİ (10.12.2026): cevap yazısında zamirler — dişil pembe, eril mavi */
+.ds-vek .cv-yaz b span.cv-zp { color: #E4007C; }
+.ds-vek .cv-yaz b span.cv-zm { color: #0092D6; }

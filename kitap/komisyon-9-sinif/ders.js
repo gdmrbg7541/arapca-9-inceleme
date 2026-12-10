@@ -1091,9 +1091,9 @@ window.KITAP_DERS = {
     ],
     "133": [
       {"t":"eb","ad":"7. Tablodan yararlanarak cümleler kur","y":8.7,"x":4.5,"tur":"yaz","zm":0},
-      {"t":"yakin","y1":5.3,"y2":41.9,"zm":0},
-      {"t":"yakin","y1":37.9,"y2":74.6,"zm":0},
-      {"t":"cevap","ad":"Cevap anahtarı","res":"cevap/s133_e07.webp","kx1":14.8,"ky1":12,"kx2":78.2,"ky2":35.1,"zm":2},
+      {"t":"yakin","y1":5.3,"y2":45,"zm":0},
+      {"t":"yakin","y1":45,"y2":74.6,"zm":0},
+      {"t":"cevap","ad":"Cevap anahtarı","res":"cevap/s133_e07_renkli.webp","kx1":14.88,"ky1":47.41,"kx2":87,"ky2":73.68,"rk":"#000000","zm":2},
       {"t":"eb","ad":"8. Soruları sözlü cevapla","y":78,"x":4.5,"tur":"yaz","zm":6},
       {"t":"yakin","y1":74.6,"y2":95.1,"zm":6}
     ],

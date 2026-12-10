@@ -4263,9 +4263,10 @@
     function dsCvKutu(r, ek, ic, b) { var bs = Array.isArray(b) ? b.filter(function (x) { return x != null; }) : (b != null ? [b] : []); return '<span class="cv ' + ek + '"' + (bs.length ? ' data-b="' + Math.min.apply(null, bs) + '" data-bs="' + bs.join(',') + '"' : '') + ' style="left:' + r[0] + '%;top:' + r[1] + '%;width:' + r[2] + '%;height:' + r[3] + '%">' + (ic || '') + '</span>'; }
     function dsCvZr(c, s) { var m = /^(#[0-9a-fA-F]{6})(?::(\d+(?:\.\d+)?):(\d+(?:\.\d+)?))?$/.exec(String(c || '')); if (!m) return s; var u = +m[2] || 0, t = 100 - (+m[3] || 0); return s.replace(' style="', ' style="background:' + (m[2] != null ? 'linear-gradient(transparent ' + u + '%,' + m[1] + ' ' + u + '%,' + m[1] + ' ' + t + '%,transparent ' + t + '%)' : m[1]) + ';'); }   /* İNCE YER (12.11.2026): yazı kutusunun zemini (gölgeli satır) */
     function dsCvYazi(t, r, fs, oran) {                                /* boşluğa sığan boy (sayfa eninin yüzdesi) */
+      var zr = /⟦[pm]:/.test(t); if (zr) var ham = t, t = t.replace(/⟦[pm]:([^⟧]*)⟧/g, '$1');   /* ZAMİR RENGİ (10.12.2026): ⟦p:…⟧ pembe · ⟦m:…⟧ mavi */
       var b = Math.min(fs || 3.6, r[3] * oran * 0.8, r[2] * 0.94 / Math.max(dsCvGen(t), 0.01));
       var arv = /[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]/.test(t);   /* YAZI YÖNÜ (11.11.2026): Arapça değilse soldan sağa */
-      return '<b' + (arv ? ' lang="ar" dir="rtl"' : ' dir="ltr" class="cv-sol"') + ' style="font-size:' + Math.max(0.6, b).toFixed(2) + 'cqw">' + kkEsc(t) + '</b>';
+      return '<b' + (arv ? ' lang="ar" dir="rtl"' : ' dir="ltr" class="cv-sol"') + ' style="font-size:' + Math.max(0.6, b).toFixed(2) + 'cqw">' + (zr ? kkEsc(ham).replace(/⟦([pm]):([^⟧]*)⟧/g, '<span class="cv-z$1">$2</span>') : kkEsc(t)) + '</b>';
     }
     function dsCvCizgi(a, b) {                                         /* iki kutu arası eğri (sayfa yüzdesi) */
       var ax = a[0] + a[2] / 2, bx = b[0] + b[2] / 2, ay = a[1] + a[3] / 2, by = b[1] + b[3] / 2, m;
