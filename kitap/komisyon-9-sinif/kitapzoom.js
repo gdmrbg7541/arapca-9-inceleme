@@ -3804,6 +3804,7 @@
     /* İPLİ SAYFAYA GİT (25.11.2026) — öğretmen: "sidebar da ipin olduğu sayfaya git kısmı da olsun" */
     var IP_YAN = null;
     function ipYanGuncelle() {
+      try { document.documentElement.setAttribute('data-ip', IP && IP.s ? String(IP.s) : ''); } catch (e) { }   /* SAYFA ÇİZGİSİ: ipli sayfa işareti (11.12.2026) */
       var b = IP_YAN; if (!b) return;
       var var_ = !!IP.s;
       b.classList.toggle('kip-yok', !var_);

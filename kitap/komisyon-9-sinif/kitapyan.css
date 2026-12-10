@@ -632,4 +632,30 @@ html.yanli.kk-ay-ust:not(.mobil) .ua-serit > #tHataBildir { display: inline-flex
   html.yanli.yan-gecici .ust { width: 240px !important; z-index: 60; box-shadow: 10px 0 34px -12px rgba(18, 32, 64, .42); }
   html.yanli.yan-gecici .yan-kapat svg { transform: none; }
 }
+/* SAYFA ÇİZGİSİ GELİŞTİ (11.12.2026) — öğretmen: «aşağıdaki ilerleme çizgisini geliştirelim» → ünite bölgeleri, işaretler,
+   daha kalın tutamak, solda son sayfa numarası, sağda ilk sayfa numarası. (Bölgeler / işaretler yalnız alt şeritte.) */
+.ua-iz { position: relative; flex: 1 1 auto; min-width: 0; display: flex; align-items: center; }
+.ua-iz > input[type=range] { width: 100% !important; flex: 1 1 auto !important; }
+.ua-bolgeler, .ua-isaretler, .ua-uc-no { display: none; }
+html.yanli:not(.mobil) .ua-alt { height: 54px; padding: 0 12px; }
+html.yanli:not(.mobil).ua-alt-var:not(.ds-acik) .sahne { bottom: 60px; }
+html.yanli:not(.mobil).ua-alt-var.kz-calar:not(.ds-acik) .sahne { bottom: calc(var(--kz-alt, 0px) + 60px) !important; }
+html.ua-alt-var .zoom-bilgi { bottom: 66px !important; }
+.ua-alt .ua-iz { height: 54px; }
+.ua-alt .ua-iz > input[type=range] { position: relative; z-index: 2; height: 14px !important; margin: 0; }
+.ua-alt .ua-iz > input[type=range]::-webkit-slider-thumb { width: 32px !important; height: 32px !important; border-width: 4px !important; }
+.ua-alt .ua-iz > input[type=range]::-moz-range-thumb { width: 30px !important; height: 30px !important; border-width: 4px !important; }
+.ua-alt .ua-bolgeler { display: block; position: absolute; left: 0; right: 0; top: 2px; height: 15px; z-index: 1; }
+.ua-bolge { position: absolute; top: 0; height: 15px; border: 0; padding: 0 4px; margin: 0; border-radius: 6px 6px 0 0; cursor: pointer;
+  background: color-mix(in srgb, var(--r) 16%, #fff); color: var(--r); font: 600 10.5px/15px system-ui, sans-serif; white-space: nowrap;
+  overflow: hidden; text-overflow: ellipsis; text-align: center; border-bottom: 3px solid var(--r); box-sizing: border-box; }
+.ua-bolge:hover { background: color-mix(in srgb, var(--r) 28%, #fff); }
+.ua-bolge.dar { color: transparent; }
+.ua-bolge.acik { background: var(--r); color: #fff; }
+.ua-alt .ua-isaretler { display: block; position: absolute; left: 0; right: 0; bottom: 1px; height: 16px; z-index: 1; }
+.ua-cent { position: absolute; bottom: 10px; width: 2px; height: 6px; margin-left: -1px; border-radius: 1px; background: rgba(31, 36, 48, .35); }
+.ua-isaret { position: absolute; bottom: 0; width: 18px; height: 16px; margin-left: -9px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; place-items: center; }
+.ua-isaret svg { width: 14px; height: 14px; }
+.ua-isaret:hover svg { transform: scale(1.25); }
+.ua-alt .ua-uc-no { display: block; flex: none; font: 700 12px/1 system-ui, sans-serif; color: #5b6471; min-width: 22px; text-align: center; }
 /* ÜST ARAÇLAR SON */
