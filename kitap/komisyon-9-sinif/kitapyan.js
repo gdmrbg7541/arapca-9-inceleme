@@ -1157,7 +1157,7 @@
         else ar.appendChild(b);
       });
     }
-    kalemOk();
+    kalemOk(); modDugme();
     var kb = document.getElementById('tKalem');      /* sol menüde Kalem'in de yazısı olsun */
     if (kb && !kb.querySelector('.yan-et')) { var ks = document.createElement('span'); ks.className = 'yan-et'; ks.textContent = 'Kalem'; var xx = kb.querySelector('.kk-ust-x'); if (xx) kb.insertBefore(ks, xx); else kb.appendChild(ks); }
     if (g) otoKur();
@@ -1333,6 +1333,99 @@
     s.innerHTML = '<svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>';
     kb.appendChild(s);
   }
+  /* MOD DÜĞMESİ (11.12.2026) — öğretmen: «basit mod ve sunum modunu basınca birbirine dönüşen tuşa çevirelim, tıklayınca bir popup
+     çıksın, öz açıklama ve animasyonlu olsun, farkı kitabı daha kullanmadan anlayabilsinler»: tBasit (motor) o anki modu yazar;
+     basınca iki modu yan yana gösteren pencere açılır, «Bu moda geç» motorun kendi işini yapar (seçim + yenileme) */
+  var modGec = false;
+  var IK_SUNUM = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8M7 9h6M7 12h4"/></svg>';
+  var IK_BASIT = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12h8"/></svg>';
+  function modBasit() { var b = document.getElementById('tBasit'); return !!(b && b.getAttribute('aria-pressed') === 'true'); }
+  function modDugme() {
+    var b = document.getElementById('tBasit'); if (!b) return;
+    var basit = modBasit(), m = basit ? 'basit' : 'sunum';
+    if (b.getAttribute('data-ua-mod') === m) return;
+    b.setAttribute('data-ua-mod', m);
+    b.innerHTML = (basit ? IK_BASIT : IK_SUNUM) + '<span>' + (basit ? 'Basit mod' : 'Sunum modu') + '</span><i class="ua-mod-anah" aria-hidden="true"><b></b></i>';
+    b.title = basit ? 'Basit mod açık — sunum moduna geçmek ya da farkı görmek için dokun' : 'Sunum modu açık — basit moda geçmek ya da farkı görmek için dokun';
+    b.setAttribute('aria-label', basit ? 'Basit mod (mod seç)' : 'Sunum modu (mod seç)');
+  }
+  var SAHNE_SUNUM = '<svg viewBox="0 0 220 150" class="ua-sahne ua-s-sunum" aria-hidden="true">' +
+    '<rect class="ua-s-kagit" x="40" y="10" width="140" height="130" rx="8"/>' +
+    '<rect class="ua-s-vurgu" x="52" y="24" width="116" height="14" rx="4"/>' +
+    '<rect class="ua-s-sat" x="56" y="28" width="108" height="6" rx="3"/><rect class="ua-s-sat" x="56" y="48" width="92" height="6" rx="3"/>' +
+    '<rect class="ua-s-sat" x="56" y="68" width="100" height="6" rx="3"/>' +
+    '<rect class="ua-s-cevap" x="56" y="92" width="108" height="34" rx="6"/>' +
+    '<rect class="ua-s-cevyazi" x="66" y="106" width="62" height="6" rx="3"/>' +
+    '<path class="ua-s-tik" d="M140 109l6 6 12-12"/>' +
+    '<g class="ua-s-ses"><path d="M188 22h6l8-7v22l-8-7h-6z"/><path class="ua-s-dalga" d="M206 18q5 8 0 16"/><path class="ua-s-dalga ua-s-d2" d="M211 13q9 13 0 26"/></g>' +
+    '</svg>';
+  var SAHNE_BASIT = '<svg viewBox="0 0 220 150" class="ua-sahne ua-s-basit" aria-hidden="true">' +
+    '<g class="ua-s-buyu">' +
+    '<rect class="ua-s-kagit" x="40" y="10" width="140" height="130" rx="8"/>' +
+    '<rect class="ua-s-sat" x="56" y="28" width="108" height="6" rx="3"/><rect class="ua-s-sat" x="56" y="48" width="92" height="6" rx="3"/>' +
+    '<rect class="ua-s-sat" x="56" y="68" width="100" height="6" rx="3"/>' +
+    '<rect class="ua-s-cevap ua-s-bos" x="56" y="92" width="108" height="34" rx="6"/>' +
+    '</g>' +
+    '<circle class="ua-s-dokun" cx="110" cy="51" r="9"/>' +
+    '<g class="ua-s-ses"><path d="M188 22h6l8-7v22l-8-7h-6z"/><path class="ua-s-dalga" d="M206 18q5 8 0 16"/><path class="ua-s-dalga ua-s-d2" d="M211 13q9 13 0 26"/></g>' +
+    '</svg>';
+  function modKart(m, acik) {
+    var s = m === 'sunum';
+    return '<div class="ua-mk' + (acik ? ' ua-mk-acik' : '') + '">' +
+      '<div class="ua-mk-sahne">' + (s ? SAHNE_SUNUM : SAHNE_BASIT) + '</div>' +
+      '<div class="ua-mk-bas">' + (s ? IK_SUNUM : IK_BASIT) + '<span>' + (s ? 'Sunum modu' : 'Basit mod') + '</span>' + (acik ? '<em>Şu an açık</em>' : '') + '</div>' +
+      '<ul>' + (s
+        ? '<li>Etkinlikler adım adım ilerler</li><li>Satırlar sırayla vurgulanır, ses metni takip eder</li><li>Cevaplar tek tek açılır</li>'
+        : '<li>Kitap sade açılır, adım yoktur</li><li>Dokunduğun bölge büyür, sesler çalar</li><li>Vurgu ve cevaplar açılmaz</li>') + '</ul>' +
+      '<p>' + (s ? 'Dersi tahtada anlatırken' : 'Öğrenciler kendi çözsün diye') + '</p>' +
+      (acik ? '<button type="button" class="ua-mk-dg" disabled>Açık</button>'
+            : '<button type="button" class="ua-mk-dg ua-mk-gec" data-m="' + m + '">Bu moda geç</button>') +
+      '</div>';
+  }
+  function modPencere() {
+    var eski = document.querySelector('.ua-mod-pen'); if (eski) eski.parentNode.removeChild(eski);
+    var basit = modBasit();
+    var p = document.createElement('div');
+    p.className = 'ua-mod-pen'; p.setAttribute('role', 'dialog'); p.setAttribute('aria-label', 'Kitap modu');
+    p.innerHTML = '<div class="ua-mod-kutu"><div class="ua-mod-ust"><span>Kitap modu</span>' +
+      '<button type="button" class="ua-mod-x" aria-label="Kapat" title="Kapat"><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg></button></div>' +
+      '<div class="ua-mod-kartlar">' + modKart('sunum', !basit) + modKart('basit', basit) + '</div>' +
+      '<div class="ua-mod-alt">Seçim bu cihazda saklanır; geçince kitap yeniden yüklenir.</div></div>';
+    function kapat() { if (p.parentNode) p.parentNode.removeChild(p); document.removeEventListener('keydown', esc, true); }
+    function esc(e) { if (e.key === 'Escape' || e.key === 'Esc') { e.preventDefault(); e.stopPropagation(); kapat(); } }
+    p.addEventListener('click', function (e) {
+      if (e.target === p || (e.target.closest && e.target.closest('.ua-mod-x'))) { kapat(); return; }
+      var g = e.target.closest && e.target.closest('.ua-mk-gec');
+      if (!g) return;
+      kapat();
+      var b = document.getElementById('tBasit');
+      if (b && (g.getAttribute('data-m') === 'basit') !== modBasit()) { modGec = true; try { b.click(); } finally { modGec = false; } }
+    });
+    document.addEventListener('keydown', esc, true);
+    document.body.appendChild(p);
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target && e.target.closest ? e.target.closest('#tBasit') : null;
+    if (!b || modGec) return;
+    e.preventDefault(); e.stopPropagation(); if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+    modPencere();
+  }, true);
+  /* RAKAM DÖNER (11.12.2026) — öğretmen: «rakamlar kısmı animasyonlu olsun, basılana kadar rakam değişme animasyonu olsun»:
+     kalem şeridindeki rakam düğmesi, rakam aracı seçilene kadar ١ ٢ ٣ … diye döner; seçilince durur ve seçili rakamı gösterir */
+  var RK = ['١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩', '١٠'], rkI = 0, rkBitti = false;
+  setInterval(function () {
+    if (rkBitti || !H.classList.contains('kk-acik') || document.hidden) return;
+    var b = document.querySelector('.kk-serit:not(.kk-kucuk) [data-kk="cn"]'); if (!b || !b.offsetWidth) return;
+    if (b.getAttribute('aria-pressed') === 'true') {
+      rkBitti = true;
+      try { var z = window.KitapZoom && window.KitapZoom.son && window.KitapZoom.son.kalem; if (z && z.cevapla) z.cevapla.sayi(z.cevapla.sayi()); } catch (e) { }
+      return;
+    }
+    var n = b.querySelector('.kk-ce-n'); if (!n) return;
+    rkI = (rkI + 1) % RK.length;
+    n.textContent = RK[rkI];
+    n.classList.remove('ua-rk-don'); void n.offsetWidth; n.classList.add('ua-rk-don');
+  }, 1100);
   function zamanla() { if (!bek) bek = requestAnimationFrame(yerles); }
   function basla() {
     yerles(); kalemOk(); setTimeout(kalemOk, 1500);

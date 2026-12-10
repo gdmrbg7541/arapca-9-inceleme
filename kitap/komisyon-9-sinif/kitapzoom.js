@@ -1883,7 +1883,7 @@
         ckTus('__dil', ar ? 'ABC' : 'عربي', 'kz-ozel', ar ? 'Türkçe klavye' : 'Arapça klavye') +
         ckTus('__rakam', CK.rakam ? (ar ? 'ا ب' : 'abc') : '١٢٣', 'kz-ozel', 'Rakamlar') +
         ckTus(ar ? '،' : ',', ar ? '،' : ',') + ckTus(' ', '', 'kz-bosluk', 'Boşluk') + ckTus(ar ? '؟' : '?', ar ? '؟' : '?') + ckTus('.', '.') +
-        (CK.rakam || CK.dil === 'tr' ? '' : ckTus('__sil', '⌫', 'kz-ozel', 'Sil')) +
+        (CK.rakam ? ckTus('__sil', '⌫', 'kz-ozel', 'Sil') : '') +   /* KLAVYE TEK SİL (11.12.2026): harflerde ⌫ üçüncü sırada; rakamlarda altta */
         ckTus('__yaz', '✓ Yaz', 'kz-ozel kz-yaz', 'Sayfaya yaz') + '</div>';
     }
     function ckCiz() { if (CK.el) { CK.el.innerHTML = ckHtml(); CK.el.classList.toggle('kz-tr', CK.dil === 'tr' && !CK.rakam); } }
