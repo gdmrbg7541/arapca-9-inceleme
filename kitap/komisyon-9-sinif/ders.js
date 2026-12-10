@@ -1068,8 +1068,9 @@ window.KITAP_DERS = {
     "130": [
       {"t":"eb","ad":"1. Resimlere bak, gördüğünü basit kelimelerle söyle","y":28.3,"x":4.5,"tur":"yaz","zm":0},
       {"t":"yakin","y1":24.9,"y2":43.1,"zm":0},
-      {"t":"eb","ad":"2. Diyaloğu oku, içeriğine dikkat et","y":46.5,"x":4.5,"tur":"cevapsiz","zm":6},
-      {"t":"yakin","y1":43.1,"y2":95.1,"zm":6}
+      {"t":"eb","ad":"2. Diyaloğu oku, içeriğine dikkat et","y":46.5,"x":10.4,"tur":"takip","dinle":1,"zm":6},
+      {"t":"yakin","y1":43.1,"y2":95.1,"zm":6},
+      {"t":"kaynak","k":365,"bas":"ile","zm":0}
     ],
     "131": [
       {"t":"eb","ad":"3. Önceki diyaloğa göre doğru cevabı seç","y":8.7,"x":4.5,"tur":"sec","zm":0},
