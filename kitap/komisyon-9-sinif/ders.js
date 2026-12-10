@@ -1130,7 +1130,7 @@ window.KITAP_DERS = {
       {"t":"kaynak","k":143,"zm":39.53},
       {"t":"eb","ad":"8. Cümleleri verilen zamire göre değiştirerek yeniden yaz","y":60,"x":4.5,"tur":"yaz","zm":62.53},
       {"t":"yakin","y1":56.7,"y2":95.1,"zm":62.53},
-      {"t":"cevap","ad":"Cevap anahtarı","res":"cevap/s137_e08.webp","kx1":24.3,"ky1":63.3,"kx2":68.7,"ky2":85.2,"zm":64.53}
+      {"t":"cevap","ad":"Cevap anahtarı","res":"cevap/s137_e08.webp","kx1":24.3,"ky1":63.3,"kx2":68.7,"ky2":85.2,"rk":"#000000","zm":64.53}
     ],
     "138": [
       {"t":"eb","ad":"1. Diyaloğu dinle, sonra arkadaşınla karşılıklı söyle","y":14.1,"x":4.5,"tur":"cevapsiz","zm":0},
