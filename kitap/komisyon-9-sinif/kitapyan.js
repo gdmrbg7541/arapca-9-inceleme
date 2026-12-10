@@ -1105,7 +1105,9 @@
 (function () {
   'use strict';
   var H = document.documentElement;
-  var SIRA = ['tTamEkran', 'tIpucu', 'tIpGit', 'tIndir', 'tHataBildir'];
+  /* 11.12.2026 01:09 — öğretmen: «yukarı eklediklerimizi sol tarafa alalım, kitap küçük kalmış»: üst şerit kaldırıldı,
+     düğmeler sol menüde (menü artık kendiliğinden daraldığı için kalabalık değil). Liste boş: hiçbir düğme taşınmaz. */
+  var SIRA = [];
   var T0 = Date.now(), S = null, A = null, yer = {}, altYer = null, bek = 0;
   function serit() {
     if (S) return S;
