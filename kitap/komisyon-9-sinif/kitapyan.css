@@ -601,4 +601,35 @@ html.ds-acik.ua-var .sahne, html.ds-ders.ua-var .sahne { top: 0 !important; }
 html.yanli:not(.mobil) .kaydirac .kz-dugmeler { display: none !important; }
 /* «Menü» düğmesi yalnız telefonda (Daralt'ın altında görünüyordu) */
 html:not(.mobil) .mm-dugme, html:not(.mobil) .mm-hizli { display: none !important; }
+/* SAYFA ÇUBUĞU KİTABIN ALTINDA (11.12.2026) — öğretmen: «sayfa ilerleme çubuğu kitabın aşağısında olsun ki çok daha
+   hassas olarak istediğimiz kadar ilerleyebilelim»: geniş ekranda sayaç + kaydıraç (+ ilk / son) kitabın altında, sahne boyunca */
+.ua-alt { display: none; }
+html.yanli:not(.mobil) .ua-alt { display: flex; align-items: center; position: fixed; z-index: 44; bottom: 8px; height: 44px;
+  left: calc(var(--yan) + 21px); right: 16px; padding: 0 14px; background: #fff; border: 1px solid rgba(31, 36, 48, .10);
+  border-radius: 14px; box-shadow: 0 4px 16px -6px rgba(18, 32, 64, .28); }
+html.yanli:not(.mobil) .ua-alt .kz-alt { display: flex !important; flex-direction: row !important; flex-wrap: nowrap !important; align-items: center; gap: 12px;
+  width: 100%; margin: 0; padding: 0; border: 0; position: static !important; background: none; box-shadow: none; }
+html.yanli:not(.mobil) .ua-alt #sayfaEt { flex: none; min-width: 70px; text-align: center; font-size: 15px; font-weight: 700; white-space: nowrap; }
+html.yanli:not(.mobil) .ua-alt .kz-cubuk { flex: 1 1 auto; min-width: 0; padding: 0 !important; gap: 10px; }
+.ua-alt .kz-cubuk .kz-uc { flex: 0 0 auto; width: 30px; height: 30px; padding: 0; border-radius: 50%; border: 1px solid rgba(31, 36, 48, .14); background: #fff;
+  color: #1f8f74; display: grid; place-items: center; cursor: pointer; box-shadow: 0 1px 3px rgba(0, 0, 0, .08); }
+.ua-alt .kz-cubuk .kz-uc svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.ua-alt .kz-cubuk .kz-uc:hover { background: #e9f7f2; }
+html.yanli:not(.mobil).ua-alt-var:not(.ds-acik) .sahne { bottom: 60px; }
+html.yanli:not(.mobil).ua-alt-var.kz-calar:not(.ds-acik) .sahne { bottom: calc(var(--kz-alt, 0px) + 60px) !important; }
+html.yanli.kz-calar .ua-alt { bottom: calc(var(--kz-alt, 0px) + 8px); }
+html.ua-alt-var .zoom-bilgi { bottom: 66px !important; }
+html.ds-acik .ua-alt, html.ds-ders .ua-alt { display: none !important; }
+/* kalem ayarları açıkken sol menüde gizlenen düğmeler üst şeritte görünür kalsın (şerit boş kalmasın) */
+html.yanli.kk-ay-ust:not(.mobil) .ua-serit > #tTamEkran, html.yanli.kk-ay-ust:not(.mobil) .ua-serit > #tIpucu,
+html.yanli.kk-ay-ust:not(.mobil) .ua-serit > #tIpGit, html.yanli.kk-ay-ust:not(.mobil) .ua-serit > #tIndir,
+html.yanli.kk-ay-ust:not(.mobil) .ua-serit > #tHataBildir { display: inline-flex !important; }
+/* OTOMATİK DARALAN SOL MENÜ (11.12.2026) — öğretmen: «sol menü genel olarak otomatik kapansın, svg'lerden hızlıca açılabilsin».
+   Menü kendiliğinden ince (yalnız simgeler); fare gelince ya da boş yerine dokununca kitabın ÜSTÜNE açılır (kitap kaymaz),
+   çıkınca kapanır. En alttaki «Açık tut» menüyü sabitler, sabitken «Daralt» yine otomatiğe döndürür. */
+@media (min-width: 760px) and (min-height: 521px) {
+  html.yanli.yan-gecici { --yan: var(--yan-dar); }
+  html.yanli.yan-gecici .ust { width: 240px !important; z-index: 60; box-shadow: 10px 0 34px -12px rgba(18, 32, 64, .42); }
+  html.yanli.yan-gecici .yan-kapat svg { transform: none; }
+}
 /* ÜST ARAÇLAR SON */

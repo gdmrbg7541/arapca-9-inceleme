@@ -1106,11 +1106,30 @@
   'use strict';
   var H = document.documentElement;
   var SIRA = ['tTamEkran', 'tIpucu', 'tIpGit', 'tIndir', 'tHataBildir'];
-  var S = null, yer = {}, bek = 0;
+  var T0 = Date.now(), S = null, A = null, yer = {}, altYer = null, bek = 0;
   function serit() {
     if (S) return S;
     S = document.createElement('div'); S.className = 'ua-serit'; S.setAttribute('role', 'toolbar'); S.setAttribute('aria-label', 'Araçlar');
     document.body.appendChild(S); return S;
+  }
+  function altSerit() {
+    if (A) return A;
+    A = document.createElement('div'); A.className = 'ua-alt'; A.setAttribute('aria-label', 'Sayfa çubuğu');
+    document.body.appendChild(A); return A;
+  }
+  /* SAYFA ÇUBUĞU KİTABIN ALTINDA (11.12.2026): sayaç + kaydıraç kutusu (.kz-alt) geniş ekranda alt şeride */
+  function altYerles(g) {
+    var se = document.getElementById('sayfaEt'), k = se && se.closest('.kz-alt'), a = altSerit();
+    if (!k && a.firstElementChild) k = a.firstElementChild;
+    if (!k) return false;
+    if (g) {
+      /* ilk / son uç düğmeleri (uygulama.js «HIZLI UÇLAR») .yan-ilerleme içinde kurulur: önce onlar gelsin */
+      if (k.parentNode !== a && !k.querySelector('.kz-uc') && Date.now() - T0 < 6000) { setTimeout(zamanla, 300); return H.classList.contains('ua-alt-var'); }
+      if (k.parentNode !== a) { altYer = { anne: k.parentNode, komsu: k.nextSibling }; a.appendChild(k); }
+    } else if (k.parentNode === a && altYer && altYer.anne && altYer.anne.isConnected) {
+      if (altYer.komsu && altYer.komsu.parentNode === altYer.anne) altYer.anne.insertBefore(k, altYer.komsu); else altYer.anne.appendChild(k);
+    }
+    return g;
   }
   function genis() { return H.classList.contains('yanli') && !H.classList.contains('mobil'); }
   function yerles() {
@@ -1136,8 +1155,69 @@
         else ar.appendChild(b);
       });
     }
-    var v = g && L.length > 0;
-    if (H.classList.contains('ua-var') !== v) H.classList.toggle('ua-var', v);
+    var kb = document.getElementById('tKalem');      /* sol menüde Kalem'in de yazısı olsun */
+    if (kb && !kb.querySelector('.yan-et')) { var ks = document.createElement('span'); ks.className = 'yan-et'; ks.textContent = 'Kalem'; var xx = kb.querySelector('.kk-ust-x'); if (xx) kb.insertBefore(ks, xx); else kb.appendChild(ks); }
+    if (g) otoKur();
+    if (H.classList.contains('kk-ay-ust') && g && H.classList.contains('dar')) gecAc();
+    else if (!H.classList.contains('kk-ay-ust') && H.classList.contains('yan-gecici') && !ustte && !kz) sonra(300);
+    if (!g && H.classList.contains('yan-gecici')) { H.classList.remove('yan-gecici'); H.classList.add('dar'); }
+    var av = altYerles(g), v = g && L.length > 0, degisti = false;
+    if (H.classList.contains('ua-alt-var') !== av) { H.classList.toggle('ua-alt-var', av); degisti = true; }
+    if (H.classList.contains('ua-var') !== v) { H.classList.toggle('ua-var', v); degisti = true; }
+    if (degisti) setTimeout(function () { window.dispatchEvent(new Event('resize')); }, 0);   /* kitap yeni sahne boyuna otursun */
+  }
+  /* KALEM ✕ (11.12.2026) — öğretmen: «menüden kalemi kapatınca ekranda kalem popup'ı kapansın»:
+     sol menüdeki kırmızı ✕ artık yalnız ayarları değil kalemi de kapatır (yüzen kalem şeridi kalmaz) */
+  document.addEventListener('click', function (e) {
+    var x = e.target && e.target.closest ? e.target.closest('#tKalem .kk-ust-x') : null;
+    if (!x) return;
+    setTimeout(function () {
+      var b = document.querySelector('[data-kk="bitti"]');
+      if (H.classList.contains('kk-acik') && b) b.click();
+    }, 0);
+  }, true);
+  /* OTOMATİK DARALAN SOL MENÜ (11.12.2026) — biçim kitapyan.css'te («yan-gecici»). Sabitleme: localStorage kitap_yanSabit */
+  var SABIT = 'kitap_yanSabit', benim = false, kz = 0, ustte = false;
+  function sabitMi() { try { return localStorage.getItem(SABIT) === '1'; } catch (e) { return false; } }
+  function sabitYaz(v) { try { localStorage.setItem(SABIT, v ? '1' : '0'); localStorage.setItem('kitap_yanDar', v ? '0' : '1'); } catch (e) { } }
+  function dugmeYazi(t) { var d = document.querySelector('.yan-kapat'); if (d && d.lastChild) d.lastChild.textContent = t; }
+  function gecAc() {
+    if (!genis() || !H.classList.contains('dar')) return;
+    clearTimeout(kz); benim = true; H.classList.add('yan-gecici'); H.classList.remove('dar'); dugmeYazi('Açık tut');
+  }
+  function gecKapat() {
+    clearTimeout(kz); kz = 0;
+    if (!H.classList.contains('yan-gecici') || H.classList.contains('kk-ay-ust')) return;
+    benim = true; H.classList.remove('yan-gecici'); H.classList.add('dar'); dugmeYazi('Daralt');
+  }
+  function sonra(ms) { clearTimeout(kz); kz = setTimeout(gecKapat, ms); }
+  function otoKur() {
+    var ust = document.querySelector('.ust'); if (!ust || ust.dataset.oto) return; ust.dataset.oto = '1';
+    if (genis() && !sabitMi() && !H.classList.contains('dar')) { benim = true; H.classList.add('dar'); try { localStorage.setItem('kitap_yanDar', '1'); } catch (e) { } window.dispatchEvent(new Event('resize')); }
+    ust.addEventListener('pointerenter', function (e) { ustte = true; if (e.pointerType !== 'touch') gecAc(); });
+    ust.addEventListener('pointerleave', function (e) { ustte = false; if (e.pointerType !== 'touch') sonra(380); });
+    /* dokunmatik: menünün boş yerine / kitap adına dokununca açılır; bir araç seçilince ya da dışarı dokununca kapanır */
+    ust.addEventListener('pointerdown', function (e) {
+      if (e.pointerType !== 'touch' || !genis()) return;
+      if (H.classList.contains('dar') && !e.target.closest('button, a, input, .kz-cubuk')) gecAc();
+    });
+    ust.addEventListener('click', function (e) {
+      var b = e.target.closest && e.target.closest('.tus, .kz-uniteler button, .git-tus');
+      if (!b || !H.classList.contains('yan-gecici') || b.id === 'tKalem' || b.closest('.yan-zoom')) return;
+      if (!ustte) sonra(250);
+    });
+    document.addEventListener('pointerdown', function (e) {
+      if (H.classList.contains('yan-gecici') && !e.target.closest('.ust, .kk-serit, [class*="panel"], [role="dialog"]')) gecKapat();
+    }, true);
+    /* «Açık tut» / «Daralt» düğmesi */
+    document.addEventListener('click', function (e) {
+      var d = e.target.closest && e.target.closest('.yan-kapat'); if (!d || !genis()) return;
+      if (H.classList.contains('yan-gecici')) {               /* açık tut: sabitle */
+        e.stopPropagation(); e.preventDefault(); clearTimeout(kz);
+        benim = true; H.classList.remove('yan-gecici'); H.classList.remove('dar'); dugmeYazi('Daralt'); sabitYaz(true);
+        window.dispatchEvent(new Event('resize'));
+      } else if (!H.classList.contains('dar')) sabitYaz(false);   /* sabitken Daralt → otomatiğe dön (kitapyan daraltır) */
+    }, true);
   }
   function zamanla() { if (!bek) bek = requestAnimationFrame(yerles); }
   function basla() {
