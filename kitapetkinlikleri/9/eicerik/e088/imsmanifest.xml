@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<manifest identifier="00" version="1" xmlns:adlcp="http://www.adlnet.org/xsd/adlcp_rootv1p2" xmlns="http://www.imsproject.org/xsd/imscp_rootv1p1p2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.imsproject.org/xsd/imscp_rootv1p1p2 imscp_rootv1p1p2.xsd http://www.imsglobal.org/xsd/imsmd_rootv1p2p1 imsmd_rootv1p2p1.xsd http://www.adlnet.org/xsd/adlcp_rootv1p2 adlcp_rootv1p2.xsd">
+  <metadata>
+    <schema>ADL SCORM</schema>
+    <schemaversion>1.2</schemaversion>
+    <adlcp:location>metadata.xml</adlcp:location>
+  </metadata>
+  <organizations default="H5P_Yazar">
+    <organization identifier="H5P_Yazar">
+      <title>arp0903_s156_e88_ sira_sayilari_hafiza_karti</title>
+      <item identifier="item_00" identifierref="resource_00">
+        <title>arp0903_s156_e88_ sira_sayilari_hafiza_karti</title>
+        <adlcp:masteryscore>70</adlcp:masteryscore>
+        <metadata>
+          <schema>ADL SCORM</schema>
+          <schemaversion>1.2</schemaversion>
+          <adlcp:location>metadata.xml</adlcp:location>
+        </metadata>
+      </item>
+      <metadata>
+        <schema>ADL SCORM</schema>
+        <schemaversion>1.2</schemaversion>
+        <adlcp:location>metadata.xml</adlcp:location>
+      </metadata>
+    </organization>
+  </organizations>
+  <resources>
+    <metadata>
+      <schema>ADL SCORM</schema>
+      <schemaversion>1.2</schemaversion>
+      <adlcp:location>metadata.xml</adlcp:location>
+    </metadata>
+    <resource identifier="resource_00" type="webcontent" href="index.html" adlcp:scormtype="sco">
+      <metadata>
+        <schema>ADL SCORM</schema>
+        <schemaversion>1.2</schemaversion>
+        <adlcp:location>metadata.xml</adlcp:location>
+      </metadata>
+      <file href="audios/file--2J6YTm5OtJ22Ypm-30C7BG1h-9y1U4yXl.mp3"/>
+      <file href="audios/file-1e2OiVX78DPC8VqX-yY5OECkp-26VRpilh.mp3"/>
+      <file href="audios/file-4ojM7Jhs5-sSYqUX-cdRXZbYY-CMRiS8Fa.mp3"/>
+      <file href="audios/file-6Y0ZEvcz-KaoDlKb-AYDE9XMX-HPIC12Vh.mp3"/>
+      <file href="audios/file-clyawSkX.mp3"/>
+      <file href="audios/file-d7vY5nJ1.mp3"/>
+      <file href="audios/file-e8guwejUFmd2_K-U-eo1hWHbf-lDFb2kPe.mp3"/>
+      <file href="audios/file-fg5BreHl.mp3"/>
+      <file href="audios/file-m8y_QvhHIlJI6i2A-gaHGAoPA-KAsnfC7U.mp3"/>
+      <file href="audios/file-NgLHjj1Cx3jB6SQd-JJufTdhI-NNtY5Ofw.mp3"/>
+      <file href="audios/file-qa302ksIRJ29hZip-t4DEdEy6-0o1jgYjI.mp3"/>
+      <file href="audios/file-VnmXLRB_Cn7CqzZe-MTH2Gm26-aYJFuk2c.mp3"/>
+      <file href="h5p-adaptor.js"/>
+      <file href="images/file-3OLq9GTCcgBlRVcB-axj2oMn1-8svy5dhT.png"/>
+      <file href="images/file-8grH6L47.png"/>
+      <file href="images/file-9X8AZ3vAzxFVJRA9-5b9Umsvs-l25a6gn8.png"/>
+      <file href="images/file-aicp3psU.png"/>
+      <file href="images/file-DNqIGjHbHWcsrZ9V-RvBACKId-418MELZk.png"/>
+      <file href="images/file-McAOGiniPDz38h5Z-B378c9BT-Y5O89tgD.png"/>
+      <file href="images/file-ohWvZLiN.png"/>
+      <file href="images/file-pHp6LBn1OmqJh0HG-oVHrM0jY-sYTWh9vX.png"/>
+      <file href="images/file-qEQlGxW5RCA2Hb77-fxPV48fv-FLTKTCkw.png"/>
+      <file href="images/file-QeYLIM4XBkgk4t8Z-I4AYttkI-escbKsFf.png"/>
+      <file href="images/file-W24oI-ltG-J_tI8q-4cGYYWHf-4dAwRnFR.png"/>
+      <file href="images/file-zLs0jV805RjcVE2L-V4D2LFkd-KLdo4wZa.png"/>
+      <file href="index.html"/>
+      <file href="SCORM_API_wrapper.js"/>
+    </resource>
+  </resources>
+</manifest>

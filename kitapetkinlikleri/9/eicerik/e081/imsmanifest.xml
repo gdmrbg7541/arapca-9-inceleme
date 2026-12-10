@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<manifest identifier="00" version="1" xmlns:adlcp="http://www.adlnet.org/xsd/adlcp_rootv1p2" xmlns="http://www.imsproject.org/xsd/imscp_rootv1p1p2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.imsproject.org/xsd/imscp_rootv1p1p2 imscp_rootv1p1p2.xsd http://www.imsglobal.org/xsd/imsmd_rootv1p2p1 imsmd_rootv1p2p1.xsd http://www.adlnet.org/xsd/adlcp_rootv1p2 adlcp_rootv1p2.xsd">
+  <metadata>
+    <schema>ADL SCORM</schema>
+    <schemaversion>1.2</schemaversion>
+    <adlcp:location>metadata.xml</adlcp:location>
+  </metadata>
+  <organizations default="H5P_Yazar">
+    <organization identifier="H5P_Yazar">
+      <title>arp0903_s147_e81_ evin_bolumleri_hafiza_karti</title>
+      <item identifier="item_00" identifierref="resource_00">
+        <title>arp0903_s147_e81_ evin_bolumleri_hafiza_karti</title>
+        <adlcp:masteryscore>70</adlcp:masteryscore>
+        <metadata>
+          <schema>ADL SCORM</schema>
+          <schemaversion>1.2</schemaversion>
+          <adlcp:location>metadata.xml</adlcp:location>
+        </metadata>
+      </item>
+      <metadata>
+        <schema>ADL SCORM</schema>
+        <schemaversion>1.2</schemaversion>
+        <adlcp:location>metadata.xml</adlcp:location>
+      </metadata>
+    </organization>
+  </organizations>
+  <resources>
+    <metadata>
+      <schema>ADL SCORM</schema>
+      <schemaversion>1.2</schemaversion>
+      <adlcp:location>metadata.xml</adlcp:location>
+    </metadata>
+    <resource identifier="resource_00" type="webcontent" href="index.html" adlcp:scormtype="sco">
+      <metadata>
+        <schema>ADL SCORM</schema>
+        <schemaversion>1.2</schemaversion>
+        <adlcp:location>metadata.xml</adlcp:location>
+      </metadata>
+      <file href="h5p-adaptor.js"/>
+      <file href="images/image-2L2ihxL5.jpg"/>
+      <file href="images/image-cXJovHBI.png"/>
+      <file href="images/image-da1Xtnsi.png"/>
+      <file href="images/image-dF2A6L8d.png"/>
+      <file href="images/image-e0od1i5S.png"/>
+      <file href="images/image-g0YT0ZsJ.png"/>
+      <file href="images/image-GCXgSK7L.png"/>
+      <file href="images/image-ihh413JF.jpg"/>
+      <file href="images/image-JWc0yR4a.png"/>
+      <file href="images/image-kxR9VBXx.png"/>
+      <file href="images/image-nGVJKOh8.png"/>
+      <file href="images/image-pBfJ3Zcy.png"/>
+      <file href="images/image-rfa0pFKF.png"/>
+      <file href="images/image-rW1d5ceY.png"/>
+      <file href="images/image-xl7T2K5r.png"/>
+      <file href="images/image-XR3hgnxj.png"/>
+      <file href="images/image-y2uYlOXA.png"/>
+      <file href="images/image-y952ACLo.png"/>
+      <file href="index.html"/>
+      <file href="SCORM_API_wrapper.js"/>
+    </resource>
+  </resources>
+</manifest>
