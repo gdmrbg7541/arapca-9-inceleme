@@ -185,10 +185,12 @@ button,a,input{touch-action:manipulation}
 input[type=range][dir=rtl]{background:linear-gradient(270deg,var(--gold) var(--dolu,0%),rgba(255,255,255,.16) var(--dolu,0%))}
 #pIndir .pgovde{padding:18px 20px 20px}
 
-/* akıllı tahta / tablet (geniş dokunmatik ekran): büyük çevirme okları */
+/* akıllı tahta / tablet (geniş dokunmatik ekran): çevirme okları
+   OKLAR KOMPAKT (11.12.2026) — öğretmen: «Windows bilgisayarda sağda ve solda bulunan ileri geri tuşlar büyüyor, daha kompakt yapalım»
+   (dokunmatik Windows ekranı «pointer:coarse» sayıldığı için 64×120 oluyordu; parmakla basılacak kadar, ama küçük) */
 @media (pointer:coarse) and (min-width:900px){
-  .ok{width:64px;height:120px;border-radius:18px}
-  .ok svg{width:30px;height:30px}
+  .ok{width:48px;height:84px;border-radius:14px}
+  .ok svg{width:24px;height:24px}
 }
 
 
