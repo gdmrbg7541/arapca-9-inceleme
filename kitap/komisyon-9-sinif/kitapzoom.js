@@ -509,11 +509,11 @@
         var yn0 = dsYonAltta(e.clientX, e.clientY);                          /* etkinliğin içi dersi ortasından açmaz (eski «dokun ders aç» kalktı) */
         if (yn0) { dsSorKapat(); dsEbBasla(yn0.s, yn0.g); sonBolge = Date.now(); return; }
       }
-      if (!e.target.closest(YOKSAY) && !kkYanki(e) && basitAcik()) {        /* BASİT MOD: etkinliğin alanına dokunuş → ders o etkinlikten */
+      if (false && !e.target.closest(YOKSAY) && !kkYanki(e) && basitAcik()) {   /* YALNIZ SARI VURGU (11.12.2026) — öğretmen: «yönergedeki sarı vurguya tıklamadan ekrandaki bir yere tıklayınca sunum moduna geçmesin»: basit modda etkinlik alanı dersi açmaz */
         var be0 = basitEtkAltta(e.clientX, e.clientY);
         if (be0) { dsSorKapat(); dsEbBasla(be0.s, be0.g); sonBolge = Date.now(); return; }
       }
-      if (!e.target.closest(YOKSAY) && !kkYanki(e)) {                       /* KISMIN YERİ DERS KAPALIYKEN DE (02.11.2026) */
+      if (false && !e.target.closest(YOKSAY) && !kkYanki(e)) {              /* KISMIN YERİ DERS KAPALIYKEN DE (02.11.2026) — YALNIZ SARI VURGU (11.12.2026): kısma dokunuş da ses çubuğu + yakınlaşma açmaz */
         var kp0 = dsKisimAltta(e.clientX, e.clientY);
         if (kp0) { if (!dsKcSayfaEngel(kp0)) dsKisimCal(kp0); sonBolge = Date.now(); return; }       /* o kısım çalar ve durur, büyütme yok */
       }
