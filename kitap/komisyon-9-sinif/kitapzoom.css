@@ -2216,3 +2216,11 @@ html.ds-ders .ds-ebd > .ds-yon.zgizli { display: none; }
 /* ZAMİR RENGİ (10.12.2026): cevap yazısında zamirler — dişil pembe, eril mavi */
 .ds-vek .cv-yaz b span.cv-zp { color: #E4007C; }
 .ds-vek .cv-yaz b span.cv-zm { color: #0092D6; }
+
+/* İŞARETÇİ ŞERİDİ KAPATIR (11.12.2026): işaretçi seçiliyken küçük kalem düğmesi kırmızı, içinde işaretçi simgesi, hafif ışıma */
+.kk-kapa .kk-lazerik { display: none; }
+.kk-serit.kk-kucuk.kk-lazerde .kk-kapa { background: #DC2626; color: #fff; animation: kkLazerIsik 1.6s ease-in-out infinite; }
+.kk-serit.kk-kucuk.kk-lazerde .kk-kapa .kk-kalemik, .kk-serit.kk-kucuk.kk-lazerde .kk-kapa .kk-silgiik, .kk-serit.kk-kucuk.kk-lazerde .kk-kapa .kk-imlecik { display: none; }
+.kk-serit.kk-kucuk.kk-lazerde .kk-kapa .kk-lazerik { display: block; width: 23px; height: 23px; }
+@keyframes kkLazerIsik { 0%, 100% { box-shadow: 0 1px 3px rgba(15, 23, 42, .25), 0 0 0 0 rgba(220, 38, 38, .45); } 50% { box-shadow: 0 1px 3px rgba(15, 23, 42, .25), 0 0 0 7px rgba(220, 38, 38, 0); } }
+@media (prefers-reduced-motion: reduce) { .kk-serit.kk-kucuk.kk-lazerde .kk-kapa { animation: none; } }

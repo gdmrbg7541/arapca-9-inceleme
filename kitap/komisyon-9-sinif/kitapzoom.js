@@ -2833,7 +2833,7 @@
       var h = '<button type="button" class="kk-s kk-tut" data-kk="tut" title="Şeridi taşı: sürükle · çift dokun: yine kendisi yer seçsin" aria-label="Şeridi taşı">' +
         svg(KK_IK.tut) + '</button>' +
         '<button type="button" class="kk-s kk-kapa" data-kk="kapa" title="Şeridi küçült" aria-label="Şeridi küçült" aria-expanded="true">' +
-        svg(KK_IK.kucult, 'kk-ok') + svg(KK_IK.kalem, 'kk-kalemik') + svg(KK_IK.silgi, 'kk-silgiik') + svg(KK_IK.imlec, 'kk-imlecik') + '</button>' +
+        svg(KK_IK.kucult, 'kk-ok') + svg(KK_IK.kalem, 'kk-kalemik') + svg(KK_IK.silgi, 'kk-silgiik') + svg(KK_IK.imlec, 'kk-imlecik') + svg(KK_IK.lazer, 'kk-lazerik') + '</button>' +
         '<span class="kk-sg kk-gezg"><button type="button" class="kk-s kk-a kk-gez" data-kk="gez" title="İmleç: kalemi kapatmadan sayfada gez (V) · bir renge dokununca yazarsın" ' +
         'aria-label="İmleç: sayfada gez" aria-pressed="false">' + svg(KK_IK.imlec) + '</button></span>' +
         '<span class="kk-sg kk-renkler">';
@@ -2992,10 +2992,11 @@
         p.classList.toggle('kk-kucuk', !!KK.kucuk);
         p.classList.toggle('kk-silgide', KK.arac === 's');
         p.classList.toggle('kk-gezide', KK.arac === 'g');
+        p.classList.toggle('kk-lazerde', KK.arac === 'lz');   /* İŞARETÇİ ŞERİDİ KAPATIR: küçük düğmede işaretçi */
         var kp = p.querySelector('[data-kk="kapa"]');
         if (kp) {
           kp.setAttribute('aria-expanded', KK.kucuk ? 'false' : 'true');
-          kp.title = KK.kucuk ? 'Kalem şeridini aç' : 'Şeridi küçült';
+          kp.title = KK.kucuk ? (KK.arac === 'lz' ? 'İşaretçi açık · kalem şeridini aç' : 'Kalem şeridini aç') : 'Şeridi küçült';
           kp.setAttribute('aria-label', kp.title);
         }
         kkGeriDurum();
@@ -3333,7 +3334,11 @@
       else if (/^w[iok]$/.test(k)) kkKalinlik(k.charAt(1));
       else if (k === 'silgi') { if (KK.arac === 's' && !KK.kucuk) kkSilMenu(!KK.silMenuAcik); else kkAracSec('s'); }   /* ikinci dokunuş: silme biçimi (25.10.2026) */
       else if (k === 'gez') kkAracSec('g');
-      else if (k === 'lazer') { kkAracSec('lz'); if (KK.arac === 'lz') kkTost('İşaretçi: sayfada gezdir — iz bırakmaz, yalnız gösterir'); }
+      else if (k === 'lazer') { kkAracSec('lz'); if (KK.arac === 'lz') {
+        /* İŞARETÇİ ŞERİDİ KAPATIR (11.12.2026) — öğretmen: «kalem popunda lazer işaretleyiciye tıklayınca popup kapansın ama lazer
+           işaretleyici kalacak ve kapalı halde lazerin açık olduğu anlaşılsın diye lazer görünsün popup kapalı halde» */
+        KK.ayarGor = false; KK.kucuk = true; kkTercihYaz(); kkPaletGuncelle(); kkSeritYerlestir();
+        kkTost('İşaretçi açık: sayfada gezdir — iz bırakmaz · kırmızı düğme şeridi açar'); } }
       else if (ceAracMi(k)) ceAracTik(k);                           /* CEVAPLA */
       else if (k === 'tut') return;                               /* tutamak: sürükle / çift dokun (kkTut…) */
       else if (k === 'parmak') {
