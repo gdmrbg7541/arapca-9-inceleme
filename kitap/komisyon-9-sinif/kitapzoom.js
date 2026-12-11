@@ -231,7 +231,7 @@
        başlangıcından geçer ve buraya sorar (iki parmak, touchpad / ctrl+tekerlek, Safari jesti, + − 0, düğmeler, API).
        Ders adımlarının yakınlaşması z'yi doğrudan kurar, kapıya takılmaz. Yeni bir elle yakınlaştırma yolu eklenirse
        zAyarla'yı kullanmalı ya da önce sunumElleKapali()'ya sormalı. */
-    function sunumElleKapali() { try { return !!(typeof DS !== 'undefined' && DS && DS.aktif && !dsIzleyen()); } catch (e) { return false; } }
+    function sunumElleKapali() { try { if (typeof DS !== 'undefined' && DS && DS.aktif && basitSayfa(DS.s) && basitTercih().elle) return false; return !!(typeof DS !== 'undefined' && DS && DS.aktif && !dsIzleyen()); } catch (e) { return false; } }   /* BASİT MOD AYARLARI: «elle yaklaş» */
     function zAyarla(yeni, mx, my) {
       if (engelli()) return;
       if (sunumElleKapali()) return;       /* SUNUMDA ELLE YAKINLAŞMA YOK */               /* Sınıf Ekranı: görünüm kumandadan gelir */
@@ -507,6 +507,10 @@
       if (Date.now() - sonBolge < CIFT_ARALIK) return;                       // çift tıklamanın ikincisi
       if (!e.target.closest(YOKSAY) && !kkYanki(e)) {                       /* YÖNERGE VURGUSU (03.11.2026): yönergeye dokununca ders o etkinliğin BAŞINDAN; */
         var yn0 = dsYonAltta(e.clientX, e.clientY);                          /* etkinliğin içi dersi ortasından açmaz (eski «dokun ders aç» kalktı) */
+        if (yn0 && basitSayfa(yn0.s) && basitTercih().yon !== 'odak') {   /* BASİT MOD AYARLARI: yönergeye dokununca */
+          if (basitTercih().yon === 'yaklas') { basitYaklas(yn0.s, yn0.g); sonBolge = Date.now(); return; }
+          yn0 = null;                                                     /* «hiçbir şey»: sayfa her zamanki gibi */
+        }
         if (yn0) { dsSorKapat(); dsEbBasla(yn0.s, yn0.g); sonBolge = Date.now(); return; }
       }
       if (false && !e.target.closest(YOKSAY) && !kkYanki(e) && basitAcik()) {   /* YALNIZ SARI VURGU (11.12.2026) — öğretmen: «yönergedeki sarı vurguya tıklamadan ekrandaki bir yere tıklayınca sunum moduna geçmesin»: basit modda etkinlik alanı dersi açmaz */
@@ -6329,9 +6333,56 @@
         b.classList.toggle('aktif', acik);
         b.title = acik ? 'Basit mod açık — kapatınca sunum modu her sayfada' : 'Basit mod: ders modu yalnız yakınlaştırmayla; vurgu ve cevap yalnız hazır sayfalarda';
         b.setAttribute('aria-label', 'Basit mod');
+        document.documentElement.classList.toggle('kz-by-yok', acik && basitTercih().yon === 'yok');   /* BASİT MOD AYARLARI (veri geç gelir) */
       } catch (e) { }
     }
     kok.KitapBasit = function () { return basitAcik(); };
+    /* BASİT MOD AYARLARI (11.12.2026) — öğretmen: «Tüm kitaplarda basit modlarda yönergeye basınca odak modunun açılıp
+       kapanması manuel seçilebilsin, bunun gibi bi kaç ayar yapılabilsin, tüm motorlarda olsun».
+       Ayarlar «Kitap modu» penceresinde (yan menüdeki mod düğmesi, kitapyan.js); yalnız basit moddaki (hazır olmayan)
+       sayfalarda geçerli. Bu cihazdaki BÜTÜN kitaplarda geçerli (localStorage «kitap_basitAyar»); yenilemeden uygulanır.
+         yon   — yönergeye dokununca: 'odak' (ders gibi yaklaşır, diğer yerler gizli; varsayılan) · 'yaklas' (yalnız yaklaşır,
+                 sayfa serbest: kaydırılır, iki parmakla büyütülür, dokununca uzaklaşır) · 'yok' (hiçbir şey; sarı vurgu da yok)
+         gizle — odakta etkinliğin dışı örtülü (varsayılan açık)
+         dokun — odakta sayfaya dokununca sonraki adım (varsayılan açık; kapalıyken yalnız oklar / düğmeler)
+         elle  — odakta elle yaklaştırma ve kaydırma serbest (varsayılan kapalı)   */
+    var BASIT_TA = 'kitap_basitAyar', BASIT_TV = { yon: 'odak', gizle: 1, dokun: 1, elle: 0 };
+    function basitTercih() {
+      var a = {}, k; for (k in BASIT_TV) a[k] = BASIT_TV[k];
+      try { var t = JSON.parse(localStorage.getItem(BASIT_TA) || '{}'); for (k in t) if (k in a) a[k] = t[k]; } catch (e) { }
+      if (['odak', 'yaklas', 'yok'].indexOf(a.yon) < 0) a.yon = 'odak';
+      return a;
+    }
+    function basitTercihYaz(k, v) {
+      var a = basitTercih(); a[k] = v;
+      try { localStorage.setItem(BASIT_TA, JSON.stringify(a)); } catch (e) { }
+      basitTercihUygula();
+    }
+    function basitTercihUygula() {
+      var a = basitTercih(); basitStil();
+      document.documentElement.classList.toggle('kz-by-yok', basitAcik() && a.yon === 'yok');
+      try { if (typeof DS !== 'undefined' && DS.aktif) { DS_OD.imza = '-'; dsOdakKur(); } } catch (e) { }
+    }
+    function basitYaklas(s, g) {                                      /* «yalnız yaklaş»: ders açılmadan etkinliğin bandına */
+      try {
+        var L = dsAdimlar(s), a = null;
+        for (var j = g.bas; j <= g.son && !a; j++) if (L[j] && L[j].t === 'yakin' && dsBantVar(L[j])) a = L[j];
+        if (!a) { var u = dsEtkUzanim(s, g); if (!u) return; a = { t: 'yakin', x1: 0, x2: 100, y1: Math.max(0, u.y1 - 1.5), y2: Math.min(100, u.y2 + 1.5) }; }
+        dsYakinlas(s, a);
+      } catch (e) { }
+    }
+    function basitStil() {
+      if (document.getElementById('kzBasitStil')) return;
+      var st = document.createElement('style'); st.id = 'kzBasitStil';
+      st.textContent = 'html.kz-by-yok .ds-ebd > .ds-yon.bsy{display:none}';
+      (document.head || document.documentElement).appendChild(st);
+    }
+    kok.KitapBasitAyar = {                                            /* kitapyan.js › Kitap modu penceresindeki «Basit mod ayarları» */
+      oku: function () { return basitTercih(); },
+      yaz: function (k, v) { if (k in BASIT_TV) basitTercihYaz(k, v); return basitTercih(); },
+      acik: function () { return basitAcik(); }
+    };
+    try { basitTercihUygula(); } catch (e) { }
     function dsEbBasla(s, g) {                                       /* ders bu etkinliğin başından */
       var taban = g.ebi >= 0 ? g.ebi : g.bas;                         /* ETKİNLİK DEĞİŞİNCE (04.11.2026): yalnız bu etkinlik açık */
       if (DS.aktif) {
@@ -6413,6 +6464,7 @@
             var yn = dsYonerge(s, g); if (!yn) return;
             var v = document.createElement('div'); v.className = 'ds-yon'; v.setAttribute('data-bas', String(g.bas)); v.setAttribute('aria-hidden', 'true');
             try { if (dsYonergeKisim(s, g)) v.classList.add('kisimli'); } catch (e) { }
+            try { if (basitSayfa(s)) v.classList.add('bsy'); } catch (e) { }   /* BASİT MOD AYARLARI */
             v.setAttribute('data-k', s + ':' + g.bas);                 /* YÖNERGE ZAMANI (02.12.2026): etkinlik başından sn */
             if (g.eb && +g.eb.yb > 0) v.setAttribute('data-yb', String(+g.eb.yb));
             if (g.eb && +g.eb.yd > 0) v.setAttribute('data-yd', String(+g.eb.yd));   /* TEK SARI KUTU (02.12.2026): yönergesi kısımdan gelen etkinlik */
@@ -7414,6 +7466,7 @@
       if (kp && !(cv && cv.tk) && dsKisimCevapli(kp)) return true;   /* metin takibinde kelimeye dokunuş o öbekten okutur */                                   /* CEVAPLI KISIMDA SAYFA DOKUNUŞU (30.11.2026): ses baştan çalmaz, vurgu değişmez */
       if (kp) { if (!dsKcSayfaEngel(kp)) dsKisimCal(kp); return true; }                     /* YALNIZ O KISIM (02.11.2026): kısmın yeri: o kısım çalar, durur */
       if (cv && cv.tk) return true;                                  /* SUNUM ÇERÇEVESİ: metin takibinde kelime dışı dokunuş adım geçirmez */
+      if (basitSayfa(DS.s) && !basitTercih().dokun) return true;     /* BASİT MOD AYARLARI: dokununca ilerleme kapalı (oklar / düğmeler ilerletir) */
       dsIleri();
       return true;
     }
@@ -7810,6 +7863,7 @@
       try {
         var o = (DS.aktif && !dsIzleyen() && DS_KS && DS_KSB) ? { s: DS_KS, y1: DS_KSB.y1, y2: DS_KSB.y2 }   /* KISIM ÖBÜR SAYFADA: odak sesin sürdüğü sayfada */
           : (DS.aktif && !dsIzleyen() && DS.i >= 0) ? dsOdakAlan(DS.s, DS.i) : null;
+        if (o && DS.aktif && basitSayfa(DS.s) && !basitTercih().gizle) o = null;   /* BASİT MOD AYARLARI: diğer yerler görünür */
         var gor = kkGorunen(), imza = o ? o.s + ':' + o.y1 + ':' + o.y2 + '|' + gor.join(',') : '';
         if (imza === DS_OD.imza && (!o || document.querySelector('.yuz > .ds-odak'))) return;
         DS_OD.imza = imza;

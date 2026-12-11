@@ -1495,6 +1495,45 @@
       '</div>';
   }
   var IK_UYARI = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 2.8 19.5h18.4z"/><path d="M12 10v4.5"/><path d="M12 17.2v.1"/></svg>';
+  /* BASİT MOD AYARLARI (11.12.2026) — öğretmen: «Tüm kitaplarda basit modlarda yönergeye basınca odak modunun açılıp kapanması
+     manuel seçilebilsin, bunun gibi bi kaç ayar yapılabilsin, tüm motorlarda olsun»: Kitap modu penceresinde kartların altında.
+     Seçim bu cihazdaki bütün kitaplarda geçerli, hemen uygulanır (yenileme yok); işi motor yapar (window.KitapBasitAyar). */
+  function modAyarHtml(basit) {
+    var A = window.KitapBasitAyar; if (!A) return '';
+    function sw(k, ad, ac) { return '<button type="button" class="ua-ba-sat" role="switch" data-ba="' + k + '"><span><b>' + ad + '</b><small>' + ac + '</small></span><i class="ua-ba-sw" aria-hidden="true"></i></button>'; }
+    function sec(v, ad, ac) { return '<button type="button" class="ua-ba-sec" data-yon="' + v + '"><b>' + ad + '</b><small>' + ac + '</small></button>'; }
+    return '<div class="ua-ba' + (basit ? '' : ' ua-ba-pasif') + '">' +
+      '<div class="ua-ba-bas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h11M19 17h1"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="17" r="2"/></svg>' +
+        '<span>Basit mod ayarları</span>' + (basit ? '' : '<em>Basit mod açıkken geçerli</em>') + '</div>' +
+      '<div class="ua-ba-alt">Yönergeye dokununca</div>' +
+      '<div class="ua-ba-secler">' +
+        sec('odak', 'Odak modu', 'Etkinliğe yaklaşır, gerisi gizlenir') +
+        sec('yaklas', 'Yalnız yaklaş', 'Yaklaşır; sayfa serbest kalır') +
+        sec('yok', 'Hiçbiri', 'Yönerge vurgusu da görünmez') +
+      '</div>' +
+      '<div class="ua-ba-alt ua-ba-odak">Odak modunda</div>' +
+      '<div class="ua-ba-odak">' +
+        sw('gizle', 'Etkinliğin dışı gizli', 'Kapalıysa sayfanın kalanı da görünür') +
+        sw('dokun', 'Dokununca sonraki adım', 'Kapalıysa yalnız oklarla ilerler') +
+        sw('elle', 'Elle yaklaştırma ve kaydırma', 'İki parmak ve sürükleme serbest') +
+      '</div>' +
+      '<div class="ua-ba-not">Bu cihazdaki bütün kitaplarda geçerli; hemen uygulanır.</div>' +
+      '</div>';
+  }
+  function modAyarGoster(p) {
+    var A = window.KitapBasitAyar, k = p && p.querySelector('.ua-ba'); if (!A || !k) return;
+    var a = A.oku();
+    [].forEach.call(k.querySelectorAll('[data-yon]'), function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-yon') === a.yon ? 'true' : 'false'); });
+    [].forEach.call(k.querySelectorAll('[data-ba]'), function (b) { b.setAttribute('aria-checked', +a[b.getAttribute('data-ba')] ? 'true' : 'false'); });
+    k.classList.toggle('ua-ba-odaksiz', a.yon !== 'odak');
+  }
+  function modAyarTik(e, p) {
+    var A = window.KitapBasitAyar; if (!A || !e.target.closest) return false;
+    var y = e.target.closest('.ua-ba [data-yon]'), s = e.target.closest('.ua-ba [data-ba]');
+    if (y) { A.yaz('yon', y.getAttribute('data-yon')); modAyarGoster(p); return true; }
+    if (s) { var k = s.getAttribute('data-ba'); A.yaz(k, +A.oku()[k] ? 0 : 1); modAyarGoster(p); return true; }
+    return !!e.target.closest('.ua-ba');
+  }
   function modPencere(ilk) {
     var eski = document.querySelector('.ua-mod-pen'); if (eski) eski.parentNode.removeChild(eski);
     var basit = modBasit();
@@ -1503,12 +1542,14 @@
     p.innerHTML = '<div class="ua-mod-kutu"><div class="ua-mod-ust"><span>' + (ilk ? 'Bu kitabı nasıl kullanmak istersiniz?' : 'Kitap modu') + '</span>' +
       '<button type="button" class="ua-mod-x" aria-label="Kapat" title="Kapat"><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg></button></div>' +
       '<div class="ua-mod-kartlar">' + modKart('sunum', ilk ? false : !basit, ilk) + modKart('basit', ilk ? true : basit, ilk) + '</div>' +
+      (ilk ? '' : modAyarHtml(basit)) +
       '<div class="ua-mod-alt">' + (ilk ? 'Seçiminiz bu kitap için hatırlanır (girişliyseniz hesabınızda da); bir daha sorulmaz. Pencereyi kapatırsanız basit modla açılır. Sol menüdeki mod düğmesinden istediğiniz zaman değiştirebilirsiniz.'
         : 'Seçim bu kitap için hatırlanır (girişliyseniz hesabınızda da); geçince kitap yeniden yüklenir.') + '</div></div>';
     function kapat() { if (p.parentNode) p.parentNode.removeChild(p); document.removeEventListener('keydown', esc, true); }
     function esc(e) { if (e.key === 'Escape' || e.key === 'Esc') { e.preventDefault(); e.stopPropagation(); kapat(); if (ilk) modSec('basit'); } }
     p.addEventListener('click', function (e) {
-      if (e.target === p || (e.target.closest && e.target.closest('.ua-mod-x'))) { kapat(); if (ilk) modSec('basit'); return; }   /* kapatmak da seçim: BASİT (öğretmen: «hızlıca kapanırsa varsayılan basit mod olsun; amaç ses ve verileri başka platforma gitmeden açabilmek») */
+      if (e.target === p || (e.target.closest && e.target.closest('.ua-mod-x'))) { kapat(); if (ilk) modSec('basit'); return; }
+      if (modAyarTik(e, p)) return;                                 /* BASİT MOD AYARLARI */   /* kapatmak da seçim: BASİT (öğretmen: «hızlıca kapanırsa varsayılan basit mod olsun; amaç ses ve verileri başka platforma gitmeden açabilmek») */
       var g = e.target.closest && e.target.closest('.ua-mk-gec');
       if (!g) return;
       kapat();
@@ -1516,6 +1557,7 @@
     });
     document.addEventListener('keydown', esc, true);
     document.body.appendChild(p);
+    modAyarGoster(p);                                               /* BASİT MOD AYARLARI */
   }
   document.addEventListener('click', function (e) {
     var b = e.target && e.target.closest ? e.target.closest('#tBasit') : null;
