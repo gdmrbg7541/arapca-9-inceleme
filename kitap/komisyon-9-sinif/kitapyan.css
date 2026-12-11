@@ -1400,25 +1400,17 @@ html.ua-mod-vurgu-var.dar .ust, html.ua-mod-vurgu-var .ust { overflow: visible; 
 @keyframes uaSs3 { 0% { opacity: 0; } 61% { opacity: 1; } 72% { opacity: 0; } }
 @keyframes uaSs4 { 0% { opacity: 0; } 72% { opacity: 1; } 97% { opacity: 0; } }
 
-/* BASİT MOD AYARLARI (11.12.2026) — Kitap modu penceresinde kartların altında (kitapyan.js › modAyarHtml) */
-.ua-ba { margin-top: 14px; border: 2px solid #E3E8E7; border-radius: 14px; padding: 12px 14px; background: #FAFBFB; }
-.ua-ba-pasif { opacity: .72; }
-.ua-ba-bas { display: flex; align-items: center; gap: 8px; font-size: 18px; margin-bottom: 6px; }
-.ua-ba-bas svg { width: 22px; height: 22px; flex: none; fill: none; stroke: #13897C; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.ua-ba-bas em { font-style: normal; font-size: 13px; color: #6B4E00; background: #FFF8E1; border: 1px solid #F3D27A; border-radius: 10px; padding: 1px 9px; margin-left: auto; }
-.ua-ba-alt { font-size: 14px; color: #5F6B73; margin: 10px 2px 6px; }
-.ua-ba-secler { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-@media (max-width: 620px) { .ua-ba-secler { grid-template-columns: 1fr; } }
-.ua-ba-sec { min-height: 56px; border: 2px solid #DCE3E2; border-radius: 12px; background: #fff; color: #1F2430; font: inherit; cursor: pointer; padding: 6px 10px; text-align: left; display: flex; flex-direction: column; justify-content: center; gap: 2px; }
-.ua-ba-sec b, .ua-ba-sat b { font-weight: 400; font-size: 16px; }
-.ua-ba-sec small, .ua-ba-sat small { font-size: 12.5px; color: #6B767D; line-height: 1.3; }
-.ua-ba-sec[aria-pressed="true"] { border-color: #13897C; background: #F1F9F8; box-shadow: inset 0 0 0 1px #13897C; }
-.ua-ba-sat { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 52px; border: 0; border-top: 1px solid #EEF1F1; background: none; color: #1F2430; font: inherit; cursor: pointer; padding: 6px 2px; text-align: left; }
-.ua-ba-sat:first-child { border-top: 0; }
-.ua-ba-sat > span { flex: 1; display: flex; flex-direction: column; gap: 1px; }
-.ua-ba-sw { flex: none; width: 46px; height: 27px; border-radius: 14px; background: #C9D3D1; position: relative; transition: background .2s; }
-.ua-ba-sw::after { content: ""; position: absolute; top: 3px; left: 3px; width: 21px; height: 21px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.25); transition: left .2s; }
+/* BASİT MOD AYARLARI KARTIN İÇİNDE (11.12.2026) — Basit mod kartında, kompakt (kitapyan.js › modAyarHtml) */
+.ua-ba { margin: 0 0 10px; border-top: 1px solid #E3E8E7; padding-top: 8px; }
+.ua-ba-pasif { opacity: .6; }
+.ua-ba-alt { font-size: 13px; color: #5F6B73; margin: 0 0 5px; }
+.ua-ba-secler { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 4px; }
+.ua-ba-sec { min-height: 40px; border: 1.5px solid #DCE3E2; border-radius: 10px; background: #fff; color: #1F2430; font: inherit; font-size: 14.5px; cursor: pointer; padding: 2px 4px; }
+.ua-ba-sec[aria-pressed="true"] { border-color: #13897C; background: #E6F4F2; color: #0F6F64; box-shadow: inset 0 0 0 1px #13897C; }
+.ua-ba-sat { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 40px; border: 0; background: none; color: #1F2430; font: inherit; font-size: 14.5px; cursor: pointer; padding: 2px 0; text-align: left; }
+.ua-ba-sat > span { flex: 1; }
+.ua-ba-sw { flex: none; width: 40px; height: 23px; border-radius: 12px; background: #C9D3D1; position: relative; transition: background .2s; }
+.ua-ba-sw::after { content: ""; position: absolute; top: 2px; left: 2px; width: 19px; height: 19px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.25); transition: left .2s; }
 .ua-ba-sat[aria-checked="true"] .ua-ba-sw { background: #13897C; }
-.ua-ba-sat[aria-checked="true"] .ua-ba-sw::after { left: 22px; }
-.ua-ba-odaksiz .ua-ba-odak { opacity: .45; }
-.ua-ba-not { font-size: 12.5px; color: #6B767D; margin-top: 8px; }
+.ua-ba-sat[aria-checked="true"] .ua-ba-sw::after { left: 19px; }
+.ua-ba-odaksiz .ua-ba-odak { opacity: .4; }

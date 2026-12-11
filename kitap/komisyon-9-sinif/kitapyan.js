@@ -1485,10 +1485,11 @@
       '<div class="ua-mk-sahne">' + (s ? SAHNE_SUNUM : SAHNE_BASIT) + '</div>' +
       '<div class="ua-mk-bas">' + (s ? IK_SUNUM : IK_BASIT) + '<span>' + (s ? 'Sunum modu' : 'Basit mod') + '</span>' + (acik ? '<em>' + (ilk ? 'Önerilen' : 'Şu an açık') + '</em>' : '') + '</div>' +
       '<ul>' + (s
-        ? '<li>Yönergedeki sarı vurguya dokununca etkinlik çerçevelenip yakınlaşır</li><li>Ders çubuğuyla adım adım ilerlenir; satırlar ses eşliğinde vurgulanır</li><li>Cevaplar tek tek yazılır, doğrular işaretlenir</li>'
-        : '<li>Kitap sade açılır, adım yoktur</li><li>Dokunduğun bölge büyür, sesler çalar</li><li>Vurgu ve cevaplar açılmaz</li>') + '</ul>' +
-      '<p>' + (s ? 'Dersi tahtada anlatırken' : 'Öğrenciler kendi çözsün diye') + '</p>' +
-      (s ? '<div class="ua-mk-uyari">' + IK_UYARI + '<span>Sunum modu yeni hazırlanıyor; bazı sayfalarda adımlar ya da cevaplar hatalı olabilir. Fark ederseniz sol menüdeki «Hata bildir» ile haber verin.</span></div>' : '') +
+        ? '<li>Yönergeye dokun, etkinlik yaklaşır</li><li>Adım adım, sesle vurgu</li><li>Cevaplar tek tek açılır</li>'
+        : '<li>Sade kitap, adım yok</li><li>Sesler çalar</li><li>Vurgu ve cevap açılmaz</li>') + '</ul>' +
+      '<p>' + (s ? 'Ders anlatırken' : 'Öğrenci kendi çözerken') + '</p>' +
+      (s ? '<div class="ua-mk-uyari">' + IK_UYARI + '<span>Yeni hazırlanıyor; hata görürseniz «Hata bildir».</span></div>' : '') +
+      (!s && !ilk ? modAyarHtml(acik) : '') +                          /* BASİT MOD AYARLARI KARTIN İÇİNDE */
       (ilk ? '<button type="button" class="ua-mk-dg ua-mk-gec" data-m="' + m + '">' + (s ? 'Sunum moduyla başla' : 'Basit modla başla') + '</button>'
         : acik ? '<button type="button" class="ua-mk-dg" disabled>Açık</button>'
         : '<button type="button" class="ua-mk-dg ua-mk-gec" data-m="' + m + '">Bu moda geç</button>') +
@@ -1498,26 +1499,24 @@
   /* BASİT MOD AYARLARI (11.12.2026) — öğretmen: «Tüm kitaplarda basit modlarda yönergeye basınca odak modunun açılıp kapanması
      manuel seçilebilsin, bunun gibi bi kaç ayar yapılabilsin, tüm motorlarda olsun»: Kitap modu penceresinde kartların altında.
      Seçim bu cihazdaki bütün kitaplarda geçerli, hemen uygulanır (yenileme yok); işi motor yapar (window.KitapBasitAyar). */
+  /* BASİT MOD AYARLARI KARTIN İÇİNDE (11.12.2026) — öğretmen: «kompakt bi şekilde basit mod animasyonu olan kutunun içine ekle,
+     oradaki anlatımları da daha az ve öz yap»: Basit mod kartında, düğmenin üstünde; açıklamalar yalnız title'da. */
   function modAyarHtml(basit) {
     var A = window.KitapBasitAyar; if (!A) return '';
-    function sw(k, ad, ac) { return '<button type="button" class="ua-ba-sat" role="switch" data-ba="' + k + '"><span><b>' + ad + '</b><small>' + ac + '</small></span><i class="ua-ba-sw" aria-hidden="true"></i></button>'; }
-    function sec(v, ad, ac) { return '<button type="button" class="ua-ba-sec" data-yon="' + v + '"><b>' + ad + '</b><small>' + ac + '</small></button>'; }
+    function sw(k, ad, ac) { return '<button type="button" class="ua-ba-sat" role="switch" data-ba="' + k + '" title="' + ac + '"><span>' + ad + '</span><i class="ua-ba-sw" aria-hidden="true"></i></button>'; }
+    function sec(v, ad, ac) { return '<button type="button" class="ua-ba-sec" data-yon="' + v + '" title="' + ac + '">' + ad + '</button>'; }
     return '<div class="ua-ba' + (basit ? '' : ' ua-ba-pasif') + '">' +
-      '<div class="ua-ba-bas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h11M19 17h1"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="17" r="2"/></svg>' +
-        '<span>Basit mod ayarları</span>' + (basit ? '' : '<em>Basit mod açıkken geçerli</em>') + '</div>' +
       '<div class="ua-ba-alt">Yönergeye dokununca</div>' +
       '<div class="ua-ba-secler">' +
-        sec('odak', 'Odak modu', 'Etkinliğe yaklaşır, gerisi gizlenir') +
-        sec('yaklas', 'Yalnız yaklaş', 'Yaklaşır; sayfa serbest kalır') +
-        sec('yok', 'Hiçbiri', 'Yönerge vurgusu da görünmez') +
+        sec('odak', 'Odak', 'Etkinliğe yaklaşır, gerisi gizlenir') +
+        sec('yaklas', 'Yaklaş', 'Yalnız yaklaşır; sayfa serbest') +
+        sec('yok', 'Hiçbiri', 'Hiçbir şey olmaz; yönerge vurgusu da görünmez') +
       '</div>' +
-      '<div class="ua-ba-alt ua-ba-odak">Odak modunda</div>' +
       '<div class="ua-ba-odak">' +
         sw('gizle', 'Etkinliğin dışı gizli', 'Kapalıysa sayfanın kalanı da görünür') +
-        sw('dokun', 'Dokununca sonraki adım', 'Kapalıysa yalnız oklarla ilerler') +
-        sw('elle', 'Elle yaklaştırma ve kaydırma', 'İki parmak ve sürükleme serbest') +
+        sw('dokun', 'Dokununca ilerle', 'Kapalıysa yalnız oklarla ilerler') +
+        sw('elle', 'Elle yakınlaştır', 'İki parmak ve sürükleme serbest') +
       '</div>' +
-      '<div class="ua-ba-not">Bu cihazdaki bütün kitaplarda geçerli; hemen uygulanır.</div>' +
       '</div>';
   }
   function modAyarGoster(p) {
@@ -1542,9 +1541,8 @@
     p.innerHTML = '<div class="ua-mod-kutu"><div class="ua-mod-ust"><span>' + (ilk ? 'Bu kitabı nasıl kullanmak istersiniz?' : 'Kitap modu') + '</span>' +
       '<button type="button" class="ua-mod-x" aria-label="Kapat" title="Kapat"><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg></button></div>' +
       '<div class="ua-mod-kartlar">' + modKart('sunum', ilk ? false : !basit, ilk) + modKart('basit', ilk ? true : basit, ilk) + '</div>' +
-      (ilk ? '' : modAyarHtml(basit)) +
       '<div class="ua-mod-alt">' + (ilk ? 'Seçiminiz bu kitap için hatırlanır (girişliyseniz hesabınızda da); bir daha sorulmaz. Pencereyi kapatırsanız basit modla açılır. Sol menüdeki mod düğmesinden istediğiniz zaman değiştirebilirsiniz.'
-        : 'Seçim bu kitap için hatırlanır (girişliyseniz hesabınızda da); geçince kitap yeniden yüklenir.') + '</div></div>';
+        : 'Mod bu kitapta hatırlanır; basit mod ayarları bu cihazdaki bütün kitaplarda geçerli.') + '</div></div>';
     function kapat() { if (p.parentNode) p.parentNode.removeChild(p); document.removeEventListener('keydown', esc, true); }
     function esc(e) { if (e.key === 'Escape' || e.key === 'Esc') { e.preventDefault(); e.stopPropagation(); kapat(); if (ilk) modSec('basit'); } }
     p.addEventListener('click', function (e) {
