@@ -6687,6 +6687,7 @@
       [].forEach.call(document.querySelectorAll('audio, video'), function (m) { try { if (!m.paused) m.pause(); } catch (e) { } });
     }
     function dsSayfaKur(s, i, yolla, m) {
+      DS_KS = 0;                                                        /* KISIM ÖBÜR SAYFADA */
       dsTemizle();
       DS.s = s; DS.i = -1; DS.m = 0;
       DS.taban = DS.tabanSonra != null ? DS.tabanSonra : -1; DS.tabanSonra = null;   /* ETKİNLİK DEĞİŞİNCE: yönergeden açılınca yalnız o etkinlik */
@@ -6713,6 +6714,7 @@
        geçiş (cevaplar dokunulur olsun) büyütmeyi değiştirmez; görünüm o kısmın kutusunda kalır. İleri ile gelince eskisi gibi. */
     function dsKcCevapAdimi() { DS.kcz = 1; try { dsAdimaGit(DS_KC.j, true); } finally { DS.kcz = 0; } }
     function dsAdimaGit(i, yolla, m) {
+      dsKisimSayfaDon();                                                /* KISIM ÖBÜR SAYFADA: görünüm etkinliğin sayfasına döner */
       var L = dsAdimlar(DS.s); if (!L.length) { dsBarYaz(); return; }
       var onceI = DS.i; clearTimeout(DS_ZT);                         /* ADIM BAŞLAMA */
       i = Math.max(-1, Math.min(L.length, i | 0));
@@ -7590,6 +7592,7 @@
       var onceki = flip.degisti;
       flip.degisti = function () {
         var r = onceki.apply(this, arguments);
+        if (DS_KSC) { dsTusGuncelle(); return r; }                      /* KISIM ÖBÜR SAYFADA: sesin sürdüğü sayfaya çevrildi, ders açık kalır */
         if (DS.otoKapali && DS.otoKapali !== kkGorunen().join(',')) DS.otoKapali = null;   /* başka görünüm: ileri yine adımları oynatır */
         if (DS.aktif && !dsIzleyen() && DS.s && kkGorunen().indexOf(DS.s) < 0) { DS.yon = null; dsKapat(true); }   /* DOKUN DERS AÇ: sayfa değişince ders kapanır */
         else if (DS.aktif && !dsIzleyen() && (!DS.s || kkGorunen().indexOf(DS.s) < 0)) {
@@ -7805,7 +7808,8 @@
     function dsOdakKur() {
       if (DS_OD.kur) return; DS_OD.kur = 1;
       try {
-        var o = (DS.aktif && !dsIzleyen() && DS.i >= 0) ? dsOdakAlan(DS.s, DS.i) : null;
+        var o = (DS.aktif && !dsIzleyen() && DS_KS && DS_KSB) ? { s: DS_KS, y1: DS_KSB.y1, y2: DS_KSB.y2 }   /* KISIM ÖBÜR SAYFADA: odak sesin sürdüğü sayfada */
+          : (DS.aktif && !dsIzleyen() && DS.i >= 0) ? dsOdakAlan(DS.s, DS.i) : null;
         var gor = kkGorunen(), imza = o ? o.s + ':' + o.y1 + ':' + o.y2 + '|' + gor.join(',') : '';
         if (imza === DS_OD.imza && (!o || document.querySelector('.yuz > .ds-odak'))) return;
         DS_OD.imza = imza;
@@ -9602,7 +9606,7 @@
     }
     function ksVurguYaz(K, vj) {                                       /* sayfada vurgu: perde (sayfayı hafif karartır) + parlayan yer */
       var p = vj >= 0 ? K.P[vj] : null, imza = p ? [vj, p.sayfa, p.x1, p.y1, p.x2, p.y2].join('|') : '';
-      if (imza !== K.vimza || (p && !(K.vel && K.vel.isConnected))) { K.vimza = imza; ksVurguKur(K, p, vj); K.vkw = -2; }
+      if (imza !== K.vimza || (p && !(K.vel && K.vel.isConnected))) { K.vimza = imza; dsKisimSayfa(K, p); ksVurguKur(K, p, vj); K.vkw = -2; }   /* KISIM ÖBÜR SAYFADA */
       if (p && p.tk && p.kw && K.vel && K.vel.isConnected) {            /* TAKİP ÖBEK ÖBEK (06.12.2026): çizgi öbeğin içinde kelimeden kelimeye */
         var wi = ksKelime(K, p); if (wi !== K.vkw) { K.vkw = wi; var wq = p.kw[wi]; if (wq) dsKonum(K.vel, { x1: +wq[0], y1: +wq[1], x2: +wq[2], y2: +wq[3] }); }
       }
@@ -9720,6 +9724,51 @@
        çalışmalı". Ders kapalıyken: sayfanın adımlarında bu sesin kaynak adımından
        sonra, kısmın başladığı ana (Tezgâh şeridindeki zm) düşen son bantlı adıma
        yaklaşılır. Ders açıkken bunu sesle ilerleme (dsSesle) yapar. */
+    /* KISIM ÖBÜR SAYFADA (11.12.2026) — öğretmen: «motoru bu tarz etkinlikler için de güncelleyelim» (5. sınıf 80→81, 94→95,
+       107→108: harflerin sesi ertesi sayfada sürüyor, o sayfada ders adımı yok). Derste çalan kısmın kutusu etkinliğin sayfasında
+       değilse görünüm o sayfaya geçer (açık değilse sayfa çevrilir, ders kapanmaz) ve o sayfadaki kısımların bandına yaklaşır;
+       ses etkinliğin sayfasına dönünce ya da bir sonraki adımda görünüm geri gelir. Kendi ders adımı olan sayfaya geçilmez. */
+    var DS_KS = 0, DS_KSC = false, DS_KSA = null, DS_KSB = null;
+    function dsKisimCevir(s) { DS_KSC = true; try { flip.git(s); } finally { DS_KSC = false; } }
+    function dsKisimSayfa(K, p) {
+      try {
+        if (!DS.aktif || dsIzleyen() || !(DS.s >= 1) || !p || !(+p.sayfa >= 1) || !ksVurguVar(p)) return;
+        var s = +p.sayfa;
+        if (s === DS.s) { if (DS_KS) dsKisimSayfaDon(); return; }
+        if (Math.abs(s - DS.s) > 2 || dsAdimlar(s).length || DS_KS === s) return;
+        var B = null;
+        (K.P || []).forEach(function (q) {
+          if (!q || +q.sayfa !== s || !ksVurguVar(q)) return;
+          if (!B) B = { x1: q.x1, y1: q.y1, x2: q.x2, y2: q.y2 };
+          else { B.x1 = Math.min(B.x1, q.x1); B.y1 = Math.min(B.y1, q.y1); B.x2 = Math.max(B.x2, q.x2); B.y2 = Math.max(B.y2, q.y2); }
+        });
+        if (!B) return;
+        var a = { t: 'yakin', x1: Math.max(0, B.x1 - 2), x2: Math.min(100, B.x2 + 2), y1: Math.max(0, B.y1 - 2), y2: Math.min(100, B.y2 + 2) };
+        if (!DS_KS) DS_KSA = DS_YQ.son && DS_YQ.son.s === DS.s ? DS_YQ.son.a : null;   /* dönüşte etkinliğin bandı */
+        DS_KS = s; DS_KSB = a;
+        var git = function () { if (DS_KS !== s || !DS.aktif) return; try { dsOdakKur(); } catch (e) { } dsYakinlasHemen(s, a, true); };
+        if (kkGorunen().indexOf(s) < 0) { if (z.o > 1.02 || z.x || z.y) { z.o = 1; z.x = 0; z.y = 0; zUygula(false); } dsKisimCevir(s); setTimeout(git, 750); }
+        else git();
+      } catch (e) { }
+    }
+    function dsKisimSayfaDon() {
+      try {
+        if (!DS_KS) return; DS_KS = 0; DS_KSB = null;
+        if (!DS.aktif || dsIzleyen() || !(DS.s >= 1)) return;
+        DS_KSA = null;
+        var don = function () {
+          if (DS_KS || !DS.aktif) return; try { dsOdakKur(); } catch (e) { }
+          var L = dsAdimlar(DS.s);                                      /* etkinliğin o anki bandı (yeniden boyutlanmadaki gibi) */
+          for (var k = Math.min(DS.i, L.length - 1); k >= 0; k--) {
+            var q = L[k]; if (!q || q.t === 'eb') break;
+            if (q.t === 'cevap') { var ub = dsCevapBandi(DS.s, q, k); if (ub) { DS_YQ.son = null; dsYakinlasHemen(DS.s, dsEtkinlikBandi(DS.s, ub), true); return; } continue; }
+            if (q.t === 'yakin' || dsBantVar(q)) { dsYakinlasHemen(DS.s, dsEtkinlikBandi(DS.s, q), true); return; }
+          }
+        };
+        if (kkGorunen().indexOf(DS.s) < 0) { if (z.o > 1.02 || z.x || z.y) { z.o = 1; z.x = 0; z.y = 0; zUygula(false); } dsKisimCevir(DS.s); setTimeout(don, 750); }
+        else don();
+      } catch (e) { }
+    }
     var DS_KY = '';                                                   /* ŞERİT İKİ KENAR (02.11.2026): son kısım yakınlaşması */
     function dsKisimYakin(K, p) {
       try {
