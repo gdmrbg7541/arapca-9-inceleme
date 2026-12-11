@@ -965,7 +965,8 @@
       /* Sınıf Ekranı'nda kendiliğinden açılmaz (kumandadan kapatılamazdı); pencere gizli
          kurulur ki kumandadaki pencerenin tuşları tahtada da aynı tuşa düşsün */
       if (izleCihazi()) { tanitimKur(); return; }
-      setTimeout(function () { if (!panelAcik()) tanitimAc(); }, 1200);
+      /* TANITIM KENDİLİĞİNDEN AÇILMAZ (11.12.2026) — öğretmen: «kitaplar açılınca çıkan nasıl kullanılırı iptal edelim, onun yerine
+         sunum modu ve basit mod tuşu vurgulu olsun» (kitapyan.js › MOD BİR KEZ SORULUR); «?» düğmesi ve ? tuşu yerinde */
     })();
 
     /* --------------------------------------------------------------
