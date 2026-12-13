@@ -479,7 +479,41 @@
     /* DOKUNUNCA BÜYÜT AÇ / KAPA (25.11.2026) — öğretmen: "motordan bi yere dokununca büyüme özelliğini açılıp kapanır yapalım,
        isteyen açsın ama varsayılan kapalı olsun". Araç çubuğunda «Dokununca büyüt»; bu cihazda hatırlanır. */
     var KZ_DB = 'kitap_dokunBuyut';
-    function kzDokunBuyut() { try { return localStorage.getItem(KZ_DB) !== '0'; } catch (e) { return true; } }   /* DERSTE DOKUNMA / OK (25.11.2026): varsayılan açık */
+    function kzDokunBuyut() { try { return localStorage.getItem(KZ_DB) === '1'; } catch (e) { return false; } }   /* TIKLAYINCA YAKINLAŞ AYARI (13.12.2026): varsayılan KAPALI (eskiden açıktı) */
+    /* TIKLAYINCA YAKINLAŞ AYARI (13.12.2026) — öğretmen (öğretmen yorumu üzerine): «hem basit modda hem ders modunda zoom özelliklerine
+       manuel olarak müdahale edilebilsin … zoom özelliği açık ise tek tıkla yakınlaşmalı, kapalı ise tek tıklama ile zoom yapmamalıdır».
+       Varsayılan kapalı; yalnız seçilince açılır (bu cihazda, bütün kitaplarda). Anahtar: Kitap modu penceresinde (iki modda da,
+       kartların altında) ve Kalem ayarlarında; ikisi birlikte güncellenir. Yaklaş / Uzaklaş düğmeleri ve iki parmak her zaman çalışır. */
+    function kzDbGoster() {
+      var a = kzDokunBuyut();
+      [].forEach.call(document.querySelectorAll('[data-kk="dokbuy"],.kz-tz-sat'), function (x) { x.setAttribute('aria-checked', a ? 'true' : 'false'); });
+    }
+    function kzDokunBuyutYaz(a) {
+      try { localStorage.setItem(KZ_DB, a ? '1' : '0'); } catch (e) { }
+      kzDbGoster();
+      try { kkTost(a ? 'Tıklayınca yakınlaş açık: bir bölgeye tıkla, büyür; yine tıkla, küçülür' : 'Tıklayınca yakınlaş kapalı (Yaklaş / Uzaklaş düğmeleri ve iki parmak çalışır)'); } catch (e) { }
+    }
+    kok.KitapDokunBuyut = { oku: kzDokunBuyut, yaz: kzDokunBuyutYaz };
+    (function () {                                                    /* Kitap modu penceresine (kitapyan.js) anahtar ekle */
+      function ekle(p) {
+        var ku = p.querySelector('.ua-mod-kutu'), alt = p.querySelector('.ua-mod-alt'); if (!ku || p.querySelector('.kz-tz')) return;
+        var d = document.createElement('div'); d.className = 'kz-tz';
+        d.innerHTML = '<button type="button" class="ua-ba-sat kz-tz-sat" role="switch" title="Açıksa sayfaya tek tıklayınca (dokununca) o bölge büyür, yine tıklayınca küçülür. Basit modda da sunum modunda da geçerli.">' +
+          '<span>Tıklayınca yakınlaş<small>Sayfaya tek tıklayınca o bölge büyür · iki modda da</small></span><i class="ua-ba-sw" aria-hidden="true"></i></button>';
+        d.firstChild.addEventListener('click', function (e) { e.stopPropagation(); kzDokunBuyutYaz(!kzDokunBuyut()); });
+        if (alt) ku.insertBefore(d, alt); else ku.appendChild(d);
+        kzDbGoster();
+      }
+      function izle() {
+        try {
+          new MutationObserver(function (M) {
+            M.forEach(function (m) { [].forEach.call(m.addedNodes, function (n) { if (n.nodeType === 1 && n.classList && n.classList.contains('ua-mod-pen')) ekle(n); }); });
+          }).observe(document.body, { childList: true });             /* kitapyan.js pencereyi body'ye ekler */
+          var p0 = document.querySelector('.ua-mod-pen'); if (p0) ekle(p0);
+        } catch (e) { }
+      }
+      if (document.body) izle(); else document.addEventListener('DOMContentLoaded', izle);
+    })();
     (function () {
       var ip = document.getElementById('tIpucu'); if (!ip || document.getElementById('tDokunBuyut')) return;
       var b = document.createElement('button'); b.type = 'button'; b.className = 'tus'; b.id = 'tDokunBuyut';
@@ -1171,7 +1205,7 @@
     var KK_RENK = ['#1F2430', '#1E5BD8', '#D93025', '#188038', '#EA7A0C', '#E84393'];
     var KK_RENK_AD = ['Siyah', 'Mavi', 'Kırmızı', 'Yeşil', 'Turuncu', 'Pembe'];
     var KK_SIRA = [1, 5, 2, 0, 3];                        /* mavi · pembe · kırmızı · siyah · yeşil */
-    var KK_FOS = ['#FFE04A'];                             /* fosforlu: sarı */
+    var KK_FOS = ['#FFE04A', '#7CC4FF', '#FF8C80', '#8FE08A', '#FFBE6B', '#FF9ED8'];   /* KALEM POPUP 5 RENK (13.12.2026): fosforlu da renkten; siyahın yerinde sarı (eski fosforlu r=0 sarı kalır) */
     var KK_KALIN = { i: 2.6, o: 4.2, k: 7 };              /* kalem çizgisi (birim) */
     var KK_FKALIN = { i: 15, o: 22, k: 32 };              /* fosforlu */
     var KK_KAL_AD = { i: 'İnce', o: 'Orta', k: 'Kalın' };
@@ -1708,7 +1742,7 @@
     function ceYeni(C) {
       var a = KK.arac, w = KK.kal;
       if (a === 'ct' || a === 'cx') return ceDamga({ a: 'T', r: CE_RENK[a], w: w, d: a.charAt(1), x: kkR(C.x), y: kkR(C.y), s: CE_BOY[w] || 56 });
-      if (a === 'cn') return ceDamga({ a: 'T', r: KK.renk, w: w, d: 'n', x: kkR(C.x), y: kkR(C.y), s: CE_NBOY[ceNB()] || CE_SAYI[w] || 50, n: KK.ceSayi || 1 });
+      if (a === 'cn') return ceDamga({ a: 'T', r: KK.renk, w: w, d: 'n', x: kkR(C.x), y: kkR(C.y), s: CE_NBOY[({ i: 'k', o: 'o', k: 'b' })[w]] || CE_SAYI[w] || 50, n: KK.ceSayi || 1 });   /* KALEM POPUP (13.12.2026): rakam boyu = kalem boyu */
       if (a === 'cc') {
         var dx = C.x - C.x0, dy = C.y - C.y0;
         if (Math.abs(dx) < 10 && Math.abs(dy) < 10) return ceDamga({ a: 'T', r: KK.renk, w: w, d: 'c', x: kkR(C.x0), y: kkR(C.y0), rx: 62, ry: 36 });
@@ -1814,12 +1848,10 @@
         ceDug('ct', 'Doğru: ✓ koy (yeşil)', svg(CE_IK.ct)) +
         ceDug('cx', 'Yanlış: ✗ koy (kırmızı)', svg(CE_IK.cx)) +
         ceDug('cc', 'Daire: doğru şıkkı daire içine al (sürükle: boyu)', svg(CE_IK.cc)) +
-        ceDug('cn', 'Rakam ١ … ١٠: her koyuşta bir sonraki · yine dokun: seç', '<b class="kk-ce-n" aria-hidden="true">١</b>') +
+        ceDug('cn', 'Rakam ١ … ١٠: her koyuşta bir sonraki · yine dokun: başka rakam seç · boyu kalem boyundan', '<b class="kk-ce-n" aria-hidden="true">١</b>') +
         ceDug('co', 'Ok: eşleştir — parmağını izler; başta nokta, sonda ok', svg(CE_IK.co)) +
         ceDug('cy', 'Yazı: dokunduğun yere yaz (yüzen klavye)', svg(CE_IK.cy)) +
         '<span class="kk-ce-sayilar" role="menu" aria-label="Rakam seç" hidden>' +
-        '<span class="kk-ce-boylar" role="group" aria-label="Rakam boyu">' +   /* KALEM MENÜSÜ DÜZENİ: 3 hazır boy */
-        [['k', 'Küçük', 13], ['o', 'Orta', 19], ['b', 'Büyük', 27]].map(function (x) { return '<button type="button" class="kk-ce-nb" data-cnb="' + x[0] + '" title="' + x[1] + ' rakam" aria-label="' + x[1] + ' rakam" style="font-size:' + x[2] + 'px">١</button>'; }).join('') + '</span>' +
         CE_RAKAM.map(function (r, i) { return '<button type="button" class="kk-ce-sb" data-cn="' + (i + 1) + '" role="menuitemradio">' + r + '</button>'; }).join('') +
         '</span></span>';
     }
@@ -1829,7 +1861,6 @@
       var n = Math.max(1, Math.min(10, KK.ceSayi || 1)), b = p.querySelector('.kk-ce-n');
       if (b) b.textContent = CE_RAKAM[n - 1];
       [].forEach.call(p.querySelectorAll('[data-cn]'), function (x) { x.setAttribute('aria-checked', +x.getAttribute('data-cn') === n ? 'true' : 'false'); });
-      var nb = ceNB(); [].forEach.call(p.querySelectorAll('[data-cnb]'), function (x) { x.setAttribute('aria-checked', x.getAttribute('data-cnb') === nb ? 'true' : 'false'); });
     }
     function ceSayiMenu(ac) {
       var p = KK.palet, m = p && p.querySelector('.kk-ce-sayilar');
@@ -2084,7 +2115,7 @@
     }
     function kkCizBasla(e, o) {
       var fos = KK.arac === 'f', ok = KK.arac === 'co', b = kkBirim(o, e.clientX, e.clientY);
-      var c = { a: ok ? 'O' : (fos ? 'F' : 'K'), r: fos ? 0 : KK.renk, w: KK.kal, p: [kkR(b[0]), kkR(b[1])] };   /* 'O': CEVAPLA oku */
+      var c = { a: ok ? 'O' : (fos ? 'F' : 'K'), r: KK.renk, w: KK.kal, p: [kkR(b[0]), kkR(b[1])] };   /* 'O': CEVAPLA oku */
       var olcek = o.r.width / KK_EN;                                  /* ekranda bir birimin pikseli */
       var cz = KK.cz = { id: e.pointerId, s: o.s, o: o, c: c, t0: Date.now(), adim: Math.max(0.1, (KK_ADIM[e.pointerType] || 0.75) / olcek), olcek: olcek,
                          f: kkSuzgec(e.pointerType), hiz0: kkHiz0(), baski: false, fk: null, hizlar: [], don: 0, tah: null,
@@ -2802,6 +2833,7 @@
       bitti: '<path d="M5 12.6l4.3 4.3L19 7.2"/>',
       kucult: '<path d="M14.5 6.5 9 12l5.5 5.5"/>',
       fos: '<path d="M9.5 14.5 6 18v2h4.2l3.3-3.3"/><path d="M9.5 14.5 15.8 5a2 2 0 0 1 2.8-.6l1.1.7a2 2 0 0 1 .6 2.8L13.5 16.7z"/><path d="M12 11l3.5 2.3"/>',   /* FOSFORLU ŞERİTTE (11.12.2026) */
+      daha: '<circle cx="5.5" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="18.5" cy="12" r="1.6" fill="currentColor" stroke="none"/>',   /* KALEM POPUP (13.12.2026) */
       lazer: '<circle cx="12" cy="12" r="3.2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2 2M16.4 16.4l2 2M18.4 5.6l-2 2M7.6 16.4l-2 2"/>',   /* İŞARETÇİ (11.12.2026) */
       imlec: '<path d="M6 3.8v14.6l3.9-3.7 2.6 5.7 2.7-1.2-2.6-5.6 5.4-.2z"/>',   /* fare imleci: sayfada gez (25.10.2026) */
       tut: '<circle cx="9" cy="6.5" r=".9"/><circle cx="15" cy="6.5" r=".9"/><circle cx="9" cy="12" r=".9"/>' +
@@ -2836,17 +2868,33 @@
         svg(KK_IK.kucult, 'kk-ok') + svg(KK_IK.kalem, 'kk-kalemik') + svg(KK_IK.silgi, 'kk-silgiik') + svg(KK_IK.imlec, 'kk-imlecik') + svg(KK_IK.lazer, 'kk-lazerik') + '</button>' +
         '<span class="kk-sg kk-gezg"><button type="button" class="kk-s kk-a kk-gez" data-kk="gez" title="İmleç: kalemi kapatmadan sayfada gez (V) · bir renge dokununca yazarsın" ' +
         'aria-label="İmleç: sayfada gez" aria-pressed="false">' + svg(KK_IK.imlec) + '</button></span>' +
-        '<span class="kk-sg kk-renkler">';
+        /* KALEM POPUP (13.12.2026) — öğretmen: «popup açıkken daha fazla seçeneğe gidilebilsin, kalem boyutları kalemlere veya fosforlu
+           kalemlere ikinci basışta çıksın, 2 kalem çeşidi ve 5 renk olsun, renkler hem fosfor hem kalem ve diğerleri için de geçerli olsun» */
+        '<span class="kk-sg kk-turler">' +
+        '<button type="button" class="kk-s kk-tur" data-kk="tk" title="Kalem (P) · yine dokun: boyut" aria-label="Kalem" aria-pressed="false" aria-haspopup="true">' + svg(KK_IK.kalem) + '</button>' +
+        '<button type="button" class="kk-s kk-tur kk-fos-t" data-kk="fos" title="Fosforlu kalem (6) · yine dokun: boyut" aria-label="Fosforlu kalem" aria-pressed="false" aria-haspopup="true">' + svg(KK_IK.fos) + '</button>' +
+        '</span><span class="kk-sg kk-renkler" role="group" aria-label="Renk">';
       KK_SIRA.forEach(function (r, i) {
-        h += '<button type="button" class="kk-s kk-r" data-kk="r' + r + '" style="--kk:' + KK_RENK[r] + '" title="' + KK_RENK_AD[r] +
-          ' kalem (' + (i + 1) + ')" aria-label="' + KK_RENK_AD[r] + ' kalem" aria-pressed="false">' + svg(KK_IK.kalem) + '</button>';
+        h += '<button type="button" class="kk-s kk-r kk-rd" data-kk="r' + r + '" style="--kk:' + KK_RENK[r] + ';--kkf:' + (KK_FOS[r] || KK_FOS[0]) + '" title="' + KK_RENK_AD[r] +
+          ' (' + (i + 1) + ') · kalem, fosforlu ve işaretler için" aria-label="' + KK_RENK_AD[r] + ' renk" aria-pressed="false"></button>';
       });
-      h += '<button type="button" class="kk-s kk-r kk-fos-s" data-kk="fos" style="--kk:' + KK_FOS[0] + '" title="Fosforlu kalem (6)" aria-label="Fosforlu kalem" aria-pressed="false">' + svg(KK_IK.fos) + '</button>';
-      return h + '</span>' + ceSeritHtml() + '<span class="kk-sg kk-isler">' +
+      h += '</span><span class="kk-sg kk-dahag"><button type="button" class="kk-s kk-a kk-daha" data-kk="daha" title="Daha fazla: takip, temizle, kaldığım yer…" aria-label="Daha fazla seçenek" aria-haspopup="true" aria-expanded="false">' + svg(KK_IK.daha) + '</button></span>';
+      return h + ceSeritHtml() + '<span class="kk-sg kk-isler">' +
         '<button type="button" class="kk-s kk-a kk-lazer" data-kk="lazer" title="İşaretçi: yalnız dikkat çekmek için, iz bırakmaz (L)" aria-label="İşaretçi" aria-pressed="false">' + svg(KK_IK.lazer) + '</button>' +
         '<button type="button" class="kk-s kk-a" data-kk="silgi" title="Silgi (E) · yine dokun: seçenekler" aria-label="Silgi" aria-pressed="false">' + svg(KK_IK.silgi) + '</button>' +
         '<button type="button" class="kk-s kk-a" data-kk="geri" title="Geri al (Ctrl+Z)" aria-label="Geri al">' + svg(KK_IK.geri) + '</button>' +
         '<button type="button" class="kk-s kk-a" data-kk="ileri" title="Yinele (Ctrl+Y)" aria-label="Yinele">' + svg(KK_IK.ileri) + '</button></span>';
+    }
+    function kkDahaHtml() {                                         /* KALEM POPUP (13.12.2026): ayarlardaki seçenekler şeritte de */
+      return '<button type="button" class="kk-sm kk-takip" data-kk="takip" role="switch" aria-checked="true">' +
+        '<span>Otomatik takip<small>Büyütünce şerit yazının yanında durur</small></span><i class="kk-anahtar" aria-hidden="true"></i></button>' +
+        '<button type="button" class="kk-sm kk-takip kk-dokbuy" data-kk="dokbuy" role="switch" aria-checked="' + (kzDokunBuyut() ? 'true' : 'false') + '">' +
+        '<span>Dokununca büyüt<small>Sayfaya dokununca o bölge büyür</small></span><i class="kk-anahtar" aria-hidden="true"></i></button>' +
+        '<button type="button" class="kk-sm kk-takip kk-parmak" data-kk="parmak" role="switch" aria-checked="false" hidden>' +
+        '<span>Parmakla gez<small>Kalem ucu yazar, parmak sayfada gezer</small></span><i class="kk-anahtar" aria-hidden="true"></i></button>' +
+        '<button type="button" class="kk-sm kk-tem" data-kk="temizle" title="Açık sayfanın yazılarını sil">' + svg(KK_IK.temizle) + '<span class="kk-ay-ad">Sayfayı temizle</span></button>' +
+        '<button type="button" class="kk-sm" data-kk="yer" title="Kaldığım yer: en son yazılan sayfalar">' + svg(KK_IK.yer) + '<span>Kaldığım yer</span></button>' +
+        '<button type="button" class="kk-sm" data-kk="bitti" title="Kalemi kapat (Esc)">' + svg(KK_IK.bitti) + '<span>Kalemi kapat</span></button>';
     }
     function kkAyarHtml() {
       var h = '<div class="kk-ay-bas"><b>Kalem ayarları</b>' +
@@ -2894,7 +2942,27 @@
       sm.innerHTML = kkSilMenuHtml();
       p.appendChild(sm);
       KK.silMenu = sm;
-      document.addEventListener('pointerdown', function (e) { if (KK.silMenuAcik && !(KK.palet && KK.palet.contains(e.target))) kkSilMenu(false); }, true);
+      var bm = document.createElement('div');                       /* KALEM POPUP (13.12.2026): kalem / fosforlu boyutu */
+      bm.className = 'kk-silmenu kk-boymenu';
+      bm.setAttribute('role', 'menu'); bm.setAttribute('aria-label', 'Boyut'); bm.hidden = true;
+      bm.innerHTML = ['i', 'o', 'k'].map(function (w) {
+        return '<button type="button" class="kk-ay-d kk-w" data-kk="w' + w + '" title="' + KK_KAL_AD[w] + '" aria-label="' + KK_KAL_AD[w] + ' çizgi" aria-pressed="false"><i class="kk-w-' + w + '"></i><span>' + KK_KAL_AD[w] + '</span></button>';
+      }).join('');
+      p.appendChild(bm);
+      KK.boyMenu = bm;
+      var dm = document.createElement('div');                       /* KALEM POPUP (13.12.2026): kalem ayarları şeritte */
+      dm.className = 'kk-silmenu kk-dahamenu';
+      dm.setAttribute('role', 'menu'); dm.setAttribute('aria-label', 'Daha fazla'); dm.hidden = true;
+      dm.innerHTML = kkDahaHtml();
+      p.appendChild(dm);
+      KK.dahaMenu = dm;
+      document.addEventListener('pointerdown', function (e) {
+        if (KK.palet && KK.palet.contains(e.target)) return;
+        if (KK.silMenuAcik) kkSilMenu(false);
+        if (KK.boyAcik) kkBoyMenu(false);
+        if (KK.dahaAcik) kkDahaMenu(false);
+        if (KK.ceSayiAcik) ceSayiMenu(false);                       /* KALEM POPUP (13.12.2026): rakam seçildikten sonra ekrana basınca kapanır */
+      }, true);
       var a = document.createElement('div');
       a.className = 'kk-ayar';
       a.setAttribute('role', 'group');
@@ -2966,14 +3034,15 @@
       if (KK.palet) { KK.palet.classList.toggle('kk-cevapta', ceAracMi(KK.arac)); ceSayiGoster(); if (KK.arac !== 'cn' && KK.ceSayiAcik) ceSayiMenu(false); }
       document.documentElement.classList.toggle('kk-acik', KK.acik);
       document.documentElement.classList.toggle('kk-gez', KK.acik && KK.arac === 'g');
-      var izle = kkMisafirKip(), renk = KK.sonArac === 'f' ? '#C9A400' : KK_RENK[KK.renk];
+      var izle = kkMisafirKip(), renk = KK.sonArac === 'f' && KK.renk === 0 ? '#C9A400' : KK_RENK[KK.renk];
       [KK.palet, KK.ayar].forEach(function (p) {
         if (!p) return;
         p.classList.toggle('kk-izle', izle);
         p.style.setProperty('--kk-sec', renk);
         [].forEach.call(p.querySelectorAll('[data-kk]'), function (b) {
           var k = b.getAttribute('data-kk'), sec = false;
-          if (/^r\d$/.test(k)) sec = KK.arac === 'k' && +k.charAt(1) === KK.renk;
+          if (/^r\d$/.test(k)) sec = +k.charAt(1) === KK.renk;          /* KALEM POPUP: renk ortak */
+          else if (k === 'tk') sec = KK.arac === 'k';
           else if (k === 'fos') sec = KK.arac === 'f';
           else if (/^w[iok]$/.test(k)) sec = k.charAt(1) === KK.kal;
           else if (k === 'silgi') sec = KK.arac === 's';
@@ -2993,6 +3062,10 @@
         p.classList.toggle('kk-silgide', KK.arac === 's');
         p.classList.toggle('kk-gezide', KK.arac === 'g');
         p.classList.toggle('kk-lazerde', KK.arac === 'lz');   /* İŞARETÇİ ŞERİDİ KAPATIR: küçük düğmede işaretçi */
+        p.classList.toggle('kk-fosta', KK.arac === 'f');      /* KALEM POPUP: renkler fosforlu tonunda */
+        p.style.setProperty('--kk-kr', KK_RENK[KK.renk] || KK_RENK[1]);
+        p.style.setProperty('--kk-fr', KK_FOS[KK.renk] || KK_FOS[0]);
+        kkDahaGuncelle();
         var kp = p.querySelector('[data-kk="kapa"]');
         if (kp) {
           kp.setAttribute('aria-expanded', KK.kucuk ? 'false' : 'true');
@@ -3039,7 +3112,7 @@
     function kkImlec() {
       if (!KK.acik || KK.arac === 's' || KK.arac === 'g') { sahne.style.removeProperty('--kk-imlec'); return; }
       if (ceAracMi(KK.arac) && KK.arac !== 'co') { sahne.style.setProperty('--kk-imlec', KK.arac === 'cy' ? 'text' : 'crosshair'); return; }
-      var fos = KK.arac === 'f', renk = fos ? KK_FOS[0] : KK_RENK[KK.renk];
+      var fos = KK.arac === 'f', renk = fos ? (KK_FOS[KK.renk] || KK_FOS[0]) : KK_RENK[KK.renk];
       var r = fos ? 6 : ({ i: 2.2, o: 3, k: 4.4 })[KK.kal];
       var s = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"><circle cx="12" cy="12" r="' + (r + 1.8) +
         '" fill="#fff" fill-opacity=".9" stroke="#000" stroke-opacity=".25"/><circle cx="12" cy="12" r="' + r + '" fill="' + renk + '"/></svg>';
@@ -3316,8 +3389,6 @@
       if (ac) KK.temizZ = setTimeout(function () { kkTemizOnay(b, false); }, 3200);
     }
     function kkPaletTik(e) {
-      var cnb = e.target.closest && e.target.closest('[data-cnb]');      /* KALEM MENÜSÜ DÜZENİ: rakam boyu */
-      if (cnb && KK.palet && KK.palet.contains(cnb)) { e.preventDefault(); try { localStorage.setItem('kitap_ceNB', cnb.getAttribute('data-cnb')); } catch (x) { } ceSayiGoster(); return; }
       var cn = e.target.closest && e.target.closest('[data-cn]');
       if (cn && KK.palet && KK.palet.contains(cn)) { e.preventDefault(); KK.ceSayi = +cn.getAttribute('data-cn') || 1; ceSayiMenu(false); ceSayiGoster(); return; }   /* CEVAPLA: rakam seçimi */
       var sm = e.target.closest && e.target.closest('[data-sm]');
@@ -3326,12 +3397,20 @@
       if (!b || !((KK.palet && KK.palet.contains(b)) || (KK.ayar && KK.ayar.contains(b)))) return;
       e.preventDefault();
       var k = b.getAttribute('data-kk');
-      if (k !== 'temizle') kkTemizOnay(KK.ayar && KK.ayar.querySelector('[data-kk="temizle"]'), false);
+      if (k !== 'temizle') { kkTemizOnay(KK.ayar && KK.ayar.querySelector('[data-kk="temizle"]'), false); kkTemizOnay(KK.dahaMenu && KK.dahaMenu.querySelector('[data-kk="temizle"]'), false); }
       if (k !== 'yer' && k !== 'git') kkListeKapat();
       if (k !== 'silgi') kkSilMenu(false);
-      if (/^r\d$/.test(k)) kkAracSec('k', +k.charAt(1));
+      var serttte = !!(KK.palet && KK.palet.contains(b));
+      if (serttte && !/^(tk|fos|w[iok])$/.test(k)) kkBoyMenu(false);   /* ayar kutusundaki tık (eski yamanın ✕'i) şeridin menülerini kapatmasın */
+      if (serttte && k !== 'daha' && !(KK.dahaMenu && KK.dahaMenu.contains(b))) kkDahaMenu(false);
+      if (/^r\d$/.test(k)) kkRenkSec(+k.charAt(1));                  /* KALEM POPUP: renk o anki araca */
+      else if (k === 'tk' || (k === 'fos' && serttte)) {           /* KALEM POPUP: ikinci basış boyut */
+        var tur = k === 'tk' ? 'k' : 'f';
+        if (KK.arac === tur && !KK.kucuk) kkBoyMenu(!KK.boyAcik, b); else { kkBoyMenu(false); kkAracSec(tur); }
+      }
+      else if (k === 'daha') kkDahaMenu(!KK.dahaAcik);
       else if (k === 'fos') kkAracSec('f');
-      else if (/^w[iok]$/.test(k)) kkKalinlik(k.charAt(1));
+      else if (/^w[iok]$/.test(k)) { kkKalinlik(k.charAt(1)); if (serttte) kkBoyMenu(false); }
       else if (k === 'silgi') { if (KK.arac === 's' && !KK.kucuk) kkSilMenu(!KK.silMenuAcik); else kkAracSec('s'); }   /* ikinci dokunuş: silme biçimi (25.10.2026) */
       else if (k === 'gez') kkAracSec('g');
       else if (k === 'lazer') { kkAracSec('lz'); if (KK.arac === 'lz') {
@@ -3347,9 +3426,8 @@
         kkTost(KK.parmak ? 'Parmakla gez açık: kalem ucu yazar, parmak sayfada gezer' : 'Parmakla gez kapalı: parmak da yazar');
       }
       else if (k === 'dokbuy') {                                    /* KALEM MENÜSÜ DÜZENİ: dokununca büyüt aç / kapa */
-        var db = !kzDokunBuyut(); try { localStorage.setItem(KZ_DB, db ? '1' : '0'); } catch (x) { }
-        b.setAttribute('aria-checked', db ? 'true' : 'false');
-        kkTost(db ? 'Dokununca büyütme açık: bir bölgeye dokun, büyür; yine dokun, küçülür' : 'Dokununca büyütme kapalı (Yaklaş / Uzaklaş ve iki parmak çalışır)');
+        kzDokunBuyutYaz(!kzDokunBuyut());                           /* TIKLAYINCA YAKINLAŞ AYARI: Kitap modu penceresiyle aynı anahtar */
+        [KK.ayar, KK.dahaMenu].forEach(function (m) { var x = m && m.querySelector('[data-kk="dokbuy"]'); if (x) x.setAttribute('aria-checked', kzDokunBuyut() ? 'true' : 'false'); });
       }
       else if (k === 'geri') { if (!kkYanki(e)) kkGeriAl(); }
       else if (k === 'ileri') { if (!kkYanki(e)) kkIleriAl(); }
@@ -3369,9 +3447,77 @@
         kkTemizOnay(b, false);
         if (!kkYanki(e)) kkTemizle();
       }
+      else if (k === 'yer' && serttte) { kkDahaMenu(false); setTimeout(function () { KK.ayarGor = true; kkPaletGuncelle(); kkListeAc(); }, 40); }   /* KALEM POPUP: kaldığım yer listesi ayarlarda açılır (şerit tıkı ayarı kapatan eski yamadan sonra) */
       else if (k === 'yer') { if (KK.liste.hidden) kkListeAc(); else kkListeKapat(); }
       else if (k === 'git') { kkListeKapat(); if (!kkYanki(e)) kkYereGit(+b.getAttribute('data-s')); }
       else if (k === 'bitti') { if (!kkYanki(e)) kkKapat(); }
+    }
+
+    /* ---------- KALEM POPUP (13.12.2026): renk, boyut ve «daha» menüleri ---------- */
+    function kkRenkSec(r) {
+      if (KK_SIRA.indexOf(r) < 0) return;
+      KK.renk = r;
+      if (KK.arac === 's' || KK.arac === 'g' || KK.arac === 'lz' || KK.arac === 'ct' || KK.arac === 'cx') kkAracSec(KK.sonArac === 'f' ? 'f' : 'k');
+      else { kkTercihYaz(); kkPaletGuncelle(); }
+      if (KK.yazi && KK.yazi.el) { KK.yazi.r = r; KK.yazi.el.style.color = KK_RENK[r] || KK_RENK[1]; }
+    }
+    function kkAltYer(m, b) {                                        /* şeridin içindeki küçük menü: düğmenin altında (dikeyde yanında) */
+      var p = KK.palet;
+      if (!m || m.hidden || !b || !p) return;
+      var pr = p.getBoundingClientRect(), br = b.getBoundingClientRect(), sr = sahne.getBoundingClientRect();
+      var en = m.offsetWidth, boy = m.offsetHeight, x, y;
+      if (p.classList.contains('kk-dikey')) {
+        x = pr.left + pr.width / 2 > sr.left + sr.width / 2 ? pr.left - en - 8 : pr.right + 8;
+        y = br.top + br.height / 2 - boy / 2;
+      } else {
+        x = br.left + br.width / 2 - en / 2; y = pr.bottom + 8;
+        if (y + boy > sr.bottom - 6 && pr.top - 8 - boy >= sr.top + 6) y = pr.top - 8 - boy;
+      }
+      x = Math.max(sr.left + 6, Math.min(sr.right - en - 6, x));
+      y = Math.max(sr.top + 6, Math.min(sr.bottom - boy - 6, y));
+      m.style.left = Math.round(x - pr.left - p.clientLeft) + 'px';
+      m.style.top = Math.round(y - pr.top - p.clientTop) + 'px';
+    }
+    function kkBoyMenu(ac, b) {
+      var m = KK.boyMenu;
+      ac = !!ac && !!m && KK.acik && (KK.arac === 'k' || KK.arac === 'f') && !KK.kucuk && !kkMisafirKip();
+      KK.boyAcik = ac;
+      if (!m) return;
+      m.hidden = !ac;
+      m.classList.toggle('kk-boy-f', KK.arac === 'f');
+      [].forEach.call(KK.palet.querySelectorAll('.kk-tur'), function (x) { x.setAttribute('aria-expanded', 'false'); });
+      if (!ac) return;
+      b = b || KK.palet.querySelector('[data-kk="' + (KK.arac === 'f' ? 'fos' : 'tk') + '"]');
+      if (b) b.setAttribute('aria-expanded', 'true');
+      kkAltYer(m, b);
+    }
+    function kkDahaMenu(ac) {
+      var m = KK.dahaMenu;
+      ac = !!ac && !!m && KK.acik && !KK.kucuk && !kkMisafirKip();
+      KK.dahaAcik = ac;
+      if (!m) return;
+      m.hidden = !ac;
+      var b = KK.palet && KK.palet.querySelector('[data-kk="daha"]');
+      if (b) { b.setAttribute('aria-expanded', ac ? 'true' : 'false'); b.classList.toggle('secili', ac); }
+      if (!ac) { kkTemizOnay(m.querySelector('[data-kk="temizle"]'), false); return; }
+      kkDahaGuncelle();
+      kkAltYer(m, b);
+    }
+    function kkDahaGuncelle() {
+      var m = KK.dahaMenu;
+      if (!m) return;
+      var t = m.querySelector('[data-kk="takip"]');
+      if (t) {
+        t.setAttribute('aria-checked', KK.takip && !KK.sabit ? 'true' : 'false');
+        var ts = t.querySelector('small');
+        if (ts) ts.textContent = KK.sabit ? 'Şeridi taşıdın · açınca yine kendisi yer seçer' : 'Büyütünce şerit yazının yanında durur';
+      }
+      var pg = m.querySelector('[data-kk="parmak"]');
+      if (pg) { pg.hidden = KK.parmakT == null; pg.setAttribute('aria-checked', KK.parmak ? 'true' : 'false'); }
+      var db = m.querySelector('[data-kk="dokbuy"]');
+      if (db) db.setAttribute('aria-checked', kzDokunBuyut() ? 'true' : 'false');
+      if (KK.boyAcik && !(KK.acik && (KK.arac === 'k' || KK.arac === 'f') && !KK.kucuk)) kkBoyMenu(false);
+      if (KK.dahaAcik && !(KK.acik && !KK.kucuk)) kkDahaMenu(false);
     }
 
     /* ---------- SİLGİ SEÇENEKLERİ (25.10.2026) ----------
@@ -3560,7 +3706,7 @@
        taşıma, geri al, yinele kapatmaz; şeridi küçültmek kapatır */
     document.addEventListener('click', function (e) {
       var b = e.target && e.target.closest ? e.target.closest('.kk-serit [data-kk]') : null;
-      if (!b || /^(tut|geri|ileri)$/.test(b.getAttribute('data-kk') || '')) return;
+      if (!b || /^(tut|geri|ileri|daha)$/.test(b.getAttribute('data-kk') || '') || b.closest('.kk-dahamenu')) return;   /* KALEM POPUP: «daha» menüsü kapatmaz */
       setTimeout(function () { if (kkAyarGorunur()) kkAyarKapat(); }, 0);
     }, true);
     /* KALEM ÜSTTE (30.11.2026, kitapyan.js'ten) — öğretmen: "kalem ayarları açılınca ipli yer, içindekiler ve flipbook ismi kapansın
@@ -3629,6 +3775,9 @@
       if (k === 'Escape' || k === 'Esc') {
         e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
         if (KK.silMenuAcik) kkSilMenu(false);                       /* silgi seçenekleri (25.10.2026) */
+        else if (KK.boyAcik) kkBoyMenu(false);                      /* KALEM POPUP */
+        else if (KK.dahaAcik) kkDahaMenu(false);
+        else if (KK.ceSayiAcik) ceSayiMenu(false);
         else if (KK.liste && !KK.liste.hidden) kkListeKapat();
         else if (KK.ayarGor && !kkAyarIcMi()) { KK.ayarGor = false; kkPaletGuncelle(); }
         else if (!kkYanki(e)) kkKapat();
@@ -3639,7 +3788,7 @@
       }
       if ((e.ctrlKey || e.metaKey) && !e.shiftKey && (k === 'z' || k === 'Z')) { e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation(); if (!kkYanki(e)) kkGeriAl(); return; }
       if (!tus) return;
-      if (/^[1-5]$/.test(k)) { e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation(); kkAracSec('k', KK_SIRA[+k - 1]); }
+      if (/^[1-5]$/.test(k)) { e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation(); kkRenkSec(KK_SIRA[+k - 1]); }   /* KALEM POPUP: renk ortak */
       else if (k === '6') { e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation(); kkAracSec('f'); }
       else if (k === 'e' || k === 'E') { e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation(); kkAracSec('s'); }
       else if (k === 'v' || k === 'V') { e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation(); kkAracSec('g'); }   /* imleç (25.10.2026) */

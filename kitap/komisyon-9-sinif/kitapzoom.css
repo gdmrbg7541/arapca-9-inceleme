@@ -1403,10 +1403,15 @@ html.ds-ders .ds-ebd > .ds-yon.aktif { background: rgba(250, 204, 21, .14); box-
 @keyframes dsOkNabizH { 0%, 100% { box-shadow: 0 0 0 0 rgba(37, 99, 235, .25); } 55% { box-shadow: 0 0 0 6px rgba(37, 99, 235, 0); } }
 @media (prefers-reduced-motion: reduce) { .ok.ds-ok-ipucu, .ok.ds-ok-hafif { animation: none; } }
 
+/* TIKLAYINCA YAKINLAŞ AYARI (13.12.2026): Kitap modu penceresindeki anahtar (kitapzoom.js ekler; görünüş kitapyan.css .ua-ba-sat) */
+.ua-mod-pen .kz-tz { margin: 12px 2px 0; padding-top: 6px; border-top: 1px solid #E3E8E7; }
+.ua-mod-pen .kz-tz .ua-ba-sat > span small { display: block; font-size: 12.5px; color: #6B767D; margin-top: 1px; }
+
 /* YAZILIŞ (11.11.2026): noktalı kelimenin üstünden kalemle yazılış */
 .ds-vek .cv-iz { overflow: visible; }
-.ds-vek .cv-iz path { fill: none; stroke: #1747A6; stroke-width: .32; stroke-linecap: round; stroke-linejoin: round; }
-.ds-vek .cv-iz path.iz-h { stroke-width: .26; }
+/* İNCE YAZI (13.12.2026) — öğretmen: «yazı etkinliklerinde yazı daha ince olsun, birleşmeyen harfler arasında kalem birleşmiş gibi görünüyor»: .32 → .2, hareke .26 → .17 */
+.ds-vek .cv-iz path { fill: none; stroke: #1747A6; stroke-width: .2; stroke-linecap: round; stroke-linejoin: round; }
+.ds-vek .cv-iz path.iz-h { stroke-width: .17; }
 .ds-vek .cv-iz circle { fill: #1747A6; }
 .ds-vek .cv-iz.ds-ciz path { stroke-dasharray: 100; animation: dsIzCiz var(--s) linear var(--g) both; }
 .ds-vek .cv-iz.ds-ciz circle { transform-box: fill-box; transform-origin: center; transform: scale(0); animation: dsIzNok .2s ease-out var(--g) forwards; }
@@ -2224,3 +2229,57 @@ html.ds-ders .ds-ebd > .ds-yon.zgizli { display: none; }
 .kk-serit.kk-kucuk.kk-lazerde .kk-kapa .kk-lazerik { display: block; width: 23px; height: 23px; }
 @keyframes kkLazerIsik { 0%, 100% { box-shadow: 0 1px 3px rgba(15, 23, 42, .25), 0 0 0 0 rgba(220, 38, 38, .45); } 50% { box-shadow: 0 1px 3px rgba(15, 23, 42, .25), 0 0 0 7px rgba(220, 38, 38, 0); } }
 @media (prefers-reduced-motion: reduce) { .kk-serit.kk-kucuk.kk-lazerde .kk-kapa { animation: none; } }
+
+/* ============================================================================
+   KALEM POPUP (13.12.2026) — öğretmen: «popup açıkken daha fazla seçeneğe gidilebilsin, kalem boyutları kalemlere veya
+   fosforlu kalemlere ikinci basışta çıksın, 2 kalem çeşidi ve 5 renk olsun, renkler hem fosfor hem kalem ve diğerleri için
+   de geçerli olsun»: kalem + fosforlu (ikinci basış: boyut), 5 ortak renk, ⋯ (kalem ayarları şeritte)
+   ========================================================================== */
+.kk-sg.kk-turler { gap: 3px; padding-right: 5px; margin-right: 1px; border-right: 1px solid #E3E8F0; }
+.kk-s.kk-tur { color: var(--kk-kr, #1E5BD8); position: relative; }
+.kk-s.kk-tur.kk-fos-t { color: #8A6D00; }
+.kk-s.kk-tur.kk-fos-t::before { content: ''; position: absolute; left: 9px; right: 9px; bottom: 7px; height: 5px; border-radius: 3px; background: var(--kk-fr, #FFE04A); opacity: .85; }
+.kk-s.kk-tur.secili, .kk-s.kk-tur.secili:hover { background: #E7F6F1; box-shadow: inset 0 0 0 2px #16A085; }
+.kk-s.kk-tur.secili::after { content: ''; position: absolute; right: 3px; bottom: 3px; border: 4px solid transparent; border-right-color: #16A085; border-bottom-color: #16A085; border-radius: 1px; }
+.kk-s.kk-r.kk-rd { width: 28px; height: 28px; }
+.kk-serit.kk-fosta .kk-s.kk-r.kk-rd, .kk-serit.kk-fosta .kk-s.kk-r.kk-rd:hover { background: var(--kkf); }
+.kk-serit.kk-fosta .kk-s.kk-r.kk-rd.secili { box-shadow: inset 0 0 0 2.5px var(--kkf), inset 0 0 0 5px #fff, 0 1px 3px rgba(15, 23, 42, .25); }
+.kk-sg.kk-dahag { margin-left: 2px; }
+.kk-s.kk-daha.secili, .kk-s.kk-daha.secili:hover { background: #E7F6F1; color: #0E7A62; }
+.kk-serit:not(.kk-kucuk):not(.kk-dikey) > .kk-turler, .kk-serit:not(.kk-kucuk):not(.kk-dikey) > .kk-dahag { order: 1; }
+.kk-serit:not(.kk-kucuk):not(.kk-dikey) { max-width: 430px; }
+/* boyut menüsü */
+.kk-silmenu.kk-boymenu { width: auto; flex-direction: row; gap: 4px; padding: 6px; border-radius: 14px; }
+.kk-boymenu .kk-ay-d { width: 58px; height: 50px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; border-radius: 11px; }
+.kk-boymenu .kk-ay-d i { width: 24px; background: var(--kk-kr, #1E5BD8); }
+.kk-boymenu.kk-boy-f .kk-ay-d i { background: var(--kk-fr, #FFE04A); }
+.kk-boymenu.kk-boy-f .kk-w-i { height: 6px; } .kk-boymenu.kk-boy-f .kk-w-o { height: 9px; } .kk-boymenu.kk-boy-f .kk-w-k { height: 13px; }
+.kk-boymenu .kk-ay-d span { font: 700 11.5px/1 'Segoe UI', Roboto, Helvetica, sans-serif; color: #475569; }
+.kk-boymenu .kk-ay-d.secili { background: #E7F6F1; box-shadow: inset 0 0 0 2px #16A085; }
+/* daha menüsü */
+.kk-silmenu.kk-dahamenu { width: 262px; }
+.kk-dahamenu .kk-sm { justify-content: flex-start; }
+.kk-dahamenu .kk-sm > span { flex: 1; }
+.kk-dahamenu .kk-sm.kk-emin { background: #FDECEA; color: #B42318; }
+.kk-dahamenu .kk-sm.kk-takip[aria-checked], .kk-dahamenu .kk-sm.kk-takip[aria-checked] small { background: transparent; color: inherit; }
+.kk-dahamenu .kk-sm.kk-takip:hover { background: #F1F5F9; }
+.kk-dahamenu .kk-sm.kk-takip small { color: #6B7A8C; }
+/* dikey şerit: kalem türleri, işaretçi ve ⋯ */
+.kk-serit.kk-dikey .kk-tur[data-kk="tk"] { grid-column: 1; grid-row: 7; }
+.kk-serit.kk-dikey .kk-tur[data-kk="fos"] { grid-column: 2; grid-row: 7; }
+.kk-serit.kk-dikey .kk-lazer { grid-column: 1; grid-row: 8; }
+.kk-serit.kk-dikey .kk-daha { grid-column: 2; grid-row: 8; }
+@media (max-width: 640px) {
+  .kk-s.kk-r.kk-rd { width: 24px; height: 24px; }
+  .kk-sg.kk-renkler { gap: 3px; }
+  .kk-sg.kk-turler { gap: 1px; padding-right: 3px; }
+  .kk-sg.kk-turler .kk-s, .kk-s.kk-daha { width: 31px; height: 31px; }
+  .kk-sg.kk-dahag { margin-left: 0; }
+  .kk-serit:not(.kk-kucuk):not(.kk-dikey) { max-width: calc(100vw - 12px); }
+}
+@media (pointer: coarse) and (min-width: 1100px) {
+  .kk-s.kk-r.kk-rd { width: 36px; height: 36px; }
+  .kk-serit:not(.kk-kucuk):not(.kk-dikey) { max-width: 560px; }
+  .kk-boymenu .kk-ay-d { width: 70px; height: 60px; }
+  .kk-silmenu.kk-dahamenu { width: 300px; }
+}

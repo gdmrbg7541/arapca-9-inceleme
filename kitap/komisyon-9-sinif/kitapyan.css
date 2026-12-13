@@ -586,8 +586,8 @@ html.kk-acik:not(.kk-ay-ust):not(.mobil) header.ust #tKalem .ua-kk-ok svg { widt
 #tBasit { position: relative; }
 #tBasit .ua-mod-anah { display: inline-block; flex: none; width: 30px; height: 17px; margin-left: auto; border-radius: 9px; background: #C9D3D1; position: relative; transition: background .2s; }
 #tBasit .ua-mod-anah b { position: absolute; top: 2px; left: 2px; width: 13px; height: 13px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.25); transition: left .2s; }
-#tBasit[data-ua-mod="sunum"] .ua-mod-anah { background: #13897C; }
-#tBasit[data-ua-mod="sunum"] .ua-mod-anah b { left: 15px; }
+#tBasit[data-ua-mod="basit"] .ua-mod-anah { background: #13897C; }
+#tBasit[data-ua-mod="basit"] .ua-mod-anah b { left: 15px; }
 html.dar #tBasit .ua-mod-anah { display: none; }
 .ua-mod-pen { position: fixed; inset: 0; z-index: 2147483000; background: rgba(20, 28, 34, .45); display: flex; align-items: center; justify-content: center; padding: 16px; font-family: Arakom, serif; animation: uaModGir .18s ease-out; }
 @keyframes uaModGir { from { opacity: 0; } to { opacity: 1; } }
@@ -643,8 +643,8 @@ html.kk-acik:not(.kk-ay-ust):not(.mobil) header.ust #tKalem .ua-kk-ok svg { widt
 #tBasit { position: relative; }
 #tBasit .ua-mod-anah { display: inline-block; flex: none; width: 30px; height: 17px; margin-left: auto; border-radius: 9px; background: #C9D3D1; position: relative; transition: background .2s; }
 #tBasit .ua-mod-anah b { position: absolute; top: 2px; left: 2px; width: 13px; height: 13px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.25); transition: left .2s; }
-#tBasit[data-ua-mod="sunum"] .ua-mod-anah { background: #13897C; }
-#tBasit[data-ua-mod="sunum"] .ua-mod-anah b { left: 15px; }
+#tBasit[data-ua-mod="basit"] .ua-mod-anah { background: #13897C; }
+#tBasit[data-ua-mod="basit"] .ua-mod-anah b { left: 15px; }
 html.dar #tBasit .ua-mod-anah { display: none; }
 .ua-mod-pen { position: fixed; inset: 0; z-index: 2147483000; background: rgba(20, 28, 34, .45); display: flex; align-items: center; justify-content: center; padding: 16px; font-family: Arakom, serif; animation: uaModGir .18s ease-out; }
 @keyframes uaModGir { from { opacity: 0; } to { opacity: 1; } }
@@ -715,8 +715,8 @@ html.kk-acik:not(.kk-ay-ust):not(.mobil) header.ust #tKalem .ua-kk-ok svg { widt
 #tBasit { position: relative; }
 #tBasit .ua-mod-anah { display: inline-block; flex: none; width: 30px; height: 17px; margin-left: auto; border-radius: 9px; background: #C9D3D1; position: relative; transition: background .2s; }
 #tBasit .ua-mod-anah b { position: absolute; top: 2px; left: 2px; width: 13px; height: 13px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.25); transition: left .2s; }
-#tBasit[data-ua-mod="sunum"] .ua-mod-anah { background: #13897C; }
-#tBasit[data-ua-mod="sunum"] .ua-mod-anah b { left: 15px; }
+#tBasit[data-ua-mod="basit"] .ua-mod-anah { background: #13897C; }
+#tBasit[data-ua-mod="basit"] .ua-mod-anah b { left: 15px; }
 html.dar #tBasit .ua-mod-anah { display: none; }
 .ua-mod-pen { position: fixed; inset: 0; z-index: 2147483000; background: rgba(20, 28, 34, .45); display: flex; align-items: center; justify-content: center; padding: 16px; font-family: Arakom, serif; animation: uaModGir .18s ease-out; }
 @keyframes uaModGir { from { opacity: 0; } to { opacity: 1; } }
@@ -789,8 +789,8 @@ html.kk-acik:not(.kk-ay-ust):not(.mobil) header.ust #tKalem .ua-kk-ok svg { widt
 #tBasit { position: relative; }
 #tBasit .ua-mod-anah { display: inline-block; flex: none; width: 30px; height: 17px; margin-left: auto; border-radius: 9px; background: #C9D3D1; position: relative; transition: background .2s; }
 #tBasit .ua-mod-anah b { position: absolute; top: 2px; left: 2px; width: 13px; height: 13px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.25); transition: left .2s; }
-#tBasit[data-ua-mod="sunum"] .ua-mod-anah { background: #13897C; }
-#tBasit[data-ua-mod="sunum"] .ua-mod-anah b { left: 15px; }
+#tBasit[data-ua-mod="basit"] .ua-mod-anah { background: #13897C; }
+#tBasit[data-ua-mod="basit"] .ua-mod-anah b { left: 15px; }
 html.dar #tBasit .ua-mod-anah { display: none; }
 .ua-mod-pen { position: fixed; inset: 0; z-index: 2147483000; background: rgba(20, 28, 34, .45); display: flex; align-items: center; justify-content: center; padding: 16px; font-family: Arakom, serif; animation: uaModGir .18s ease-out; }
 @keyframes uaModGir { from { opacity: 0; } to { opacity: 1; } }
@@ -875,8 +875,8 @@ html.kk-acik:not(.kk-ay-ust):not(.mobil) header.ust #tKalem .ua-kk-ok svg { widt
 #tBasit { position: relative; }
 #tBasit .ua-mod-anah { display: inline-block; flex: none; width: 30px; height: 17px; margin-left: auto; border-radius: 9px; background: #C9D3D1; position: relative; transition: background .2s; }
 #tBasit .ua-mod-anah b { position: absolute; top: 2px; left: 2px; width: 13px; height: 13px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.25); transition: left .2s; }
-#tBasit[data-ua-mod="sunum"] .ua-mod-anah { background: #13897C; }
-#tBasit[data-ua-mod="sunum"] .ua-mod-anah b { left: 15px; }
+#tBasit[data-ua-mod="basit"] .ua-mod-anah { background: #13897C; }
+#tBasit[data-ua-mod="basit"] .ua-mod-anah b { left: 15px; }
 html.dar #tBasit .ua-mod-anah { display: none; }
 .ua-mod-pen { position: fixed; inset: 0; z-index: 2147483000; background: rgba(20, 28, 34, .45); display: flex; align-items: center; justify-content: center; padding: 16px; font-family: Arakom, serif; animation: uaModGir .18s ease-out; }
 @keyframes uaModGir { from { opacity: 0; } to { opacity: 1; } }
@@ -969,8 +969,8 @@ html.kk-acik:not(.kk-ay-ust):not(.mobil) header.ust #tKalem .ua-kk-ok svg { widt
 #tBasit { position: relative; }
 #tBasit .ua-mod-anah { display: inline-block; flex: none; width: 30px; height: 17px; margin-left: auto; border-radius: 9px; background: #C9D3D1; position: relative; transition: background .2s; }
 #tBasit .ua-mod-anah b { position: absolute; top: 2px; left: 2px; width: 13px; height: 13px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.25); transition: left .2s; }
-#tBasit[data-ua-mod="sunum"] .ua-mod-anah { background: #13897C; }
-#tBasit[data-ua-mod="sunum"] .ua-mod-anah b { left: 15px; }
+#tBasit[data-ua-mod="basit"] .ua-mod-anah { background: #13897C; }
+#tBasit[data-ua-mod="basit"] .ua-mod-anah b { left: 15px; }
 html.dar #tBasit .ua-mod-anah { display: none; }
 .ua-mod-pen { position: fixed; inset: 0; z-index: 2147483000; background: rgba(20, 28, 34, .45); display: flex; align-items: center; justify-content: center; padding: 16px; font-family: Arakom, serif; animation: uaModGir .18s ease-out; }
 @keyframes uaModGir { from { opacity: 0; } to { opacity: 1; } }
@@ -1067,8 +1067,8 @@ html.kk-acik:not(.kk-ay-ust):not(.mobil) header.ust #tKalem .ua-kk-ok svg { widt
 #tBasit { position: relative; }
 #tBasit .ua-mod-anah { display: inline-block; flex: none; width: 30px; height: 17px; margin-left: auto; border-radius: 9px; background: #C9D3D1; position: relative; transition: background .2s; }
 #tBasit .ua-mod-anah b { position: absolute; top: 2px; left: 2px; width: 13px; height: 13px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.25); transition: left .2s; }
-#tBasit[data-ua-mod="sunum"] .ua-mod-anah { background: #13897C; }
-#tBasit[data-ua-mod="sunum"] .ua-mod-anah b { left: 15px; }
+#tBasit[data-ua-mod="basit"] .ua-mod-anah { background: #13897C; }
+#tBasit[data-ua-mod="basit"] .ua-mod-anah b { left: 15px; }
 html.dar #tBasit .ua-mod-anah { display: none; }
 .ua-mod-pen { position: fixed; inset: 0; z-index: 2147483000; background: rgba(20, 28, 34, .45); display: flex; align-items: center; justify-content: center; padding: 16px; font-family: Arakom, serif; animation: uaModGir .18s ease-out; }
 @keyframes uaModGir { from { opacity: 0; } to { opacity: 1; } }
@@ -1267,8 +1267,8 @@ html.kk-acik:not(.kk-ay-ust):not(.mobil) header.ust #tKalem .ua-kk-ok svg { widt
 #tBasit { position: relative; }
 #tBasit .ua-mod-anah { display: inline-block; flex: none; width: 30px; height: 17px; margin-left: auto; border-radius: 9px; background: #C9D3D1; position: relative; transition: background .2s; }
 #tBasit .ua-mod-anah b { position: absolute; top: 2px; left: 2px; width: 13px; height: 13px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.25); transition: left .2s; }
-#tBasit[data-ua-mod="sunum"] .ua-mod-anah { background: #13897C; }
-#tBasit[data-ua-mod="sunum"] .ua-mod-anah b { left: 15px; }
+#tBasit[data-ua-mod="basit"] .ua-mod-anah { background: #13897C; }
+#tBasit[data-ua-mod="basit"] .ua-mod-anah b { left: 15px; }
 html.dar #tBasit .ua-mod-anah { display: none; }
 .ua-mod-pen { position: fixed; inset: 0; z-index: 2147483000; background: rgba(20, 28, 34, .45); display: flex; align-items: center; justify-content: center; padding: 16px; font-family: Arakom, serif; animation: uaModGir .18s ease-out; }
 @keyframes uaModGir { from { opacity: 0; } to { opacity: 1; } }
