@@ -4334,7 +4334,7 @@
     }
     /* kimde: öğretmen / yönetici (hak.js durumu); dosyadan açılan kopya (indirme yalnız destekçiye) */
     function dsYetki() {
-      if (DS.onizleme || DS.yerel || kok.KITAP_INCELEME) return true;   /* İNCELEME KOPYASI: ders modu herkese */
+      if (DS.onizleme || DS.yerel || kok.KITAP_MEB || kok.KITAP_INCELEME) return true;   /* MEB KOPYASI (14.12.2026): ders modu herkese */
       if (document.documentElement.classList.contains('ik-girissiz')) return false;
       try {
         var H = kok.KidefHak, d = H && H.durum ? H.durum() : null;
