@@ -582,7 +582,7 @@ html.kk-acik:not(.kk-ay-ust):not(.mobil) header.ust #tKalem .ua-kk-ok { display:
 html.kk-acik:not(.kk-ay-ust):not(.mobil) header.ust #tKalem .ua-kk-ok svg { width: 22px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2.6;
   stroke-linecap: round; stroke-linejoin: round; animation: uaKkOk 1.6s ease-in-out infinite; }
 @keyframes uaKkOk { 0%, 100% { transform: translateY(-1px); } 50% { transform: translateY(2px); } }
-/* MOD DÜĞMESİ (11.12.2026): o anki mod + küçük anahtar; tanıtım penceresi */
+/* MOD DÜĞMESİ (11.12.2026): o anki mod + küçük anahtar; tanıtım penceresi. ANAHTAR (13.12.2026) — öğretmen: «basit mod açıkken switch kapalı gibi görünüyor»: anahtar = basit mod; açık (yeşil) yalnız basit modda */
 #tBasit { position: relative; }
 #tBasit .ua-mod-anah { display: inline-block; flex: none; width: 30px; height: 17px; margin-left: auto; border-radius: 9px; background: #C9D3D1; position: relative; transition: background .2s; }
 #tBasit .ua-mod-anah b { position: absolute; top: 2px; left: 2px; width: 13px; height: 13px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.25); transition: left .2s; }
@@ -639,7 +639,7 @@ html.kk-acik:not(.kk-ay-ust):not(.mobil) header.ust #tKalem .ua-kk-ok { display:
 html.kk-acik:not(.kk-ay-ust):not(.mobil) header.ust #tKalem .ua-kk-ok svg { width: 22px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2.6;
   stroke-linecap: round; stroke-linejoin: round; animation: uaKkOk 1.6s ease-in-out infinite; }
 @keyframes uaKkOk { 0%, 100% { transform: translateY(-1px); } 50% { transform: translateY(2px); } }
-/* MOD DÜĞMESİ (11.12.2026): o anki mod + küçük anahtar; tanıtım penceresi */
+/* MOD DÜĞMESİ (11.12.2026): o anki mod + küçük anahtar; tanıtım penceresi. ANAHTAR (13.12.2026) — öğretmen: «basit mod açıkken switch kapalı gibi görünüyor»: anahtar = basit mod; açık (yeşil) yalnız basit modda */
 #tBasit { position: relative; }
 #tBasit .ua-mod-anah { display: inline-block; flex: none; width: 30px; height: 17px; margin-left: auto; border-radius: 9px; background: #C9D3D1; position: relative; transition: background .2s; }
 #tBasit .ua-mod-anah b { position: absolute; top: 2px; left: 2px; width: 13px; height: 13px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.25); transition: left .2s; }
@@ -711,7 +711,7 @@ html.kk-acik:not(.kk-ay-ust):not(.mobil) header.ust #tKalem .ua-kk-ok { display:
 html.kk-acik:not(.kk-ay-ust):not(.mobil) header.ust #tKalem .ua-kk-ok svg { width: 22px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2.6;
   stroke-linecap: round; stroke-linejoin: round; animation: uaKkOk 1.6s ease-in-out infinite; }
 @keyframes uaKkOk { 0%, 100% { transform: translateY(-1px); } 50% { transform: translateY(2px); } }
-/* MOD DÜĞMESİ (11.12.2026): o anki mod + küçük anahtar; tanıtım penceresi */
+/* MOD DÜĞMESİ (11.12.2026): o anki mod + küçük anahtar; tanıtım penceresi. ANAHTAR (13.12.2026) — öğretmen: «basit mod açıkken switch kapalı gibi görünüyor»: anahtar = basit mod; açık (yeşil) yalnız basit modda */
 #tBasit { position: relative; }
 #tBasit .ua-mod-anah { display: inline-block; flex: none; width: 30px; height: 17px; margin-left: auto; border-radius: 9px; background: #C9D3D1; position: relative; transition: background .2s; }
 #tBasit .ua-mod-anah b { position: absolute; top: 2px; left: 2px; width: 13px; height: 13px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.25); transition: left .2s; }
@@ -785,7 +785,7 @@ html.kk-acik:not(.kk-ay-ust):not(.mobil) header.ust #tKalem .ua-kk-ok { display:
 html.kk-acik:not(.kk-ay-ust):not(.mobil) header.ust #tKalem .ua-kk-ok svg { width: 22px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2.6;
   stroke-linecap: round; stroke-linejoin: round; animation: uaKkOk 1.6s ease-in-out infinite; }
 @keyframes uaKkOk { 0%, 100% { transform: translateY(-1px); } 50% { transform: translateY(2px); } }
-/* MOD DÜĞMESİ (11.12.2026): o anki mod + küçük anahtar; tanıtım penceresi */
+/* MOD DÜĞMESİ (11.12.2026): o anki mod + küçük anahtar; tanıtım penceresi. ANAHTAR (13.12.2026) — öğretmen: «basit mod açıkken switch kapalı gibi görünüyor»: anahtar = basit mod; açık (yeşil) yalnız basit modda */
 #tBasit { position: relative; }
 #tBasit .ua-mod-anah { display: inline-block; flex: none; width: 30px; height: 17px; margin-left: auto; border-radius: 9px; background: #C9D3D1; position: relative; transition: background .2s; }
 #tBasit .ua-mod-anah b { position: absolute; top: 2px; left: 2px; width: 13px; height: 13px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.25); transition: left .2s; }
@@ -871,7 +871,7 @@ html.kk-acik:not(.kk-ay-ust):not(.mobil) header.ust #tKalem .ua-kk-ok { display:
 html.kk-acik:not(.kk-ay-ust):not(.mobil) header.ust #tKalem .ua-kk-ok svg { width: 22px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2.6;
   stroke-linecap: round; stroke-linejoin: round; animation: uaKkOk 1.6s ease-in-out infinite; }
 @keyframes uaKkOk { 0%, 100% { transform: translateY(-1px); } 50% { transform: translateY(2px); } }
-/* MOD DÜĞMESİ (11.12.2026): o anki mod + küçük anahtar; tanıtım penceresi */
+/* MOD DÜĞMESİ (11.12.2026): o anki mod + küçük anahtar; tanıtım penceresi. ANAHTAR (13.12.2026) — öğretmen: «basit mod açıkken switch kapalı gibi görünüyor»: anahtar = basit mod; açık (yeşil) yalnız basit modda */
 #tBasit { position: relative; }
 #tBasit .ua-mod-anah { display: inline-block; flex: none; width: 30px; height: 17px; margin-left: auto; border-radius: 9px; background: #C9D3D1; position: relative; transition: background .2s; }
 #tBasit .ua-mod-anah b { position: absolute; top: 2px; left: 2px; width: 13px; height: 13px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.25); transition: left .2s; }
@@ -965,7 +965,7 @@ html.kk-acik:not(.kk-ay-ust):not(.mobil) header.ust #tKalem .ua-kk-ok { display:
 html.kk-acik:not(.kk-ay-ust):not(.mobil) header.ust #tKalem .ua-kk-ok svg { width: 22px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2.6;
   stroke-linecap: round; stroke-linejoin: round; animation: uaKkOk 1.6s ease-in-out infinite; }
 @keyframes uaKkOk { 0%, 100% { transform: translateY(-1px); } 50% { transform: translateY(2px); } }
-/* MOD DÜĞMESİ (11.12.2026): o anki mod + küçük anahtar; tanıtım penceresi */
+/* MOD DÜĞMESİ (11.12.2026): o anki mod + küçük anahtar; tanıtım penceresi. ANAHTAR (13.12.2026) — öğretmen: «basit mod açıkken switch kapalı gibi görünüyor»: anahtar = basit mod; açık (yeşil) yalnız basit modda */
 #tBasit { position: relative; }
 #tBasit .ua-mod-anah { display: inline-block; flex: none; width: 30px; height: 17px; margin-left: auto; border-radius: 9px; background: #C9D3D1; position: relative; transition: background .2s; }
 #tBasit .ua-mod-anah b { position: absolute; top: 2px; left: 2px; width: 13px; height: 13px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.25); transition: left .2s; }
@@ -1063,7 +1063,7 @@ html.kk-acik:not(.kk-ay-ust):not(.mobil) header.ust #tKalem .ua-kk-ok { display:
 html.kk-acik:not(.kk-ay-ust):not(.mobil) header.ust #tKalem .ua-kk-ok svg { width: 22px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2.6;
   stroke-linecap: round; stroke-linejoin: round; animation: uaKkOk 1.6s ease-in-out infinite; }
 @keyframes uaKkOk { 0%, 100% { transform: translateY(-1px); } 50% { transform: translateY(2px); } }
-/* MOD DÜĞMESİ (11.12.2026): o anki mod + küçük anahtar; tanıtım penceresi */
+/* MOD DÜĞMESİ (11.12.2026): o anki mod + küçük anahtar; tanıtım penceresi. ANAHTAR (13.12.2026) — öğretmen: «basit mod açıkken switch kapalı gibi görünüyor»: anahtar = basit mod; açık (yeşil) yalnız basit modda */
 #tBasit { position: relative; }
 #tBasit .ua-mod-anah { display: inline-block; flex: none; width: 30px; height: 17px; margin-left: auto; border-radius: 9px; background: #C9D3D1; position: relative; transition: background .2s; }
 #tBasit .ua-mod-anah b { position: absolute; top: 2px; left: 2px; width: 13px; height: 13px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.25); transition: left .2s; }
@@ -1263,7 +1263,7 @@ html.kk-acik:not(.kk-ay-ust):not(.mobil) header.ust #tKalem .ua-kk-ok { display:
 html.kk-acik:not(.kk-ay-ust):not(.mobil) header.ust #tKalem .ua-kk-ok svg { width: 22px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2.6;
   stroke-linecap: round; stroke-linejoin: round; animation: uaKkOk 1.6s ease-in-out infinite; }
 @keyframes uaKkOk { 0%, 100% { transform: translateY(-1px); } 50% { transform: translateY(2px); } }
-/* MOD DÜĞMESİ (11.12.2026): o anki mod + küçük anahtar; tanıtım penceresi */
+/* MOD DÜĞMESİ (11.12.2026): o anki mod + küçük anahtar; tanıtım penceresi. ANAHTAR (13.12.2026) — öğretmen: «basit mod açıkken switch kapalı gibi görünüyor»: anahtar = basit mod; açık (yeşil) yalnız basit modda */
 #tBasit { position: relative; }
 #tBasit .ua-mod-anah { display: inline-block; flex: none; width: 30px; height: 17px; margin-left: auto; border-radius: 9px; background: #C9D3D1; position: relative; transition: background .2s; }
 #tBasit .ua-mod-anah b { position: absolute; top: 2px; left: 2px; width: 13px; height: 13px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.25); transition: left .2s; }

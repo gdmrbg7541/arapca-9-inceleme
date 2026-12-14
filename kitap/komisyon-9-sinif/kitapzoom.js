@@ -2894,7 +2894,8 @@
         '<span>Parmakla gez<small>Kalem ucu yazar, parmak sayfada gezer</small></span><i class="kk-anahtar" aria-hidden="true"></i></button>' +
         '<button type="button" class="kk-sm kk-tem" data-kk="temizle" title="Açık sayfanın yazılarını sil">' + svg(KK_IK.temizle) + '<span class="kk-ay-ad">Sayfayı temizle</span></button>' +
         '<button type="button" class="kk-sm" data-kk="yer" title="Kaldığım yer: en son yazılan sayfalar">' + svg(KK_IK.yer) + '<span>Kaldığım yer</span></button>' +
-        '<button type="button" class="kk-sm" data-kk="bitti" title="Kalemi kapat (Esc)">' + svg(KK_IK.bitti) + '<span>Kalemi kapat</span></button>';
+        '<button type="button" class="kk-sm" data-kk="bitti" title="Kalemi kapat (Esc)">' + svg(KK_IK.bitti) + '<span>Kalemi kapat</span></button>' +
+        '<div class="kk-dm-yer kk-liste" role="menu"></div>';
     }
     function kkAyarHtml() {
       var h = '<div class="kk-ay-bas"><b>Kalem ayarları</b>' +
@@ -3447,9 +3448,10 @@
         kkTemizOnay(b, false);
         if (!kkYanki(e)) kkTemizle();
       }
-      else if (k === 'yer' && serttte) { kkDahaMenu(false); setTimeout(function () { KK.ayarGor = true; kkPaletGuncelle(); kkListeAc(); }, 40); }   /* KALEM POPUP: kaldığım yer listesi ayarlarda açılır (şerit tıkı ayarı kapatan eski yamadan sonra) */
+      else if (k === 'yer' && serttte) kkDahaListe();             /* SOL MENÜDE AYAR YOK: kaldığım yer ⋯ menüsünün içinde */
+      else if (k === 'dgeri') { KK.dahaMenu.classList.remove('kk-dm-liste'); kkAltYer(KK.dahaMenu, KK.palet.querySelector('[data-kk="daha"]')); }
       else if (k === 'yer') { if (KK.liste.hidden) kkListeAc(); else kkListeKapat(); }
-      else if (k === 'git') { kkListeKapat(); if (!kkYanki(e)) kkYereGit(+b.getAttribute('data-s')); }
+      else if (k === 'git') { kkListeKapat(); if (serttte) kkDahaMenu(false); if (!kkYanki(e)) kkYereGit(+b.getAttribute('data-s')); }
       else if (k === 'bitti') { if (!kkYanki(e)) kkKapat(); }
     }
 
@@ -3499,7 +3501,7 @@
       m.hidden = !ac;
       var b = KK.palet && KK.palet.querySelector('[data-kk="daha"]');
       if (b) { b.setAttribute('aria-expanded', ac ? 'true' : 'false'); b.classList.toggle('secili', ac); }
-      if (!ac) { kkTemizOnay(m.querySelector('[data-kk="temizle"]'), false); return; }
+      if (!ac) { kkTemizOnay(m.querySelector('[data-kk="temizle"]'), false); m.classList.remove('kk-dm-liste'); return; }
       kkDahaGuncelle();
       kkAltYer(m, b);
     }
@@ -3593,6 +3595,22 @@
       for (var i = L.length - 1; i >= 0; i--) if (L[i].a === 'k' || L[i].a === 'K') return KK_RENK[L[i].r] || KK_RENK[1];
       return L.length ? KK_FOS[0] : KK_RENK[1];
     }
+    function kkDahaListe() {                                        /* SOL MENÜDE AYAR YOK (13.12.2026): liste ⋯ menüsünde */
+      var m = KK.dahaMenu, d = m && m.querySelector('.kk-dm-yer');
+      if (!d) return;
+      d.innerHTML = '<button type="button" class="kk-sm kk-dm-geri" data-kk="dgeri">‹ Geri</button>' + kkListeHtml();
+      m.classList.add('kk-dm-liste');
+      kkAltYer(m, KK.palet.querySelector('[data-kk="daha"]'));
+    }
+    function kkListeHtml() {
+      var L = kkYerler(), h = '<h4>Kaldığım yer</h4>';
+      if (!L.length) h += '<p class="kk-bos">Henüz yazı yok. Kalemle sayfaya yazdıkların burada en yenisi üstte sıralanır; dokununca o sayfa açılır.</p>';
+      L.forEach(function (x, i) {
+        h += '<button type="button" class="kk-li' + (i === 0 ? ' kk-ilk' : '') + '" role="menuitem" data-kk="git" data-s="' + x.s + '">' +
+          '<i style="--kk:' + kkSonRenk(x.r) + '"></i><b>' + kkEsc(kkSayfaAdi(x.s)) + '</b><small>' + kkEsc(kkZaman(x.t)) + '</small></button>';
+      });
+      return h;
+    }
     function kkListeAc() {
       var L = kkYerler(), h = '<h4>Kaldığım yer</h4>';
       if (!L.length) h += '<p class="kk-bos">Henüz yazı yok. Kalemle sayfaya yazdıkların burada en yenisi üstte sıralanır; dokununca o sayfa açılır.</p>';
@@ -3676,8 +3694,10 @@
        kutusu kapalıysa onu açar, değilse kalemi kapatır. */
     function kkTusa(e) {
       if (kkYanki(e)) return;                                   /* Sınıf Ekranı: kalem kumandayla birlikte açılır (kkKipEsitle) */
-      if (!KK.acik) { KK.ayarGor = true; kkAc(); return; }
-      if (KK.ayar && !KK.ayarGor) { KK.ayarGor = true; kkPaletGuncelle(); return; }   /* KALEM AYARI ÇARPI: kapalı ayarlar yine açılır */
+      /* SOL MENÜDE AYAR YOK (13.12.2026) — öğretmen: «kaleme basınca menü popup ta açıldığı için artık sol menüde ekstra menü açılmasın»:
+         Kalem düğmesi yalnız kalemi açar / kapatır; ayarlar şeritteki ⋯ menüsünde */
+      if (!KK.acik) { KK.ayarGor = false; kkAc(); return; }
+      if (KK.ayarGor) { kkAyarKapat(); return; }
       kkKapat();
     }
     (function kalemTusu() {
@@ -3768,7 +3788,7 @@
       if (tus && (k === 'p' || k === 'P')) {
         e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
         if (kkYanki(e)) return;
-        if (KK.acik) kkKapat(); else { KK.ayarGor = true; kkAc(); }
+        if (KK.acik) kkKapat(); else { KK.ayarGor = false; kkAc(); }   /* SOL MENÜDE AYAR YOK (13.12.2026) */
         return;
       }
       if (!KK.acik) return;
@@ -4550,7 +4570,8 @@
     var DS_CV_TIK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="100" d="M4 12.8l5.2 5.2L20.5 6"/></svg>',   /* CEVAP VURGU: pathLength → çizilerek */
         DS_CV_CARPI = '<svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="100" d="M6 6l12 12M18 6 6 18"/></svg>',
         DS_CV_SEKIL = { c: '<circle pathLength="100" cx="20" cy="20" r="17"/>', t: '<path pathLength="100" d="M20 3 37 36H3Z"/>', s: '<rect pathLength="100" x="3" y="3" width="34" height="34"/>' };
-    function dsCvKutu(r, ek, ic, b) { var bs = Array.isArray(b) ? b.filter(function (x) { return x != null; }) : (b != null ? [b] : []); return '<span class="cv ' + ek + '"' + (bs.length ? ' data-b="' + Math.min.apply(null, bs) + '" data-bs="' + bs.join(',') + '"' : '') + ' style="left:' + r[0] + '%;top:' + r[1] + '%;width:' + r[2] + '%;height:' + r[3] + '%">' + (ic || '') + '</span>'; }
+    function dsCvKutu(r, ek, ic, b) { if (/^cv-ring/.test(ek) && Array.isArray(r) && r.length >= 4) { var gx = ek.indexOf('cv-ring2') === 0 ? 0.04 : 0.08, gy = ek.indexOf('cv-ring2') === 0 ? 0.12 : 0.2; r = [r[0] - r[2] * gx, r[1] - r[3] * gy, r[2] * (1 + 2 * gx), r[3] * (1 + 2 * gy)]; }   /* DAİRE SÖZCÜĞÜ KAPATMASIN (13.12.2026): daire kutudan biraz büyük, çizgi ince ve yarı saydam */
+      var bs = Array.isArray(b) ? b.filter(function (x) { return x != null; }) : (b != null ? [b] : []); return '<span class="cv ' + ek + '"' + (bs.length ? ' data-b="' + Math.min.apply(null, bs) + '" data-bs="' + bs.join(',') + '"' : '') + ' style="left:' + r[0] + '%;top:' + r[1] + '%;width:' + r[2] + '%;height:' + r[3] + '%">' + (ic || '') + '</span>'; }
     function dsCvZr(c, s) { var m = /^(#[0-9a-fA-F]{6})(?::(\d+(?:\.\d+)?):(\d+(?:\.\d+)?))?$/.exec(String(c || '')); if (!m) return s; var u = +m[2] || 0, t = 100 - (+m[3] || 0); return s.replace(' style="', ' style="background:' + (m[2] != null ? 'linear-gradient(transparent ' + u + '%,' + m[1] + ' ' + u + '%,' + m[1] + ' ' + t + '%,transparent ' + t + '%)' : m[1]) + ';'); }   /* İNCE YER (12.11.2026): yazı kutusunun zemini (gölgeli satır) */
     function dsCvYazi(t, r, fs, oran) {                                /* boşluğa sığan boy (sayfa eninin yüzdesi) */
       var zr = /⟦[pm]:/.test(t); if (zr) var ham = t, t = t.replace(/⟦[pm]:([^⟧]*)⟧/g, '$1');   /* ZAMİR RENGİ (10.12.2026): ⟦p:…⟧ pembe · ⟦m:…⟧ mavi */
@@ -4921,16 +4942,84 @@
       d = +d || 0; var t = (d ? 'rotate(' + d + 'deg) ' : '') + (ay ? 'scaleX(-1)' : '');
       return '<i class="cv-svg-ic"' + (t ? ' style="transform:' + t.trim() + '"' : '') + '>' + s + '</i>';
     }
+    /* ŞEDDE VE NOKTA SIRASI (14.12.2026) — öğretmen: «şedde yazılışları da şu şekilde olacak» (Yazım Tezgâhı'nda çizdiği yol: sağ diş ↓, taban,
+       orta diş ↑↓, taban, sol diş ↑) · «kelime yazıldıktan sonra nokta ve harekeleri en sağdan sola doğru yazmasını istiyorum, örneğin en sağdaki
+       harfin noktası ve harekesinden başlasın, en soldaki harfin noktaları ve harekelerini bitirsin». Veri değişmez; motor çizerken düzenler:
+       gövdeler verideki sırayla, sonra noktalar + harekeler harf harf sağdan sola (bir harfin önce noktaları, sonra harekeleri). Şedde: verideki
+       şedde (sd:1) ya da şedde + fetha glifi (16 nokta, yazı tipi sırası; eskiden zikzak çiziliyordu) Yazım Tezgâhı'ndaki yolla, kutusuna oturtulur. */
+    var IZ_SEDDE = [125.6, -176.1, 126.2, -155.5, 124, -131.8, 113.4, -116.3, 95.4, -115.7, 83.4, -130.9, 80.9, -157.7, 83.4, -131, 75.1, -111.5, 62.4, -97.8, 46, -95.3, 35, -115.8, 35.2, -139.8];
+    var IZ_SF = [2, 4, 7, 10, 11, 15];                                  /* şedde + fetha glifinde fethanın noktaları */
+    function izSeddeYol(P, W, H) {                                      /* P: şeddenin noktaları (gerçek ölçü) → Yazım Tezgâhı yolu, kutusuna */
+      var x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9, c = [];
+      P.forEach(function (p) { x0 = Math.min(x0, p[0]); x1 = Math.max(x1, p[0]); y0 = Math.min(y0, p[1]); y1 = Math.max(y1, p[1]); });
+      for (var k = 0; k < IZ_SEDDE.length; k += 2) c.push((x0 + (IZ_SEDDE[k] - 35) / 91.2 * (x1 - x0)) / W, (y0 + (IZ_SEDDE[k + 1] + 176.1) / 80.8 * (y1 - y0)) / H);
+      return { c: c, h: 1 };
+    }
+    function izNoktalar(s, W, H) { var P = []; for (var k = 0; k + 1 < s.c.length; k += 2) P.push([s.c[k] * W, s.c[k + 1] * H]); return P; }
+    function izSeddeFetha(s, W, H) {                                    /* 16 noktalı zikzak: fetha noktaları bir doğru üstündeyse ayır */
+      if (!s.h || !s.c || s.c.length !== 32) return null;
+      var P = izNoktalar(s, W, H), F = IZ_SF.map(function (i) { return P[i]; }), S = P.filter(function (p, i) { return IZ_SF.indexOf(i) < 0; });
+      F.sort(function (a, b) { return b[0] - a[0]; });
+      var a = F[0], b = F[F.length - 1], L = Math.hypot(b[0] - a[0], b[1] - a[1]); if (!(L > 0) || !(b[1] > a[1])) return null;   /* fetha: sağ üstten sol alta */
+      var sap = Math.max.apply(null, F.map(function (p) { return Math.abs((b[0] - a[0]) * (p[1] - a[1]) - (b[1] - a[1]) * (p[0] - a[0])) / L; }));
+      if (sap > L * 0.12) return null;
+      return [izSeddeYol(S, W, H), { c: [a[0] / W, a[1] / H, b[0] / W, b[1] / H], h: 1 }];
+    }
+    function izEskiSedde(s, W, H) {                                     /* eski üretimin şeddesi (SOLDAN: sol diş ↓, orta diş ↑↓, sağ diş ↑; 10–14 nokta) */
+      var P = izNoktalar(s, W, H); if (P.length < 8 || P.length > 16) return false;
+      var x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9; P.forEach(function (p) { x0 = Math.min(x0, p[0]); x1 = Math.max(x1, p[0]); y0 = Math.min(y0, p[1]); y1 = Math.max(y1, p[1]); });
+      var w = x1 - x0, h = y1 - y0; if (!(h > 0) || w / h < 0.9 || w / h > 1.7 || !(P[0][0] < P[P.length - 1][0] - 0.2 * w)) return false;
+      var ch = 0, sg = 0; for (var k = 1; k < P.length; k++) { var d = P[k][1] - P[k - 1][1]; if (Math.abs(d) < 0.08 * h) continue; var g = d > 0 ? 1 : -1; if (sg && g !== sg) ch++; sg = g; }
+      return ch === 3 || ch === 4;
+    }
+    function izDuzen(Y, W, H) {
+      var gov = [], M = [], cap = [];
+      (Y || []).forEach(function (s, i) {
+        if (!s) return;
+        var L = null;
+        if (s.n) L = [s];
+        else if (s.c && s.h) L = (s.sd || izEskiSedde(s, W, H) ? [izSeddeYol(izNoktalar(s, W, H), W, H)] : izSeddeFetha(s, W, H)) || [s];
+        if (!L) { gov.push(s); return; }
+        L.forEach(function (o, j) {
+          var x0, x1;
+          if (o.n) { var r = o.n[2] * W; x0 = o.n[0] * W - r; x1 = o.n[0] * W + r; cap.push(2 * r); }
+          else { var P = izNoktalar(o, W, H), a = Math.min.apply(null, P.map(function (p) { return p[0]; })), b = Math.max.apply(null, P.map(function (p) { return p[0]; })), m = (a + b) / 2; x0 = m - (b - a) * 0.3; x1 = m + (b - a) * 0.3; }
+          M.push({ s: o, n: !!o.n, i: i + j / 10, x0: x0, x1: x1, cx: (x0 + x1) / 2 });
+        });
+      });
+      if (!M.length) return gov;
+      cap.sort(function (a, b) { return a - b; });
+      var pay = cap.length ? cap[cap.length >> 1] * 0.8 : W * 0.02, G = [];
+      M.sort(function (a, b) { return b.cx - a.cx || a.i - b.i; });
+      M.forEach(function (m) { var g = G[G.length - 1]; if (g && m.x1 >= g.x0 - pay) { g.L.push(m); g.x0 = Math.min(g.x0, m.x0); } else G.push({ x0: m.x0, L: [m] }); });
+      G.forEach(function (g) { g.L.sort(function (a, b) { return (b.n - a.n) || a.i - b.i; }); g.L.forEach(function (m) { gov.push(m.s); }); });
+      return gov;
+    }
+    /* KALEM YUMUŞAK (14.12.2026) — öğretmen: «kalem çok köşeli oluyor, daha gerçekçi olsun». Noktalar arası düz çizgi yerine Catmull-Rom eğrisi;
+       tutamaçlar komşu parçanın yarısını geçmez (taşma yok), keskin dönüşte (> 115°: şeddenin orta dişi, harf dişleri) köşe korunur. */
+    function izYumusak(P) {
+      var f = function (v) { return v.toFixed(2); }, n = P.length; if (n < 3) return n ? 'M' + f(P[0][0]) + ' ' + f(P[0][1]) + (n > 1 ? 'L' + f(P[1][0]) + ' ' + f(P[1][1]) : '') : '';
+      var T = P.map(function (p, i) {
+        if (i === 0 || i === n - 1) return [0, 0];
+        var a = P[i - 1], c = P[i + 1], ux = p[0] - a[0], uy = p[1] - a[1], vx = c[0] - p[0], vy = c[1] - p[1], lu = Math.hypot(ux, uy), lv = Math.hypot(vx, vy);
+        if (!(lu > 0) || !(lv > 0) || (ux * vx + uy * vy) / (lu * lv) < -0.42) return [0, 0];
+        return [(c[0] - a[0]) / 6, (c[1] - a[1]) / 6];
+      });
+      var d = 'M' + f(P[0][0]) + ' ' + f(P[0][1]);
+      for (var i = 0; i + 1 < n; i++) {
+        var a = P[i], b = P[i + 1], L = Math.hypot(b[0] - a[0], b[1] - a[1]), t0 = T[i], t1 = T[i + 1], k0 = Math.hypot(t0[0], t0[1]), k1 = Math.hypot(t1[0], t1[1]);
+        var m0 = k0 > L / 2 ? L / 2 / k0 : 1, m1 = k1 > L / 2 ? L / 2 / k1 : 1;
+        d += 'C' + f(a[0] + t0[0] * m0) + ' ' + f(a[1] + t0[1] * m0) + ' ' + f(b[0] - t1[0] * m1) + ' ' + f(b[1] - t1[1] * m1) + ' ' + f(b[0]) + ' ' + f(b[1]);
+      }
+      return d;
+    }
     function dsCvIz(r, Y, b, oran, hz) {
       var W = r[2], H = r[3] * oran, t = 0.9, h = '', HIZ = 4.5 * (+hz > 0 ? +hz : 1);   /* YAZI YAVAŞ (06.12.2026): 13 → 4,5 */   /* YAZI HIZI: tezgâhta ×hz */           /* HIZ: saniyede sayfa eninin %13'ü */
+      Y = izDuzen(Y, W, H);                                            /* ŞEDDE VE NOKTA SIRASI (14.12.2026) */
       (Y || []).forEach(function (s) {
         if (s.c && s.c.length >= 4) {
-          var d = '', L = 0, px = 0, py = 0;
-          for (var k = 0; k + 1 < s.c.length; k += 2) {
-            var x = s.c[k] * W, y = s.c[k + 1] * H;
-            d += (k ? 'L' : 'M') + x.toFixed(2) + ' ' + y.toFixed(2);
-            if (k) L += Math.hypot(x - px, y - py); px = x; py = y;
-          }
+          var P = izNoktalar(s, W, H), d = izYumusak(P), L = 0;
+          for (var k = 1; k < P.length; k++) L += Math.hypot(P[k][0] - P[k - 1][0], P[k][1] - P[k - 1][1]);
           var sn = Math.max(0.12, L / HIZ);
           h += '<path pathLength="100" class="' + (s.h ? 'iz-h' : 'iz-c') + '" style="--g:' + t.toFixed(2) + 's;--s:' + sn.toFixed(2) + 's" d="' + d + '"/>';
           t += sn + (s.h ? 0.25 : 0.2);
@@ -5012,6 +5101,20 @@
         else if (q.t === 'fill' || q.t === 'seq') X.forEach(function (r, i) { var t = (q.a || [])[i]; var lz = q.t === 'fill' && Array.isArray(q.ls) && Array.isArray(q.ls[i]) && q.ls[i].length === 4 ? q.ls[i] : null; if (r && t != null && t !== '' && lz && B(i) != null) h += dsCvKutu(lz, 'cv-ustciz', '', B(i));   /* LİSTEDEN ÜSTÜ ÇİZİLİR (09.12.2026) */ if (r && t != null && t !== '') h += dsCvZr(q.zr && q.zr[i], dsCvKutu(r, 'cv-yaz' + (dsCvYerineMi(X, i) ? ' cv-yerine' : '') + (q.ince ? ' cv-bit' : '') + (q.sf === 1 || (Array.isArray(q.sf) && q.sf.indexOf(i) >= 0) ? ' cv-seffaf' : ''), q.ince ? dsCvYazi(String(t), r, q.fs, oran).replace('<b lang', '<b class="cv-ince" lang') : dsCvYazi(String(t), r, q.fs, oran), dsCvBg(q, i, rk, B))); });   /* SEÇİNCE YAZ: bağlı şıkla birlikte açılır · BULMACA: birden çok şıkka bağlı harf */
         else if (q.t === 'svg') X.forEach(function (r, i) { var sv = dsCvSvg((q.s || [])[i], (q.d || [])[i], (q.ay || [])[i]); if (r && sv) h += dsCvKutu(r, 'cv-svg', sv, B(i)); });   /* CEVAPTA ANİMASYONLU SVG (06.12.2026) */
         else if (q.t === 'iz') X.forEach(function (r, i) { var Y = (q.iz || [])[i]; if (r && Y) h += dsCvIz(r, Y, B(i), oran, q.hz); });   /* YAZI HIZI (11.11.2026) */   /* YAZILIŞ */
+        else if (q.t === 'match' && q.blok) {
+          /* BLOK YERLEŞTİR (14.12.2026) — öğretmen (9. sınıf s.201/4): «cevapların blok halinde yerleşebilmesi … hem sayfanın hepsi görünmeli,
+             hem de düşünmek için parça parça odaklanmak gerekli». blok:1 olan eşleştirmede çizgi yerine parça (eşin ilk kutusu) sayfadaki resmiyle
+             kopyalanıp ikinci kutuya uçarak yerleşir; yerinden kalkan parçanın üstü soluklaşır, kalan parçalar belirgin kalır. Birimler eşleştirmeyle aynı (eş başına bir). */
+          var im0 = y && y.querySelector('img'), src0 = im0 && (im0.currentSrc || im0.src) || '';
+          if (!src0 && y) try { var yz0 = kkYuz(+y.getAttribute('data-sayfa')), im1 = yz0 && yz0.querySelector('img'); src0 = im1 && (im1.currentSrc || im1.src) || ''; } catch (e) { }   /* KALEM İZİ: ders dışında sahte kutuda çizilir, resim sayfadan */
+          (q.p || []).forEach(function (e, pi) {
+            var A = X[e[0]], Bk = X[e[1]]; if (!A || !Bk || !src0) return;
+            var b = rk[qi + ':p' + pi], bg = 'background-image:url(&quot;' + kkEsc(src0) + '&quot;);background-size:' + (10000 / A[2]).toFixed(3) + '% ' + (10000 / A[3]).toFixed(3) + '%;background-position:' + (A[0] / Math.max(0.001, 100 - A[2]) * 100).toFixed(3) + '% ' + (A[1] / Math.max(0.001, 100 - A[3]) * 100).toFixed(3) + '%';
+            var uc = '--dx:' + ((A[0] - Bk[0]) / Bk[2] * 100).toFixed(2) + '%;--dy:' + ((A[1] - Bk[1]) / Bk[3] * 100).toFixed(2) + '%;--kx:' + (A[2] / Bk[2]).toFixed(4) + ';--ky:' + (A[3] / Bk[3]).toFixed(4);
+            h += dsCvKutu(A, 'cv-blok-yer', '', b);
+            h += dsCvKutu(Bk, 'cv-blok', '<i style="' + bg + '"></i>', b).replace(' style="left:', ' style="' + uc + ';left:');
+          });
+        }
         else if (q.t === 'match') {
           var mb = {}, mr = {}, ZR = {};                              /* EŞLEŞTİRME RENKLİ (01.12.2026): eş başına renk (zincirde zincir başına) */
           var UF = {}, uf = function (i) { while (UF[i] != null && UF[i] !== i) i = UF[i]; return i; }, KN = {}, kn = 0;   /* birbirine bağlı eşler (sütun sütun zincir) tek renk */

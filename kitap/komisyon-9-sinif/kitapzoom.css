@@ -1331,8 +1331,8 @@ html.ds-ders .ds-ebd > .ds-yon.aktif { background: rgba(250, 204, 21, .14); box-
   background: none; box-shadow: none; container-type: size; color: #1747A6; animation: dsCvAc .5s ease-out both; }
 @keyframes dsCvAc { from { opacity: 0; } to { opacity: 1; } }
 .ds-vek .cv { position: absolute; box-sizing: border-box; pointer-events: none; }
-.ds-vek .cv-ring { border: .5cqw solid #C02A22; border-radius: 50%; }
-.ds-vek .cv-ring2 { border: .4cqw solid #C02A22; border-radius: 2.2cqw; }
+.ds-vek .cv-ring { border: .3cqw solid rgba(192, 42, 34, .72); border-radius: 50%; }   /* DAİRE SÖZCÜĞÜ KAPATMASIN (13.12.2026): ince, yarı saydam */
+.ds-vek .cv-ring2 { border: .3cqw solid rgba(192, 42, 34, .72); border-radius: 2.2cqw; }
 .ds-vek .cv-box { border: .45cqw solid #C02A22; border-radius: .4cqw; }
 .ds-vek .cv-fill { background: rgba(255, 206, 64, .55); mix-blend-mode: multiply; border-radius: .6cqw; }
 .ds-vek .cv-tick svg, .ds-vek .cv-dogru svg, .ds-vek .cv-yanlis svg { position: absolute; left: 50%; top: 50%; width: 74%; height: 74%; transform: translate(-50%, -50%);
@@ -1413,7 +1413,7 @@ html.ds-ders .ds-ebd > .ds-yon.aktif { background: rgba(250, 204, 21, .14); box-
 .ds-vek .cv-iz path { fill: none; stroke: #1747A6; stroke-width: .2; stroke-linecap: round; stroke-linejoin: round; }
 .ds-vek .cv-iz path.iz-h { stroke-width: .17; }
 .ds-vek .cv-iz circle { fill: #1747A6; }
-.ds-vek .cv-iz.ds-ciz path { stroke-dasharray: 100; animation: dsIzCiz var(--s) linear var(--g) both; }
+.ds-vek .cv-iz.ds-ciz path { stroke-dasharray: 100; animation: dsIzCiz var(--s) cubic-bezier(.3,.08,.7,.94) var(--g) both; }   /* KALEM YUMUŞAK (14.12.2026): kalem başta hızlanır, sonda yavaşlar */
 .ds-vek .cv-iz.ds-ciz circle { transform-box: fill-box; transform-origin: center; transform: scale(0); animation: dsIzNok .2s ease-out var(--g) forwards; }
 @keyframes dsIzCiz { 0% { stroke-dashoffset: 100; opacity: 0; } 1% { opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 1; } }   /* sırası gelmeden yuvarlak uç nokta görünmesin */
 @keyframes dsIzNok { to { transform: scale(1); } }
@@ -2283,3 +2283,19 @@ html.ds-ders .ds-ebd > .ds-yon.zgizli { display: none; }
   .kk-boymenu .kk-ay-d { width: 70px; height: 60px; }
   .kk-silmenu.kk-dahamenu { width: 300px; }
 }
+/* SOL MENÜDE AYAR YOK (13.12.2026): kaldığım yer ⋯ menüsünün içinde */
+.kk-dahamenu .kk-dm-yer { display: none; margin: 0; padding: 0; border: 0; max-height: min(52vh, 380px); }
+.kk-dahamenu.kk-dm-liste > .kk-sm { display: none; }
+.kk-dahamenu.kk-dm-liste .kk-dm-yer { display: block; }
+.kk-dahamenu .kk-dm-yer .kk-sm.kk-dm-geri { display: flex; color: #475569; font-size: 13px; padding: 6px 8px; }
+/* BLOK YERLEŞTİR (14.12.2026, 9. sınıf s.201/4): parça kendi yerinden kalkıp ızgaradaki yerine uçar; kalkan yerin üstü soluklaşır */
+.ds-vek .cv-blok { overflow: visible; pointer-events: none; z-index: 3; }
+.ds-vek .cv-blok > i { position: absolute; inset: 0; background-repeat: no-repeat; outline: .25cqw solid transparent; outline-offset: -.12cqw; border-radius: .2cqw; }
+.ds-vek .cv-blok.ds-ciz { transform-origin: 0 0; animation: dsBlokUc 1.15s cubic-bezier(.35,.05,.2,1) both; }
+.ds-vek .cv-blok.ds-ciz > i { animation: dsBlokGolge 1.15s ease-out both; }
+@keyframes dsBlokUc { 0% { transform: translate(var(--dx), var(--dy)) scale(var(--kx), var(--ky)); } 100% { transform: none; } }
+@keyframes dsBlokGolge { 0% { box-shadow: 0 0 0 rgba(0,0,0,0); outline-color: var(--rk, #d3121a); } 45% { box-shadow: 0 1.2cqw 2.4cqw rgba(0,0,0,.35); outline-color: var(--rk, #d3121a); } 100% { box-shadow: 0 0 0 rgba(0,0,0,0); outline-color: transparent; } }
+.ds-vek .cv-blok-yer { pointer-events: none; background: rgba(255,255,255,.78); border: .18cqw dashed rgba(23,71,166,.55); border-radius: .3cqw; box-sizing: border-box; }
+.ds-vek .cv-blok-yer.ds-ciz { animation: dsBlokYer .5s ease-out .15s both; }
+@keyframes dsBlokYer { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .ds-vek .cv-blok.ds-ciz, .ds-vek .cv-blok.ds-ciz > i, .ds-vek .cv-blok-yer.ds-ciz { animation: none; } }
