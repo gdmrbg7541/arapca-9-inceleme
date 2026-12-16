@@ -802,7 +802,7 @@ window.KITAP_DERS = {
     ],
     "99": [
       {"t":"eb","ad":"13. Resimlerden yararlanarak bulmacayı çöz","y":8.3,"x":4.5,"tur":"bulmaca","zm":0,"yr":[38.2,6.3,92.2,11.9]},
-      {"t":"yakin","y1":5,"y2":67.2,"zm":0},
+      {"t":"yakin","y1":5,"y2":67.2,"zm":0,"tam":1},
       {"t":"cevap","ad":"Cevap anahtarı","res":"cevap/s099_e13_k.webp","sef":1,"kx1":10.5,"ky1":22.4,"kx2":86.2,"ky2":66.7,"zm":2},
       {"t":"eb","ad":"14. Cümleyi dinle, tekrar et, noktaları birleştir ve","y":69.9,"x":4.5,"tur":"harf","dinle":1,"zm":6, "yr":[29.6, 69.3, 92.2, 74.9]},
       {"t":"yakin","y1":66.6,"y2":95.1,"zm":6},
@@ -989,7 +989,7 @@ window.KITAP_DERS = {
     ],
     "118": [
       {"t":"eb","ad":"10. Listeden yararlanarak kelime avı bulmacasındaki kelimele","y":8.4,"x":4.5,"tur":"bulmaca","zm":0,"yr":[21.6,6.3,91.3,11.9]},
-      {"t":"yakin","y1":4.6,"y2":91.2,"ay":1,"zm":0},
+      {"t":"yakin","y1":4.6,"y2":91.2,"ay":1,"zm":0,"tam":1},
       {"t":"cevap","ad":"Cevap anahtarı","res":"cevap/s118_e10_k.webp","sef":1,"kx1":10.2,"ky1":29.8,"kx2":90,"ky2":90.1,"zm":2}
     ],
     "122": [
