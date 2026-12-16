@@ -1818,6 +1818,21 @@
       ceYaziYer();
       if (CK.istem) ceKlavye(true, inp); else CK.hedef = inp;
       try { inp.focus({ preventScroll: true }); } catch (x2) { inp.focus(); }
+      if (CK.istem) ceYaziYakinlas(inp);
+    }
+    /* KLAVYEDE YAKINLAŞ (16.12.2026) — öğretmen: «klavyeye basınca kitapta biraz büyüme olsun ki yazılan şey rahatlıkla okunabilsin»:
+       klavyeyle yazılacak yere dokununca kitap (büyütülmemişse) yazılan yer üst yarıda kalacak biçimde ~1,8 kat yaklaşır;
+       klavye yeni yere göre yeniden yerleşir. Sunumda elle yaklaşma kapalıysa dokunmaz. */
+    function ceYaziYakinlas(inp) {
+      try {
+        if (engelli() || sunumElleKapali() || z.o >= 1.5) return;
+        var r = sahne.getBoundingClientRect(), ir = inp.getBoundingClientRect();
+        var sx = ir.left + ir.width / 2 - r.left - r.width / 2, sy = ir.top + ir.height / 2 - r.top - r.height / 2;
+        var px = (sx - z.x) / z.o, py = (sy - z.y) / z.o, yeni = Math.min(ENCOK, 1.8);
+        z.o = yeni; z.x = -px * yeni; z.y = -r.height * 0.2 - py * yeni;
+        sinirla(); zUygula(true);
+        setTimeout(function () { if (CK.el && !CK.el.hidden) ckYerlestir(); }, 420);
+      } catch (e) { }
     }
     function ceYaziYer() {
       var Y = KK.yazi;
