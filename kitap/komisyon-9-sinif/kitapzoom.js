@@ -1975,7 +1975,7 @@
     function ckHtml() {
       var iki = ckRakamAyar() !== 'ar';
       var h = '<div class="kz-kl-bas" data-k="__tut"><span class="kz-kl-tut">⠿ ' + (CK.sayi ? 'Sayfa numarası' : 'Klavye') + '</span>' +
-        '<button type="button" class="kz-kl-ra" dir="ltr" data-k="__rakamAyar" title="Rakamlar: ' + (iki ? 'Arapça + Türkçe' : 'yalnız Arapça') + ' · değiştir" aria-label="Rakam ayarı">' + (iki ? '١٢٣ + 123' : '١٢٣') + '</button>' +
+        '<button type="button" class="kz-kl-ra" dir="ltr" data-k="__rakamAyar" title="' + (iki ? 'Yalnız Arapça rakam göster' : 'Arapça + Türkçe rakam göster') + '" aria-label="' + (iki ? 'Yalnız Arapça rakam göster' : 'Arapça ve Türkçe rakam göster') + '">' + (iki ? '١٢٣' : '١٢٣ + 123') + '</button>'   /* RAKAM DÜĞMESİ (16.12.2026): basınca geçilecek durumu gösterir */ +
         '<button type="button" class="kz-kl-x" data-k="__kapat" title="Klavyeyi kapat" aria-label="Klavyeyi kapat">✕</button></div>';
       if (CK.sayi) return h + '<div class="kz-kl-govde">' + ckNpHtml() + '</div>';
       h += '<div class="kz-kl-govde"><div class="kz-kl-sol">';
