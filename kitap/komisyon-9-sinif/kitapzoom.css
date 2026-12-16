@@ -2516,3 +2516,6 @@ html:not(.yanli) header.ust { visibility: hidden; animation: kzUstGec 0s linear 
 .kz-ek-t b { max-width: 100%; }
 .kz-ek-muhur .kz-ek-t:not(.kz-ek-uzun) b { font-size: 22px; }
 .kz-ek-muhur .kz-ek-t[data-k="\FDFD"] b { font-size: 17px; }
+/* KÜÇÜK ŞERİTTE İMLEÇ (16.12.2026) — öğretmen: «kalem popup daraltınca fare ikonu iyi görünmüyor»: dolu, büyük, ortalı beyaz imleç */
+.kk-serit.kk-kucuk.kk-gezide .kk-kapa .kk-imlecik { width: 26px !important; height: 26px !important; fill: #fff; stroke: #0B5E52; stroke-width: 1.3; stroke-linejoin: round;
+  transform: translate(1px, 1px); filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, .3)); }
