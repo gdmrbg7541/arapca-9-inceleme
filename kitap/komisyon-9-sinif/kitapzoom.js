@@ -1947,14 +1947,12 @@
       return h + '</div></div>';
     }
     /* EKSTRA TUŞLAR (16.12.2026) — öğretmen: «bi tuş olsun bu tuşa basınca sitedekine benzer şekilde bir çok ekstra tuş çıksın
-       harfler kısmı değişsin»: sitedeki Arapça Klavye'nin (arapcaklavye.html) sembol sekmeleri; rakamlar sağdaki blokta olduğu için yok */
+       harfler kısmı değişsin»: sitedeki Arapça Klavye'nin (arapcaklavye.html) sembol sekmeleri; rakamlar sağdaki blokta olduğu için yok.
+       İFADE SEKMESİ YOK (16.12.2026, öğretmen: «ifade kısmı olmasın») */
     var CK_EKSTRA = [
       { id: 'muhur', ad: 'Mühür', tus: [['\uFDF2', 'Allah'], ['\uFDFB', 'cc · celle celâlühû'], ['\uFDFA', 'sav · sallallâhu aleyhi ve sellem'], ['\uFDFD', 'Besmele'], ['\uFDF4', 'Muhammed'],
         ['اللّٰهُ', 'Allah'], ['جَلَّ جَلَالُهُ', 'cc'], ['صَلَّى اللّٰهُ عَلَيْهِ وَسَلَّمَ', 'sav'], ['عَلَيْهِ السَّلَامُ', 'as · aleyhisselâm'], ['رَضِيَ اللّٰهُ عَنْهُ', 'ra · radıyallâhu anh'],
         ['رَضِيَ اللّٰهُ عَنْهَا', 'radıyallâhu anhâ'], ['رَحِمَهُ اللّٰهُ', 'rh · rahimehullâh'], ['سُبْحَانَهُ وَتَعَالَى', 'sübhânehû ve teâlâ'], ['عَزَّ وَجَلَّ', 'azze ve celle']] },
-      { id: 'ifade', ad: 'İfade', tus: [['بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيمِ', 'Besmele'], ['السَّلَامُ عَلَيْكُمْ', 'selâmün aleyküm'], ['وَعَلَيْكُمُ السَّلَامُ', 've aleykümüsselâm'],
-        ['إِنْ شَاءَ اللّٰهُ', 'inşâallah'], ['مَا شَاءَ اللّٰهُ', 'mâşâallah'], ['الحَمْدُ لِلّٰهِ', 'elhamdülillâh'], ['سُبْحَانَ اللّٰهِ', 'sübhânallah'], ['اللّٰهُ أَكْبَرُ', 'Allâhu ekber'],
-        ['جَزَاكَ اللّٰهُ خَيْرًا', 'cezâkallâhu hayran'], ['صَحِيحٌ', 'doğru'], ['خَطَأٌ', 'yanlış'], ['نَعَمْ', 'evet'], ['لَا', 'hayır']] },
       { id: 'nokta', ad: 'Noktalama', tus: [['،', 'virgül'], ['؛', 'noktalı virgül'], ['؟', 'soru'], ['.', 'nokta'], [':', 'iki nokta'], ['!', 'ünlem'], ['…', 'üç nokta'],
         ['«»', 'tırnak'], ['()', 'parantez'], ['[]', 'köşeli'], ['"', 'çift tırnak'], ["'", 'kesme'], ['-', 'kısa çizgi'], ['–', 'uzun çizgi'], ['/', 'eğik çizgi'], ['*', 'yıldız'], ['•', 'madde imi'],
         ['+', 'artı'], ['−', 'eksi'], ['×', 'çarpı'], ['÷', 'bölü'], ['=', 'eşit'], ['٪', 'yüzde'], ['٫', 'ondalık']] },
