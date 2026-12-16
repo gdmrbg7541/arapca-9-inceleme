@@ -1907,7 +1907,10 @@
     /* RAKAM BLOĞU DÜZENİ (16.12.2026, öğretmen: «numerik tuşlar en sağda olsun ve her satırda 3 rakam olacak»): tek blok, en sağda,
        her satırda 3 tuş; «Arapça + Türkçe» ayarında tuşta iki rakam birden (büyüğü yazılan), «yalnız Arapça»da yalnız Arapça rakam */
     var CK_NP = [[7, 8, 9], [4, 5, 6], [1, 2, 3]];
-    function ckRakamAyar() { try { return localStorage.getItem('kitapKlavyeRakam') === 'ar' ? 'ar' : 'iki'; } catch (e) { return 'iki'; } }
+    /* SAYFAYA GİT İKİ RAKAM (16.12.2026) — öğretmen: «sayfaya git kısmında varsayılan olarak arapça ve türkçe rakamlar görünsün»:
+       sayfa numarası klavyesinin ayarı ayrı (kitapGitRakam), varsayılanı Arapça + Türkçe; yazı klavyesininki (kitapKlavyeRakam) ayrı kalır */
+    function ckRakamAnahtar() { return CK.sayi ? 'kitapGitRakam' : 'kitapKlavyeRakam'; }
+    function ckRakamAyar() { try { return localStorage.getItem(ckRakamAnahtar()) === 'ar' ? 'ar' : 'iki'; } catch (e) { return 'iki'; } }
     function ckNpBati() { return false; }                              /* YALNIZ ARAPÇA (16.12.2026): her zaman Arapça rakam yazılır (sayfa numarası Git'te çevrilir) */
     function ckNpTus(n) {
       var ar = String.fromCharCode(0x660 + n), tr = String(n), iki = ckRakamAyar() !== 'ar', bati = ckNpBati() && iki;
@@ -1980,6 +1983,7 @@
         if (d === '__tut') { ckSurukBas(e); return; }
         b.classList.add('basili'); setTimeout(function () { b.classList.remove('basili'); }, 130);
         ckBas(d);
+        if (CK.el && !CK.el.hidden && !CK.sayi) ckYerlestir();       /* KLAVYE YÜZER: yazı uzayıp klavyenin altına girerse klavye kayar */
       });
       k.addEventListener('pointermove', ckSurukOynat);
       k.addEventListener('pointerup', ckSurukBitir);
@@ -1989,7 +1993,7 @@
     }
     function ckBas(d) {
       var t = CK.hedef;
-      if (d === '__rakamAyar') { try { localStorage.setItem('kitapKlavyeRakam', ckRakamAyar() === 'ar' ? 'iki' : 'ar'); } catch (e) { } ckCiz(); if (!CK.sayi) ckYerlestir(); return; }
+      if (d === '__rakamAyar') { try { localStorage.setItem(ckRakamAnahtar(), ckRakamAyar() === 'ar' ? 'iki' : 'ar'); } catch (e) { } ckCiz(); if (!CK.sayi) ckYerlestir(); return; }
       if (d === '__kapat' && CK.sayi) { ckSayiKapat(); return; }
       var nm = /^__n(\d)$/.exec(d);                                   /* RAKAM BLOĞU */
       if (nm) d = ckNpBati() ? nm[1] : String.fromCharCode(0x660 + +nm[1]);
@@ -2020,6 +2024,27 @@
       if (CK.yer) { x = CK.yer.x * Math.max(1, W - en); y = CK.yer.y * Math.max(1, H - boy); }
       else { x = (W - en) / 2; y = H - boy - 14; }
       x = Math.max(4, Math.min(W - en - 4, x)); y = Math.max(4, Math.min(H - boy - 4, y));
+      /* KLAVYE YÜZER (16.12.2026) — öğretmen: «ekranda yazmak için bi yere tıklıyoruz ya, klavye yazılacak yerin üstünde açılmasın,
+         otomotik olacak başka yere yüzsün, klavyenin yatay ve dikey boyutuna dikkat ederek yapalım»: yazılan yer (biraz payla)
+         klavyenin altında kalıyorsa sırayla yazının altı, üstü, ekranın altı / üstü, yazının sağı / solu denenir; hiçbiri
+         olmazsa en az örten yer seçilir. Yazı uzadıkça her tuştan sonra yeniden bakılır. */
+      var t = CK.hedef, tr = null;
+      if (t && t.isConnected && !CK.sayi) { try { tr = t.getBoundingClientRect(); } catch (e) { tr = null; } }
+      if (tr && (tr.width || tr.height)) {
+        var P = 14, A = { l: tr.left - P, t: tr.top - P, r: tr.right + P, b: tr.bottom + P };
+        var kenar = function (a, b) { return Math.max(4, Math.min(b - 4, a)); };
+        var ortu = function (cx, cy) { var w = Math.max(0, Math.min(cx + en, A.r) - Math.max(cx, A.l)), h = Math.max(0, Math.min(cy + boy, A.b) - Math.max(cy, A.t)); return w * h; };
+        var ox = tr.left + tr.width / 2 - en / 2, oy = tr.top + tr.height / 2 - boy / 2;
+        var aday = [[x, y], [ox, A.b + 6], [ox, A.t - boy - 6], [x, H - boy - 14], [x, 14], [A.r + 6, oy], [A.l - en - 6, oy],
+          [(W - en) / 2, H - boy - 14], [(W - en) / 2, 14], [W - en - 4, y], [4, y]];
+        var en_iyi = null;
+        for (var i = 0; i < aday.length; i++) {
+          var cx = kenar(aday[i][0], W - en), cy = kenar(aday[i][1], H - boy), o = ortu(cx, cy);
+          if (!en_iyi || o < en_iyi.o) en_iyi = { x: cx, y: cy, o: o };
+          if (!o) break;
+        }
+        x = en_iyi.x; y = en_iyi.y;
+      }
       k.style.left = Math.round(x) + 'px'; k.style.top = Math.round(y) + 'px';
     }
     function ckSurukBas(e) {
@@ -3124,7 +3149,12 @@
       });
       var p = KK.palet;
       if (p) {
-        p.classList.toggle('kk-arac-kip', KK.acik && !!KK.aracKip);   /* YAN ARAÇLAR: kalemsiz şerit */
+        var akYeni = KK.acik && !!KK.aracKip;
+        if (akYeni !== p.classList.contains('kk-arac-kip')) {          /* POPUP TASARIMI (16.12.2026): kip değişirken düğmeler kayıp renk değiştirmesin (geçiş izi kalmasın) */
+          p.classList.add('kk-kip-gecis');
+          clearTimeout(KK.kipGecisZ); KK.kipGecisZ = setTimeout(function () { p.classList.remove('kk-kip-gecis'); }, 60);
+        }
+        p.classList.toggle('kk-arac-kip', akYeni);   /* YAN ARAÇLAR: kalemsiz şerit */
         p.classList.toggle('kk-klavye-kip', KK.acik && !!KK.klavyeKip);   /* KLAVYE KİPİ: şerit yok */
         var gizliydi = p.hidden;
         p.hidden = !KK.acik;
@@ -3476,7 +3506,7 @@
       if (/^r\d$/.test(k)) kkRenkSec(+k.charAt(1));                  /* KALEM POPUP: renk o anki araca */
       else if (k === 'tk' || (k === 'fos' && serttte)) {           /* KALEM POPUP: ikinci basış boyut */
         var tur = k === 'tk' ? 'k' : 'f';
-        if (KK.arac === tur && !KK.kucuk) kkBoyMenu(!KK.boyAcik, b); else { kkBoyMenu(false); kkAracSec(tur); }
+        if (KK.arac === tur && !KK.kucuk && b.classList.contains('secili')) kkBoyMenu(!KK.boyAcik, b); else { kkBoyMenu(false); kkAracSec(tur); }   /* POPUP TASARIMI (16.12.2026): boyut yalnız görünürde seçili kaleme ikinci basışta */
       }
       else if (k === 'daha') kkDahaMenu(!KK.dahaAcik);
       else if (k === 'fos') kkAracSec('f');
@@ -3546,6 +3576,9 @@
       }
       x = Math.max(sr.left + 6, Math.min(sr.right - en - 6, x));
       y = Math.max(sr.top + 6, Math.min(sr.bottom - boy - 6, y));
+      m.style.setProperty('--kk-okx', Math.round(Math.max(14, Math.min(en - 14, br.left + br.width / 2 - x))) + 'px');   /* POPUP TASARIMI: menünün ucu düğmeyi gösterir */
+      m.classList.toggle('kk-m-ust', !p.classList.contains('kk-dikey') && y < pr.top);
+      m.classList.toggle('kk-m-yan', p.classList.contains('kk-dikey'));
       m.style.left = Math.round(x - pr.left - p.clientLeft) + 'px';
       m.style.top = Math.round(y - pr.top - p.clientTop) + 'px';
     }
@@ -3737,6 +3770,7 @@
       if (KK.acik) return;
       KK.acik = true;
       if (KK.arac === 'g' || KK.arac === 'lz') KK.arac = KK.sonArac;                   /* kalem açılınca yazar (imleçte kalmasın) */
+      if (KK.arac !== 'k' && KK.arac !== 'f') KK.arac = KK.sonArac === 'f' ? 'f' : 'k';   /* POPUP TASARIMI (16.12.2026): kalem popup'ında yalnız kalemler, silgi, geri / ileri */
       KK.kucuk = false;                                            /* KÜÇÜLÜNCE İMLEÇ: kalem büyük şeritle açılır */
       KK.yer = null;
       kkKur();

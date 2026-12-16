@@ -2335,7 +2335,7 @@ html.ds-ders .ds-ebd > .ds-yon.zgizli { display: none; }
 .ds-bar .ds-kv.acik, .ds-bar .ds-ar.acik { background: #1E5BD8; color: #fff; }
 html.kk-acik .ds-bar .ds-kl:not(.acik) { background: none; color: inherit; }
 html.kk-acik .ds-bar .ds-kl.acik { background: #1E5BD8; color: #fff; }
-.kk-serit.kk-arac-kip > .kk-turler, .kk-serit.kk-arac-kip > .kk-renkler, .kk-serit.kk-arac-kip > .kk-dahag { display: none !important; }
+.kk-serit.kk-arac-kip > .kk-dahag { display: none !important; }   /* ARAÇLARDA KALEM VE RENKLER (16.12.2026, öğretmen: «araçlara tıklayınca kalem ve renkler de çıksın») */
 .kk-serit.kk-arac-kip:not(.kk-kucuk) [data-kk="gez"] { display: inline-flex !important; }
 .kk-serit.kk-arac-kip:not(.kk-kucuk):not(.kk-dikey) > .kk-cevapla { margin-left: 3px; padding-left: 6px; border-left: 1px solid #E3E8F0; }
 /* CEVAPLARA BAK (16.12.2026) — basit sayfada etkinlik açıkken «Cevaplar» */
@@ -2397,3 +2397,94 @@ svg.ik-arac .ia1, svg.ik-arac .ia2, svg.ik-arac .ia3, svg.ik-arac .ia4 { stroke-
 svg.ik-arac .ia2 { animation-delay: .35s; } svg.ik-arac .ia3 { animation-delay: .7s; } svg.ik-arac .ia4 { animation-delay: 1.05s; }
 @keyframes ikAracCiz { 0% { stroke-dashoffset: 1; } 10% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 0; } }
 @media (prefers-reduced-motion: reduce) { svg.ik-arac * { animation: none !important; } }
+
+/* ============================================================================
+   POPUP TASARIMI (16.12.2026) — öğretmen: «kalem veya fosforlu kaleme basınca arkadaki kalemler görünmesi çizgi falan kalıyor
+   çok çirkin oluyor, kalem popup kısmında klavye vs olmasın sadece silgi geri ileri tuşları olsun, her popup için özgün bi tasarım yap»
+   KALEM popup'ı: tek satır, «kalem kutusu» (krem zemin); kalem, fosforlu, 5 renk, ⋯, silgi, geri, ileri.
+   ARAÇLAR popup'ı: koyu «araç tablası», iki satır. Küçük menüler (boyut, silgi, ⋯, rakam) bulunduğu popup'ın renginde,
+   ucu basılan düğmeyi gösterir; boyut yalnız görünürde seçili kaleme ikinci basışta açılır.
+   ========================================================================== */
+/* ortak: kalem düğmelerindeki ek çizgi ve köşe üçgeni yok (fosforlu simgenin kendi sarı izi var) */
+.kk-s.kk-tur.kk-fos-t::before, .kk-s.kk-tur.secili::after { display: none !important; }
+.kk-s.kk-tur.kk-fos-t { color: #7A5B00; }
+
+/* ---- KALEM popup'ı ---- */
+.kk-serit:not(.kk-arac-kip) > .kk-cevapla, .kk-serit:not(.kk-arac-kip) .kk-lazer,
+.kk-serit:not(.kk-arac-kip) > .kk-gezg { display: none !important; }
+.kk-serit:not(.kk-arac-kip):not(.kk-kucuk) {
+  background: linear-gradient(180deg, #FFFDF8 0%, #FFF5E2 100%); color: #4A3B22;
+  border: 1px solid #EED9AE; box-shadow: 0 10px 26px rgba(92, 64, 14, .20), 0 2px 5px rgba(92, 64, 14, .10), inset 0 1px 0 #fff;
+}
+.kk-serit:not(.kk-arac-kip):not(.kk-kucuk):not(.kk-dikey) { flex-wrap: nowrap; border-radius: 999px; padding: 6px 10px 6px 6px; max-width: calc(100vw - 12px) !important; gap: 5px; }
+.kk-serit:not(.kk-arac-kip):not(.kk-kucuk):not(.kk-dikey)::before { display: none; }
+.kk-serit:not(.kk-arac-kip):not(.kk-kucuk):not(.kk-dikey) > .kk-isler { order: 1; margin-left: 2px; padding-left: 7px; border-left: 1px solid #EBD5A8; }
+.kk-serit:not(.kk-arac-kip) .kk-sg.kk-turler { border-right-color: #EBD5A8; gap: 4px; }
+.kk-serit:not(.kk-arac-kip):not(.kk-kucuk) .kk-s:not(.kk-r):hover { background: #FBEBC9; }
+.kk-serit:not(.kk-arac-kip) .kk-s.kk-tur { width: 40px; height: 40px; border-radius: 13px; background: #fff; box-shadow: inset 0 0 0 1px #EEDDB9; }
+.kk-serit:not(.kk-arac-kip) .kk-s.kk-tur.secili, .kk-serit:not(.kk-arac-kip) .kk-s.kk-tur.secili:hover {
+  background: #fff; box-shadow: inset 0 0 0 2.5px var(--kk-sec, #1E5BD8), 0 3px 8px rgba(92, 64, 14, .18); transform: translateY(-1px); }
+.kk-serit:not(.kk-arac-kip) .kk-s.kk-tur.kk-fos-t.secili { box-shadow: inset 0 0 0 2.5px #E0B400, 0 3px 8px rgba(92, 64, 14, .18); }
+.kk-serit:not(.kk-arac-kip) .kk-s.kk-a.secili, .kk-serit:not(.kk-arac-kip) .kk-s.kk-a.secili:hover { background: #8A5A12; color: #fff; }
+.kk-serit:not(.kk-arac-kip) .kk-s.kk-kapa, .kk-serit:not(.kk-arac-kip) .kk-s.kk-tut { color: #B49A6A; }
+.kk-serit:not(.kk-arac-kip) .kk-s.kk-r.secili { box-shadow: inset 0 0 0 2.5px var(--kk), inset 0 0 0 5px #FFF8EA, 0 2px 5px rgba(92, 64, 14, .3); }
+
+/* ---- ARAÇLAR popup'ı ---- */
+.kk-serit.kk-arac-kip:not(.kk-kucuk) {
+  background: linear-gradient(180deg, #243247 0%, #172233 100%); color: #E2E8F0;
+  border: 1px solid #334155; box-shadow: 0 12px 30px rgba(2, 8, 23, .38), 0 2px 6px rgba(2, 8, 23, .22), inset 0 1px 0 rgba(255, 255, 255, .06);
+}
+.kk-serit.kk-arac-kip:not(.kk-kucuk):not(.kk-dikey) { border-radius: 20px; }
+.kk-serit.kk-arac-kip .kk-s { color: #E2E8F0; }
+.kk-serit.kk-arac-kip .kk-s:not(.kk-r):hover { background: rgba(255, 255, 255, .09); }
+.kk-serit.kk-arac-kip .kk-s.kk-tut, .kk-serit.kk-arac-kip .kk-s.kk-kapa { color: #7C8BA1; }
+.kk-serit.kk-arac-kip .kk-sg, .kk-serit.kk-arac-kip .kk-sg.kk-isler, .kk-serit.kk-arac-kip .kk-sg.kk-cevapla { border-color: rgba(255, 255, 255, .12) !important; }
+.kk-serit.kk-arac-kip .kk-s.kk-tur { color: #93C5FD; }
+.kk-serit.kk-arac-kip .kk-s.kk-tur.kk-fos-t { color: #FDE68A; }
+.kk-serit.kk-arac-kip .kk-s.kk-ce[data-kk="ct"] { color: #4ADE80; }
+.kk-serit.kk-arac-kip .kk-s.kk-ce[data-kk="cx"] { color: #F87171; }
+.kk-serit.kk-arac-kip .kk-s.secili:not(.kk-r), .kk-serit.kk-arac-kip .kk-s.secili:not(.kk-r):hover,
+.kk-serit.kk-arac-kip .kk-s.kk-ce.secili { background: #2DD4BF; color: #0B1F2A; box-shadow: 0 0 0 3px rgba(45, 212, 191, .22); }
+.kk-serit.kk-arac-kip .kk-s.kk-r { box-shadow: 0 0 0 1.5px rgba(255, 255, 255, .18); }
+.kk-serit.kk-arac-kip .kk-s.kk-r.secili { box-shadow: inset 0 0 0 2.5px var(--kk), inset 0 0 0 5px #172233, 0 0 0 2px #E2E8F0; }
+.kk-serit.kk-arac-kip .kk-s.kk-pasif { opacity: .35; }
+
+/* ---- küçük menüler: bulunduğu popup'ın renginde, ucu düğmeyi gösterir ---- */
+.kk-serit .kk-silmenu, .kk-serit .kk-ce-sayilar { overflow: visible; }
+.kk-serit .kk-silmenu::before, .kk-serit .kk-ce-sayilar::before { content: ''; position: absolute; left: calc(var(--kk-okx, 50%) - 7px); top: -7px; width: 12px; height: 12px;
+  transform: rotate(45deg); background: inherit; border: inherit; border-right: 0; border-bottom: 0; border-radius: 3px 0 0 0; }
+.kk-serit .kk-silmenu.kk-m-ust::before { top: auto; bottom: -7px; transform: rotate(225deg); }
+.kk-serit .kk-silmenu.kk-m-yan::before, .kk-serit.kk-dikey .kk-ce-sayilar::before { display: none; }
+.kk-serit:not(.kk-arac-kip) .kk-silmenu, .kk-serit:not(.kk-arac-kip) .kk-ce-sayilar { background: #FFFBF2; border-color: #EED9AE; box-shadow: 0 14px 32px rgba(92, 64, 14, .24); }
+.kk-serit:not(.kk-arac-kip) .kk-sm:hover { background: #FBEBC9; }
+.kk-serit:not(.kk-arac-kip) .kk-boymenu .kk-ay-d { background: #fff; box-shadow: inset 0 0 0 1px #EEDDB9; }
+.kk-serit:not(.kk-arac-kip) .kk-boymenu .kk-ay-d.secili { background: #fff; box-shadow: inset 0 0 0 2.5px var(--kk-sec, #1E5BD8); }
+.kk-serit:not(.kk-arac-kip) .kk-boymenu.kk-boy-f .kk-ay-d.secili { box-shadow: inset 0 0 0 2.5px #E0B400; }
+.kk-serit.kk-arac-kip .kk-silmenu, .kk-serit.kk-arac-kip .kk-ce-sayilar { background: #1E2A3C; color: #E2E8F0; border-color: #334155; box-shadow: 0 14px 34px rgba(2, 8, 23, .45); }
+.kk-serit.kk-arac-kip .kk-sm:hover { background: rgba(255, 255, 255, .08); }
+.kk-serit.kk-arac-kip .kk-sm small, .kk-serit.kk-arac-kip .kk-dahamenu .kk-sm.kk-takip small { color: #94A3B8; }
+.kk-serit.kk-arac-kip .kk-sm[aria-checked="true"] { background: rgba(45, 212, 191, .16); color: #5EEAD4; }
+.kk-serit.kk-arac-kip .kk-boymenu .kk-ay-d { background: rgba(255, 255, 255, .06); }
+.kk-serit.kk-arac-kip .kk-boymenu .kk-ay-d span { color: #CBD5E1; }
+.kk-serit.kk-arac-kip .kk-boymenu .kk-ay-d.secili { background: rgba(45, 212, 191, .16); box-shadow: inset 0 0 0 2px #2DD4BF; }
+.kk-serit.kk-arac-kip .kk-ce-sb { background: rgba(255, 255, 255, .08); color: #F1F5F9; }
+.kk-serit.kk-arac-kip .kk-ce-sb[aria-checked="true"] { background: #2DD4BF; color: #0B1F2A; }
+@media (pointer: coarse) and (min-width: 1100px) {
+  .kk-serit:not(.kk-arac-kip) .kk-s.kk-tur { width: 48px; height: 48px; border-radius: 15px; }
+}
+@media (max-width: 640px) {
+  .kk-serit:not(.kk-arac-kip):not(.kk-kucuk):not(.kk-dikey) { padding: 4px 6px 4px 3px; gap: 2px; max-width: calc(100vw - 12px); }
+  .kk-serit:not(.kk-arac-kip) .kk-s.kk-tur { width: 33px; height: 33px; border-radius: 11px; }
+}
+/* POPUP TASARIMI: ‹ küçült düğmesi ve işaretçi popup'ın renginde (kitapyan.css'teki !important'ların üstüne) */
+.kk-serit:not(.kk-arac-kip):not(.kk-kucuk) .kk-s.kk-kapa { background: #F7E9CB !important; color: #7A5B22 !important; }
+.kk-serit:not(.kk-arac-kip):not(.kk-kucuk) .kk-s.kk-kapa:hover { background: #F1DDB2 !important; }
+.kk-serit.kk-arac-kip:not(.kk-kucuk) .kk-s.kk-kapa { background: rgba(255, 255, 255, .10) !important; color: #E2E8F0 !important; }
+.kk-serit.kk-arac-kip:not(.kk-kucuk) .kk-s.kk-kapa:hover { background: rgba(255, 255, 255, .18) !important; }
+.kk-serit.kk-arac-kip .kk-s.kk-lazer.secili { background: #F87171 !important; color: #fff !important; }
+.kk-serit.kk-arac-kip .kk-s.kk-lazer.secili svg circle { fill: #fff; stroke: #fff; }
+.kk-serit.kk-arac-kip .kk-s.kk-r { box-shadow: 0 0 0 1.5px rgba(255, 255, 255, .38); }
+.kk-serit.kk-kip-gecis, .kk-serit.kk-kip-gecis * { transition: none !important; }
+/* KLAVYE YÜZER (16.12.2026): yazılan yerin üstünden yumuşakça kayar (sürüklerken kaymaz) */
+.kz-klavye { transition: left .28s cubic-bezier(.2, .8, .2, 1), top .28s cubic-bezier(.2, .8, .2, 1); }
+.kz-klavye.kz-suruk { transition: none; }
