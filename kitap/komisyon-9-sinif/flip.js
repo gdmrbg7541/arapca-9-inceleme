@@ -263,6 +263,7 @@
     var self = this;
     this.animasyonda = true;
     y.classList.remove('suruklenen', 'yari');
+    y.classList.add('donuyor');   /* GÖRÜNMEYEN YÜZ (16.12.2026): dönerken iki yüz de görünür; bitince arkadaki yüz CSS'le gizlenir (kitapzoom.css) */
     y.style.transform = '';
     // reflow -> geçişin tetiklenmesi
     void y.offsetWidth;
@@ -273,6 +274,7 @@
       // buraya gelirse çevirme erken bitmiş sayılmasın
       if (ev && (ev.target !== y || ev.propertyName !== 'transform')) return;
       if (bitti) return; bitti = true;
+      y.classList.remove('donuyor');
       y.removeEventListener('transitionend', son);
       self.animasyonda = false;
       self._zSirala(-1);

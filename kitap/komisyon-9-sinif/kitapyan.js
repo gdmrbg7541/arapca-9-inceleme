@@ -1885,6 +1885,15 @@
     }
     return g;
   }
+  /* SAYFAYA GİT ÇUBUKTA (16.12.2026) — öğretmen: «sayfaya gitme kısmı ilerleme çubuğunda olsun sol açılır menü değil» */
+  var gitYer = null;
+  function gitYerles(g) {
+    var gt = document.querySelector('.git'), a = A; if (!gt || !a) return;
+    if (g) { if (gt.parentNode !== a) { gitYer = { anne: gt.parentNode, komsu: gt.nextSibling }; a.appendChild(gt); } }
+    else if (gt.parentNode === a && gitYer && gitYer.anne && gitYer.anne.isConnected) {
+      if (gitYer.komsu && gitYer.komsu.parentNode === gitYer.anne) gitYer.anne.insertBefore(gt, gitYer.komsu); else gitYer.anne.appendChild(gt);
+    }
+  }
   function genis() { return H.classList.contains('yanli') && !H.classList.contains('mobil'); }
   function yerles() {
     bek = 0;
@@ -1917,6 +1926,7 @@
     else if (!H.classList.contains('kk-ay-ust') && H.classList.contains('yan-gecici') && !ustte && !kz) sonra(300);
     if (!g && H.classList.contains('yan-gecici')) { H.classList.remove('yan-gecici'); H.classList.add('dar'); }
     var av = altYerles(g), v = g && L.length > 0, degisti = false;
+    gitYerles(av);
     if (av) cizgiKur();
     if (H.classList.contains('ua-alt-var') !== av) { H.classList.toggle('ua-alt-var', av); degisti = true; }
     if (H.classList.contains('ua-var') !== v) { H.classList.toggle('ua-var', v); degisti = true; }
@@ -2014,13 +2024,25 @@
       window.addEventListener('resize', function () { setTimeout(cizgiCiz, 60); });
       try { new MutationObserver(function () { setTimeout(cizgiCiz, 0); }).observe(H, { attributes: true, attributeFilter: ['data-ip'] }); } catch (e) { }
       inp.addEventListener('input', bolgeIsaretle);
+      /* ÇUBUK BÜYÜR (16.12.2026) — öğretmen: «ilerleme menüsünde ilerleyince biraz büyüsün»: tutunca / sürükleyince büyür, bırakınca küçülür */
+      (function () {
+        var al = inp.closest('.ua-alt'), tut = false, zb = 0;
+        function buyu(a) { clearTimeout(zb); if (a) al.classList.add('ua-buyuk'); else zb = setTimeout(function () { al.classList.remove('ua-buyuk'); }, 500); }
+        inp.addEventListener('pointerdown', function () { tut = true; buyu(true); });
+        ['pointerup', 'pointercancel'].forEach(function (t) { window.addEventListener(t, function () { if (tut) { tut = false; buyu(false); } }, true); });
+        inp.addEventListener('input', function () { if (!tut) { buyu(true); buyu(false); } });
+      })();
       try { new MutationObserver(bolgeIsaretle).observe(document.getElementById('sayfaEt'), { childList: true, characterData: true, subtree: true }); } catch (e) { }
       setTimeout(cizgiCiz, 0); setTimeout(cizgiCiz, 600);     /* yalnız kurulunca; sonra boyut / ip değişince */
     }
   }
   function bolgeIsaretle() {
     if (!CZ) return; var v = +CZ.inp.value - CZ.F;
-    [].forEach.call(CZ.b.children, function (e) { e.classList.toggle('acik', v >= +e.dataset.bas && v <= +e.dataset.son); });
+    var r = '';
+    [].forEach.call(CZ.b.children, function (e) { var a = v >= +e.dataset.bas && v <= +e.dataset.son; e.classList.toggle('acik', a); if (a) r = e.style.getPropertyValue('--r'); });
+    /* ÇUBUK ÜNİTE RENGİNDE (16.12.2026) — öğretmen: «2. üniteye geçildiğinde renk turuncuysa ilerleme çubuğu turuncuya dönüşsün» */
+    var al = CZ.iz.closest('.ua-alt') || CZ.iz;
+    if (r) al.style.setProperty('--ua-r', r); else al.style.removeProperty('--ua-r');
   }
   function cizgiCiz() {
     if (!CZ || !CZ.iz.isConnected || !CZ.iz.clientWidth) return;
@@ -2055,7 +2077,7 @@
       if (k && /Ünite Sonu Değerlendirme/i.test(k.ad || '') && k.s >= 1) isaret(k.s + F, IK_DEG, k.ad + ' (s. ' + k.s + ')', function () { git(k.s + F); });
     });
     (V.uniteler || []).forEach(function (u) {
-      if (u && !u.no && /s[öo]zl[üu]k/i.test(u.ad || '') && u.bas >= 1) isaret(u.bas + F, IK_SOZ, 'Sözlük (s. ' + u.bas + ')', function () { git(u.bas + F); });
+      if (false && u && !u.no && /s[öo]zl[üu]k/i.test(u.ad || '') && u.bas >= 1) isaret(u.bas + F, IK_SOZ,   /* SÖZLÜK İŞARETİ YOK (16.12.2026, öğretmen: «ilerleme çubuğunda aşağıdaki sözlük ikonu olmasın») */ 'Sözlük (s. ' + u.bas + ')', function () { git(u.bas + F); });
     });
     var ip = +H.getAttribute('data-ip');
     if (ip >= 1) isaret(ip, IK_IP, 'İpli sayfa (kaldığım yer)', function () { var t = document.getElementById('tIpGit'); if (t) t.click(); else git(ip); });

@@ -618,6 +618,13 @@ button.kk-ay-sat:hover { background: #F1F5F9; }
 .sahne.duz .yuz.arka { transform: none; }
 .sahne.duz .yaprak.cevrildi > .yuz.on,
 .sahne.duz .yaprak:not(.cevrildi) > .yuz.arka { visibility: hidden; }
+/* GÖRÜNMEYEN YÜZ (16.12.2026) — Padlet 9/1: «sy 76 yerine sy 75'in tersten görünüşü».
+   Bazı tahta/tarayıcılarda (GPU, sürüm) çevrilmiş yaprağın ön yüzü
+   backface-visibility'ye uymayıp aynalı boyanıyor: 76 yerine 75 ters görünür,
+   tıklamalar ise 76'ya gider. Çevirme bitince arkada kalan yüz açıkça gizlenir;
+   dönerken (.donuyor, flip.js) ve sürüklerken iki yüz de görünür kalır. */
+.yaprak.cevrildi:not(.donuyor):not(.suruklenen) > .yuz.on,
+.yaprak:not(.cevrildi):not(.donuyor):not(.suruklenen) > .yuz.arka { visibility: hidden; }
 /* düze geçerken ve düzden çıkarken yapraklar kaymasın, dönmesin */
 .kitap.duz-gecis .yaprak { transition: none !important; }
 
@@ -2299,3 +2306,94 @@ html.ds-ders .ds-ebd > .ds-yon.zgizli { display: none; }
 .ds-vek .cv-blok-yer.ds-ciz { animation: dsBlokYer .5s ease-out .15s both; }
 @keyframes dsBlokYer { from { opacity: 0; } to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .ds-vek .cv-blok.ds-ciz, .ds-vek .cv-blok.ds-ciz > i, .ds-vek .cv-blok-yer.ds-ciz { animation: none; } }
+
+/* ============================================================================
+   PARÇALI YAKINLAŞMA (16.12.2026) — kitapzoom.js dsParcaCiz: uzun (tam sayfa)
+   etkinlikte «▲ 1 / 3 ▼»; aşağısı varken ▼ nabız gibi atar.
+   ========================================================================== */
+.ds-parca {
+  position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); z-index: 63;   /* en altta; parça bunun üstüne sığar (dsYakinlasHemen PRA) */
+  display: flex; align-items: center; gap: 4px; padding: 5px 6px; border-radius: 999px;
+  background: rgba(17, 27, 48, .92); color: #fff; box-shadow: 0 10px 30px rgba(10, 20, 40, .35);
+  font: 700 14px/1 'Poppins', system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  -webkit-user-select: none; user-select: none; touch-action: manipulation;
+}
+.ds-parca[hidden] { display: none; }
+.ds-parca button {
+  width: 44px; height: 40px; border: 0; border-radius: 999px; cursor: pointer;
+  background: rgba(255, 255, 255, .12); color: #fff; font: inherit; font-size: 16px;
+}
+.ds-parca button:disabled { opacity: .3; cursor: default; }
+.ds-parca .ds-pr-n { min-width: 46px; text-align: center; font-variant-numeric: tabular-nums; }
+.ds-parca.ds-pr-devam .ds-pr-a { background: #F2B705; color: #1B2333; animation: dsPrNabiz 1.6s ease-in-out infinite; }
+@keyframes dsPrNabiz { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(3px); } }
+@media (prefers-reduced-motion: reduce) { .ds-parca.ds-pr-devam .ds-pr-a { animation: none; } }
+
+/* YAN ARAÇLAR (16.12.2026) — ders / basit çubuğunda ✕'in yanında Klavye ve Araçlar; kalem şeridinin «araç kipi» */
+.ds-bar .ds-kv, .ds-bar .ds-ar { width: 34px; height: 34px; padding: 0; display: flex; align-items: center; justify-content: center; }
+.ds-bar .ds-kv svg, .ds-bar .ds-ar svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.ds-bar .ds-kv.acik, .ds-bar .ds-ar.acik { background: #1E5BD8; color: #fff; }
+html.kk-acik .ds-bar .ds-kl:not(.acik) { background: none; color: inherit; }
+html.kk-acik .ds-bar .ds-kl.acik { background: #1E5BD8; color: #fff; }
+.kk-serit.kk-arac-kip > .kk-turler, .kk-serit.kk-arac-kip > .kk-renkler, .kk-serit.kk-arac-kip > .kk-dahag { display: none !important; }
+.kk-serit.kk-arac-kip:not(.kk-kucuk) [data-kk="gez"] { display: inline-flex !important; }
+.kk-serit.kk-arac-kip:not(.kk-kucuk):not(.kk-dikey) > .kk-cevapla { margin-left: 3px; padding-left: 6px; border-left: 1px solid #E3E8F0; }
+/* CEVAPLARA BAK (16.12.2026) — basit sayfada etkinlik açıkken «Cevaplar» */
+.ds-bar .ds-cv { height: 34px; width: auto; padding: 0 11px 0 8px; gap: 6px; display: flex; align-items: center; border-radius: 10px;
+  background: #13897C; color: #fff; font: 700 13px/1 system-ui, sans-serif; white-space: nowrap; }
+.ds-bar .ds-cv[hidden] { display: none; }
+.ds-bar .ds-cv:hover { background: #0F6F64; }
+.ds-bar .ds-cv svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.ds-bar .ds-cv.acik { background: #F2B705; color: #1F2430; }
+/* KLAVYE KİPİ (16.12.2026): Klavye'den açılınca kalem şeridi görünmez; «yazmak istediğiniz yere dokunun» yönlendirmesi */
+.kk-serit.kk-klavye-kip { display: none !important; }
+.kk-kl-ipucu { position: fixed; left: 50%; bottom: 76px; transform: translateX(-50%); z-index: 2147482000; display: flex; align-items: center; gap: 10px;
+  padding: 10px 10px 10px 16px; border-radius: 14px; background: #1F2430; color: #fff; font: 600 15px/1.2 system-ui, sans-serif;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, .3); animation: kkKliGir .2s ease-out; }
+.kk-kl-ipucu[hidden] { display: none; }
+.kk-kl-ipucu svg { width: 22px; height: 22px; fill: none; stroke: #F2B705; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.kk-kl-ipucu button { width: 30px; height: 30px; border: 0; border-radius: 9px; background: #D32F2F; color: #fff; font-size: 14px; cursor: pointer; flex: none; }
+.kk-kl-ipucu button:hover { background: #B71C1C; }
+@keyframes kkKliGir { from { opacity: 0; transform: translate(-50%, 8px); } to { opacity: 1; transform: translate(-50%, 0); } }
+/* RAKAM BLOĞU (16.12.2026): yüzen klavyenin sağında Arapça (+ Türkçe) rakamlar; «Sayfaya git»te yalnız rakamlar */
+.kz-klavye { width: min(820px, calc(100vw - 8px)); }
+.kz-klavye.kz-np-iki { width: min(960px, calc(100vw - 8px)); }
+.kz-kl-govde { display: flex; gap: 10px; align-items: stretch; }
+.kz-kl-sol { flex: 1 1 auto; min-width: 0; }
+.kz-kl-sag { flex: none; display: flex; gap: 8px; padding-left: 10px; border-left: 1px solid #E2E8F0; }
+.kz-np { width: 150px; display: flex; flex-direction: column; }
+.kz-np .kz-kl-sira, .kz-klavye:not(.kz-tr) .kz-np .kz-kl-sira { direction: ltr !important; }
+.kz-np .kz-kl-sira { flex: 1 1 0; }
+.kz-kl-t.kz-np-t { height: auto; min-height: 40px; background: #EEF6F4; color: #0F5132; }
+.kz-np-tr .kz-kl-t.kz-np-t { background: #F1F5F9; color: #1F2430; font: 600 21px/1 'Segoe UI', Roboto, Helvetica, sans-serif !important; }
+.kz-kl-ra { -webkit-appearance: none; appearance: none; height: 24px; padding: 0 9px; border: 0; border-radius: 8px; background: #E0F2EF; color: #0F5132;
+  cursor: pointer; font: 700 12px/1 'Segoe UI', Roboto, Helvetica, sans-serif; white-space: nowrap; }
+.kz-kl-ra:hover { background: #C8EAE4; }
+.kz-klavye.kz-sayi, .kz-klavye.kz-sayi.kz-np-iki { width: auto; }
+.kz-klavye.kz-sayi .kz-kl-sag { padding-left: 0; border-left: 0; }
+.kz-klavye.kz-sayi .kz-np { width: 168px; }
+.kz-klavye.kz-sayi .kz-kl-t.kz-np-t { min-height: 52px; }
+.kz-np-alt .kz-kl-t { height: 48px; }
+@media (max-width: 760px) { .kz-np { width: 110px; } }
+/* ÇUBUK BÜYÜR (16.12.2026) — öğretmen: «ilerleme menüsünde ilerleyince biraz büyüsün»: sürüklerken / üzerindeyken sayfa çizgisi kalınlaşır */
+.ua-alt .ua-iz > input[type=range] { transition: height .15s ease, transform .15s ease; }
+html.yanli:not(.mobil) .ua-alt.ua-buyuk .ua-iz > input[type=range] { height: 22px !important; }
+html.yanli:not(.mobil) .ua-alt.ua-buyuk .ua-iz > input[type=range]::-webkit-slider-thumb { width: 42px !important; height: 42px !important; }
+html.yanli:not(.mobil) .ua-alt.ua-buyuk .ua-iz > input[type=range]::-moz-range-thumb { width: 40px !important; height: 40px !important; }
+html.yanli:not(.mobil) .ua-alt.ua-buyuk #sayfaEt { font-size: 18px; transition: font-size .15s; }
+/* RAKAM BLOĞU DÜZENİ (16.12.2026): tek blok en sağda, satırda 3 tuş; tuşta büyük rakam (yazılan) + küçük öbürü */
+.kz-klavye, .kz-klavye.kz-np-iki { width: min(860px, calc(100vw - 8px)); }
+.kz-np { width: 180px; }
+.kz-kl-t.kz-np-t { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; line-height: 1; background: #EEF6F4; color: #0F5132; }
+.kz-kl-t.kz-np-t b { font-weight: 400; font-size: 24px; line-height: 1; }
+.kz-kl-t.kz-np-t small { font: 600 11px/1 'Segoe UI', Roboto, Helvetica, sans-serif; opacity: .6; }
+.kz-np .kz-kl-t.kz-ozel { flex: 1 1 0; }
+.kz-klavye.kz-sayi .kz-np { width: 230px; }
+.kz-klavye.kz-sayi .kz-kl-t { min-height: 56px; }
+.kz-klavye.kz-sayi .kz-kl-t.kz-np-t b { font-size: 28px; }
+@media (max-width: 760px) { .kz-np { width: 140px; } }
+/* ARAÇLAR SİMGESİ (16.12.2026): ✓ ✗ ok ve daire sırayla çizilir */
+svg.ik-arac .ia1, svg.ik-arac .ia2, svg.ik-arac .ia3, svg.ik-arac .ia4 { stroke-dasharray: 1; stroke-dashoffset: 0; animation: ikAracCiz 6s ease-in-out infinite; }
+svg.ik-arac .ia2 { animation-delay: .35s; } svg.ik-arac .ia3 { animation-delay: .7s; } svg.ik-arac .ia4 { animation-delay: 1.05s; }
+@keyframes ikAracCiz { 0% { stroke-dashoffset: 1; } 10% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { svg.ik-arac * { animation: none !important; } }

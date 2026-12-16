@@ -1414,3 +1414,47 @@ html.ua-mod-vurgu-var.dar .ust, html.ua-mod-vurgu-var .ust { overflow: visible; 
 .ua-ba-sat[aria-checked="true"] .ua-ba-sw { background: #13897C; }
 .ua-ba-sat[aria-checked="true"] .ua-ba-sw::after { left: 19px; }
 .ua-ba-odaksiz .ua-ba-odak { opacity: .4; }
+
+/* ÇUBUK ÜNİTE RENGİNDE (16.12.2026): alttaki sayfa çizgisinin dolu kısmı ve tutamağı o anki ünitenin renginde */
+.ua-alt .kz-cubuk .ua-iz > input[type=range] { background: linear-gradient(270deg, var(--ua-r, #16A085) var(--dolu, 0%), #D5DBE3 var(--dolu, 0%)) !important; transition: background .25s; }
+.ua-alt .kz-cubuk .ua-iz > input[type=range]::-webkit-slider-thumb { border-color: var(--ua-r, #16A085) !important; }
+.ua-alt .kz-cubuk .ua-iz > input[type=range]::-moz-range-thumb { border-color: var(--ua-r, #16A085) !important; }
+
+/* GÖZ DÜĞMESİ YOK (16.12.2026) — öğretmen: «göz (düğmeler) svg sine gerek yok zaten karekodlardaki tuşlar şeffaflık yeterli» */
+#tIpucu { display: none !important; }
+/* MENÜ AÇIK / KAPALI AYNI HİZA (16.12.2026) — öğretmen: «açık ve kapalı kısmında yazı ve svg lerin dikey yerleri değişiyor, onlar
+   dikey olarak simetrik olsun»: kitap adı iki hâlde de 38 px; yakınlaştırma iki hâlde de alt alta iki satır (açıkken yazılı) */
+@media (min-width: 760px) and (min-height: 521px) {
+  html.yanli:not(.mobil) .ust .marka { height: 38px; min-height: 38px; max-height: 38px; box-sizing: border-box; padding-top: 0; padding-bottom: 0; align-content: center; }
+  html.yanli:not(.mobil) .yan-zoom { flex-direction: column; align-items: stretch; gap: 2px; background: none; padding: 0; position: relative; }
+  html.yanli:not(.mobil) .yan-zoom .tus { width: 100%; height: 32px; padding: 0 10px; justify-content: flex-start; }
+  html.yanli:not(.mobil) .yan-zoom .tus > span.yan-et { display: inline; }
+  html.yanli:not(.mobil) .yan-zoom .sayac { position: absolute; right: 8px; bottom: 8px; flex: none; pointer-events: none; opacity: .75; }
+  html.yanli.dar:not(.yan-gecici):not(.mobil) .yan-zoom .tus { width: 38px; padding: 0; justify-content: center; }
+  html.yanli.dar:not(.yan-gecici):not(.mobil) .yan-zoom .tus > span.yan-et { display: none; }
+}
+/* YAN ARAÇLAR: araç kipinde Kalem'in altındaki «ayarlar» oku yok */
+html.kk-arac-kip header.ust #tKalem .ua-kk-ok { display: none !important; }
+html.kk-arac-kip:not(.kk-ay-ust):not(.mobil) header.ust #tKalem { padding-bottom: 0 !important; }
+/* SAYFAYA GİT ÇUBUKTA (16.12.2026): «Sayfaya git» kutusu sol menüde değil, alttaki sayfa çubuğunun sonunda */
+html.yanli:not(.mobil) .ua-alt > .git { display: flex !important; align-items: center; gap: 6px; flex: none; margin-left: 12px; padding-left: 12px;
+  border-left: 1px solid rgba(31, 36, 48, .12); font-size: 12.5px; font-weight: 700; color: #5b6471; white-space: nowrap; }
+html.yanli:not(.mobil) .ua-alt > .git label { flex: none; }
+html.yanli:not(.mobil) .ua-alt > .git input { width: 64px; height: 36px; font-size: 17px; border-radius: 10px; }
+html.yanli:not(.mobil) .ua-alt > .git .git-tus { flex: none; }
+html.yanli:not(.mobil) .ua-alt > .git .git-tus { width: 36px; height: 36px; border-radius: 10px; }
+/* SOL MENÜ SİMGELERİ BÜYÜK (16.12.2026) — öğretmen: «sol menüdeki svg ler çok daha büyük olsun»: simgeler 28 px, düğmeler 46 px
+   (açık / kapalı hiza yine aynı: kitap adı 46, yakınlaştırma iki satır 40 + 40) */
+@media (min-width: 760px) and (min-height: 521px) {
+  html.yanli:not(.mobil) header.ust .araclar > .tus { height: 46px; }
+  html.yanli:not(.mobil) header.ust .araclar > .tus > svg, html.yanli:not(.mobil) header.ust .yan-zoom .tus > svg { width: 28px; height: 28px; }
+  html.yanli:not(.mobil) header.ust .araclar > .tus > span.yan-et, html.yanli:not(.mobil) header.ust .araclar > .tus > span { font-size: 14px; }
+  html.yanli.dar:not(.yan-gecici):not(.mobil) header.ust .araclar > .tus { width: 46px; }
+  html.yanli:not(.mobil) .yan-zoom .tus { height: 40px; }
+  html.yanli.dar:not(.yan-gecici):not(.mobil) .yan-zoom .tus { width: 46px; }
+  html.yanli:not(.mobil) .ust .marka { height: 46px; min-height: 46px; max-height: 46px; }
+  html.yanli.dar:not(.mobil) .ust .marka { width: 46px; }
+  html.yanli:not(.mobil) .yan-kapat { height: 42px; }
+  html.yanli:not(.mobil) .yan-kapat svg { width: 28px; height: 28px; }
+  html.yanli.dar:not(.yan-gecici):not(.mobil) .yan-kapat { width: 46px; }
+}
