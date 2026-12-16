@@ -5272,7 +5272,16 @@
       var ch = 0, sg = 0; for (var k = 1; k < P.length; k++) { var d = P[k][1] - P[k - 1][1]; if (Math.abs(d) < 0.08 * h) continue; var g = d > 0 ? 1 : -1; if (sg && g !== sg) ch++; sg = g; }
       return ch === 3 || ch === 4;
     }
+    /* CÜMLE KELİME KELİME (17.12.2026) — öğretmen: «tüm özlü sözler cümle olarak yazılsınlar, tabi sağdan sola kelimeler sırayla olmalı»:
+       çizgilerde «w» (kelime sırası) varsa her kelime kendi içinde düzenlenir (gövde → nokta ve hareke), sonra sıradaki kelime. */
     function izDuzen(Y, W, H) {
+      if (!(Y || []).some(function (s) { return s && s.w != null; })) return izDuzenKelime(Y, W, H);
+      var K = {}, R = [];
+      Y.forEach(function (s) { if (s) (K[+s.w || 0] = K[+s.w || 0] || []).push(s); });
+      Object.keys(K).map(Number).sort(function (a, b) { return a - b; }).forEach(function (k) { R = R.concat(izDuzenKelime(K[k], W, H)); });
+      return R;
+    }
+    function izDuzenKelime(Y, W, H) {
       var gov = [], M = [], cap = [];
       (Y || []).forEach(function (s, i) {
         if (!s) return;
