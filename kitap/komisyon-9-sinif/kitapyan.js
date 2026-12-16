@@ -1543,7 +1543,9 @@
     v.addEventListener('loadedmetadata', function () {
       uygula();
       if (S.devam) try { var M = JSON.parse(localStorage.getItem(YER) || '{}'), c = M[v.currentSrc]; if (c > 5 && c < v.duration - 5) v.currentTime = c; } catch (e) { }
-      if (S.oto) { var p = v.play(); if (p && p.catch) p.catch(function () { }); }
+      /* KAPALI PENCEREDE BAŞLAMA (16.12.2026, Padlet 6/2 s.175 «şarkı kendiliğinden çaldı»): video yüklenirken pencere kapatıldıysa
+         yükleme bitince görünmeden çalmaya başlıyordu */
+      if (S.oto && P.classList.contains('acik')) { var p = v.play(); if (p && p.catch) p.catch(function () { }); }
       durum(); goster();
     });
     v.addEventListener('emptied', function () { ay.hidden = true; durum(); });
