@@ -1935,8 +1935,8 @@
     function ckNpHtml() {
       var h = '<div class="kz-kl-sag"><div class="kz-np">';
       CK_NP.forEach(function (r) { h += '<div class="kz-kl-sira">' + r.map(ckNpTus).join('') + '</div>'; });
-      h += '<div class="kz-kl-sira">' + (CK.sayi ? ckTus('__sil', '⌫', 'kz-ozel', 'Sil') + ckNpTus(0) + ckTus('__yaz', 'Git ↵', 'kz-ozel kz-yaz', 'Bu sayfaya git')
-        : ckTus('__sil', '⌫', 'kz-ozel', 'Sil') + ckNpTus(0) + ckTus('.', '.', 'kz-np-t')) + '</div>';
+      h += '<div class="kz-kl-sira">' + (CK.sayi ? ckTus('__sil', '⌫', 'kz-ozel kz-sil', 'Sil') + ckNpTus(0) + ckTus('__yaz', 'Git ↵', 'kz-ozel kz-yaz', 'Bu sayfaya git')
+        : ckTus('-', '-', 'kz-np-t') + ckNpTus(0) + ckTus(':', ':', 'kz-np-t')) + '</div>';   /* TEK KIRMIZI SİL (16.12.2026): yazı klavyesinde ⌫ yalnız harflerde */
       return h + '</div></div>';
     }
     function ckHtml() {
@@ -1947,6 +1947,7 @@
       if (CK.sayi) return h + '<div class="kz-kl-govde">' + ckNpHtml() + '</div>';
       h += '<div class="kz-kl-govde"><div class="kz-kl-sol">';
       CK.dil = 'ar';                                                     /* YALNIZ ARAPÇA KLAVYE (16.12.2026): Türkçe harf yok */
+      CK.rakam = false;                                                  /* RAKAMLAR HEP VAR (16.12.2026): «rakamlara geçme tuşu olmasın, rakamlar hep var» */
       if (CK.rakam) CK_RK.filter(function (sr, i) { return i !== 1; }).forEach(function (sr) { h += '<div class="kz-kl-sira">' + sr.map(function (k) { return ckTus(k, kkEsc(k)); }).join('') + '</div>'; });
       else if (CK.dil === 'tr') {
         CK_TR.forEach(function (sr, i) {
@@ -1956,11 +1957,10 @@
         });
       } else {
         h += '<div class="kz-kl-sira kz-hr">' + CK_HAREKE.map(function (k) { return ckTus(k, k === 'ـ' ? 'ـ' : '◌' + k, 'kz-hr'); }).join('') + '</div>';
-        CK_AR.forEach(function (sr, i) { h += '<div class="kz-kl-sira">' + sr.map(function (k) { return ckTus(k, k); }).join('') + (i === 2 ? ckTus('__sil', '⌫', 'kz-ozel', 'Sil') : '') + '</div>'; });
+        CK_AR.forEach(function (sr, i) { h += '<div class="kz-kl-sira">' + sr.map(function (k) { return ckTus(k, k); }).join('') + (i === 2 ? ckTus('__sil', '⌫', 'kz-ozel kz-sil', 'Sil') : '') + '</div>'; });
       }
       var ar = CK.dil !== 'tr';
       return h + '<div class="kz-kl-sira">' +
-        ckTus('__rakam', CK.rakam ? (ar ? 'ا ب' : 'abc') : '١٢٣', 'kz-ozel', 'Rakamlar') +
         ckTus(ar ? '،' : ',', ar ? '،' : ',') + ckTus(' ', '', 'kz-bosluk', 'Boşluk') + ckTus(ar ? '؟' : '?', ar ? '؟' : '?') + ckTus('.', '.') +
         (CK.rakam ? ckTus('__sil', '⌫', 'kz-ozel', 'Sil') : '') +   /* KLAVYE TEK SİL (11.12.2026): harflerde ⌫ üçüncü sırada; rakamlarda altta */
         ckTus('__yaz', '✓ Yaz', 'kz-ozel kz-yaz', 'Sayfaya yaz') + '</div></div>' + ckNpHtml() + '</div>';

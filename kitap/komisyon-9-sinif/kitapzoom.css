@@ -2491,3 +2491,6 @@ svg.ik-arac .ia2 { animation-delay: .35s; } svg.ik-arac .ia3 { animation-delay: 
 /* KALEM OKU YOK (16.12.2026) — öğretmen: «kaleme basınca popup açılıyor ya sol menüde kalemin altında ok görünmesin artık popup ta var detay» */
 header.ust #tKalem .ua-kk-ok { display: none !important; }
 html.kk-acik:not(.kk-ay-ust):not(.mobil):not(.kk-ok-yok) header.ust #tKalem { padding-bottom: 0 !important; }
+/* TEK KIRMIZI SİL (16.12.2026) — öğretmen: «bi tane silme olsun ve kırmızı dolgulu olsun» */
+.kz-kl-t.kz-sil, .kz-kl-t.kz-ozel.kz-sil { background: #DC2626; color: #fff; font-size: 20px; }
+.kz-kl-t.kz-sil.basili, .kz-kl-t.kz-ozel.kz-sil.basili { background: #B91C1C; }
