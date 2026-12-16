@@ -2335,7 +2335,7 @@ html.ds-ders .ds-ebd > .ds-yon.zgizli { display: none; }
 .ds-bar .ds-kv.acik, .ds-bar .ds-ar.acik { background: #1E5BD8; color: #fff; }
 html.kk-acik .ds-bar .ds-kl:not(.acik) { background: none; color: inherit; }
 html.kk-acik .ds-bar .ds-kl.acik { background: #1E5BD8; color: #fff; }
-.kk-serit.kk-arac-kip > .kk-dahag { display: none !important; }   /* ARAÇLARDA KALEM VE RENKLER (16.12.2026, öğretmen: «araçlara tıklayınca kalem ve renkler de çıksın») */
+.kk-serit.kk-arac-kip > .kk-dahag, .kk-serit.kk-arac-kip > .kk-turler, .kk-serit.kk-arac-kip > .kk-renkler { display: none !important; }   /* ARAÇLARDA KALEM VE RENK YOK (16.12.2026, öğretmen: «araçlar kısmında kalemler ve renkler olmasın») */
 .kk-serit.kk-arac-kip:not(.kk-kucuk) [data-kk="gez"] { display: inline-flex !important; }
 .kk-serit.kk-arac-kip:not(.kk-kucuk):not(.kk-dikey) > .kk-cevapla { margin-left: 3px; padding-left: 6px; border-left: 1px solid #E3E8F0; }
 /* CEVAPLARA BAK (16.12.2026) — basit sayfada etkinlik açıkken «Cevaplar» */
@@ -2519,3 +2519,16 @@ html:not(.yanli) header.ust { visibility: hidden; animation: kzUstGec 0s linear 
 /* KÜÇÜK ŞERİTTE İMLEÇ (16.12.2026) — öğretmen: «kalem popup daraltınca fare ikonu iyi görünmüyor»: dolu, büyük, ortalı beyaz imleç */
 .kk-serit.kk-kucuk.kk-gezide .kk-kapa .kk-imlecik { width: 26px !important; height: 26px !important; fill: #fff; stroke: #0B5E52; stroke-width: 1.3; stroke-linejoin: round;
   transform: translate(1px, 1px); filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, .3)); }
+/* ARAÇLAR BÜYÜK (16.12.2026) — öğretmen: «ileri geri tuşu olsun ve svg ler çok daha büyük olsun»: tek akış, 50 px düğme, 30 px simge */
+.kk-serit.kk-arac-kip:not(.kk-kucuk):not(.kk-dikey) { max-width: calc(100vw - 12px) !important; flex-wrap: wrap; padding: 7px 10px 7px 7px; gap: 4px; }
+.kk-serit.kk-arac-kip:not(.kk-kucuk):not(.kk-dikey)::before { display: none; }
+.kk-serit.kk-arac-kip:not(.kk-kucuk):not(.kk-dikey) > * { order: 1 !important; }
+.kk-serit.kk-arac-kip:not(.kk-kucuk):not(.kk-dikey) > .kk-isler { margin-left: 3px; }
+.kk-serit.kk-arac-kip:not(.kk-kucuk) .kk-s:not(.kk-tut):not(.kk-kapa) { width: 50px; height: 50px; border-radius: 14px; }
+.kk-serit.kk-arac-kip:not(.kk-kucuk) .kk-s:not(.kk-tut):not(.kk-kapa) svg { width: 30px; height: 30px; }
+.kk-serit.kk-arac-kip:not(.kk-kucuk) .kk-s.kk-ce .kk-ce-n { font-size: 40px; margin-top: -8px; }
+.kk-serit.kk-arac-kip:not(.kk-kucuk) .kk-s.kk-kapa { height: 50px !important; }
+@media (max-width: 640px) {
+  .kk-serit.kk-arac-kip:not(.kk-kucuk) .kk-s:not(.kk-tut):not(.kk-kapa) { width: 40px; height: 40px; }
+  .kk-serit.kk-arac-kip:not(.kk-kucuk) .kk-s:not(.kk-tut):not(.kk-kapa) svg { width: 25px; height: 25px; }
+}
