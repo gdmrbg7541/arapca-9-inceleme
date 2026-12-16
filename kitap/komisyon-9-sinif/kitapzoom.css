@@ -2497,5 +2497,22 @@ html.kk-acik:not(.kk-ay-ust):not(.mobil):not(.kk-ok-yok) header.ust #tKalem { pa
    sayfanın HTML'indeki üst şerit, kitapyan.js onu sol menüye çevirene (html.yanli) kadar gizli. Betik hiç çalışmazsa 4 sn sonra görünür. */
 html:not(.yanli) header.ust { visibility: hidden; animation: kzUstGec 0s linear 4s forwards; }
 @keyframes kzUstGec { to { visibility: visible; } }
-/* KISAYOL MÜHÜRLER (16.12.2026): cc ﷻ · sav ﷺ */
-.kz-kl-t.kz-muhur { font: 400 30px/1 'Amiri', 'Noto Naskh Arabic', serif; color: #0E6B5C; background: #E7F6F1; }
+/* EKSTRA TUŞLAR (16.12.2026): «؟ ﷺ» tuşu harf alanını sitedeki Arapça Klavye'nin sekmeli ek tuşlarına çevirir */
+.kz-kl-t.kz-ek-tus { font: 700 17px/1 'Amiri', 'Noto Naskh Arabic', serif; background: #E7F6F1; color: #0E6B5C; flex: 1.3 1 0; }
+.kz-kl-t.kz-ek-tus.basili { background: #13897C; color: #fff; }
+.kz-ek-sekmeler { display: flex; gap: 4px; margin: 0 0 5px; }
+.kz-ek-sekme { -webkit-appearance: none; appearance: none; flex: 1 1 0; height: 32px; border: 0; border-radius: 9px; cursor: pointer; padding: 0 6px;
+  background: #E2E8F0; color: #334155; font: 700 13px/1 'Segoe UI', Roboto, Helvetica, sans-serif; }
+.kz-ek-sekme.secili { background: #13897C; color: #fff; }
+.kz-ek-tuslar { display: grid; grid-template-columns: repeat(auto-fill, minmax(62px, 1fr)); gap: 4px; height: 147px; overflow-y: auto; align-content: start; padding-right: 2px; }
+.kz-ek-t { -webkit-appearance: none; appearance: none; border: 0; border-radius: 9px; cursor: pointer; padding: 3px 4px; min-height: 52px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; background: #fff; box-shadow: inset 0 0 0 1px #D9E2EC; color: #1E293B; }
+.kz-ek-t:active, .kz-ek-t.basili { background: #E7F6F1; transform: translateY(1px); }
+.kz-ek-t b { font: 400 25px/1.15 'Amiri', 'Noto Naskh Arabic', serif; white-space: nowrap; }
+.kz-ek-t small { font: 600 10px/1.1 'Segoe UI', Roboto, Helvetica, sans-serif; color: #64748B; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.kz-ek-t.kz-ek-uzun { grid-column: span 2; }
+.kz-ek-t.kz-ek-uzun b { font-size: 19px; }
+.kz-ek-t { overflow: hidden; min-width: 0; }
+.kz-ek-t b { max-width: 100%; }
+.kz-ek-muhur .kz-ek-t:not(.kz-ek-uzun) b { font-size: 22px; }
+.kz-ek-muhur .kz-ek-t[data-k="\FDFD"] b { font-size: 17px; }

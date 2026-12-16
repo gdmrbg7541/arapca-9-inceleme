@@ -1943,8 +1943,34 @@
       var h = '<div class="kz-kl-sag"><div class="kz-np">';
       CK_NP.forEach(function (r) { h += '<div class="kz-kl-sira">' + r.map(ckNpTus).join('') + '</div>'; });
       h += '<div class="kz-kl-sira">' + (CK.sayi ? ckTus('__sil', '⌫', 'kz-ozel kz-sil', 'Sil') + ckNpTus(0) + ckTus('__yaz', 'Git ↵', 'kz-ozel kz-yaz', 'Bu sayfaya git')
-        : ckTus('ﷻ', 'ﷻ', 'kz-np-t kz-muhur', 'celle celâlühû (cc)') + ckNpTus(0) + ckTus('ﷺ', 'ﷺ', 'kz-np-t kz-muhur', 'sallallâhu aleyhi ve sellem (sav)')) + '</div>';   /* KISAYOL (16.12.2026): sitedeki Arapça Klavye'deki cc · sav mühürleri */   /* TEK KIRMIZI SİL (16.12.2026): yazı klavyesinde ⌫ yalnız harflerde */
+        : ckTus('-', '-', 'kz-np-t') + ckNpTus(0) + ckTus(':', ':', 'kz-np-t')) + '</div>';   /* TEK KIRMIZI SİL (16.12.2026): yazı klavyesinde ⌫ yalnız harflerde */
       return h + '</div></div>';
+    }
+    /* EKSTRA TUŞLAR (16.12.2026) — öğretmen: «bi tuş olsun bu tuşa basınca sitedekine benzer şekilde bir çok ekstra tuş çıksın
+       harfler kısmı değişsin»: sitedeki Arapça Klavye'nin (arapcaklavye.html) sembol sekmeleri; rakamlar sağdaki blokta olduğu için yok */
+    var CK_EKSTRA = [
+      { id: 'muhur', ad: 'Mühür', tus: [['\uFDF2', 'Allah'], ['\uFDFB', 'cc · celle celâlühû'], ['\uFDFA', 'sav · sallallâhu aleyhi ve sellem'], ['\uFDFD', 'Besmele'], ['\uFDF4', 'Muhammed'],
+        ['اللّٰهُ', 'Allah'], ['جَلَّ جَلَالُهُ', 'cc'], ['صَلَّى اللّٰهُ عَلَيْهِ وَسَلَّمَ', 'sav'], ['عَلَيْهِ السَّلَامُ', 'as · aleyhisselâm'], ['رَضِيَ اللّٰهُ عَنْهُ', 'ra · radıyallâhu anh'],
+        ['رَضِيَ اللّٰهُ عَنْهَا', 'radıyallâhu anhâ'], ['رَحِمَهُ اللّٰهُ', 'rh · rahimehullâh'], ['سُبْحَانَهُ وَتَعَالَى', 'sübhânehû ve teâlâ'], ['عَزَّ وَجَلَّ', 'azze ve celle']] },
+      { id: 'ifade', ad: 'İfade', tus: [['بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيمِ', 'Besmele'], ['السَّلَامُ عَلَيْكُمْ', 'selâmün aleyküm'], ['وَعَلَيْكُمُ السَّلَامُ', 've aleykümüsselâm'],
+        ['إِنْ شَاءَ اللّٰهُ', 'inşâallah'], ['مَا شَاءَ اللّٰهُ', 'mâşâallah'], ['الحَمْدُ لِلّٰهِ', 'elhamdülillâh'], ['سُبْحَانَ اللّٰهِ', 'sübhânallah'], ['اللّٰهُ أَكْبَرُ', 'Allâhu ekber'],
+        ['جَزَاكَ اللّٰهُ خَيْرًا', 'cezâkallâhu hayran'], ['صَحِيحٌ', 'doğru'], ['خَطَأٌ', 'yanlış'], ['نَعَمْ', 'evet'], ['لَا', 'hayır']] },
+      { id: 'nokta', ad: 'Noktalama', tus: [['،', 'virgül'], ['؛', 'noktalı virgül'], ['؟', 'soru'], ['.', 'nokta'], [':', 'iki nokta'], ['!', 'ünlem'], ['…', 'üç nokta'],
+        ['«»', 'tırnak'], ['()', 'parantez'], ['[]', 'köşeli'], ['"', 'çift tırnak'], ["'", 'kesme'], ['-', 'kısa çizgi'], ['–', 'uzun çizgi'], ['/', 'eğik çizgi'], ['*', 'yıldız'], ['•', 'madde imi'],
+        ['+', 'artı'], ['−', 'eksi'], ['×', 'çarpı'], ['÷', 'bölü'], ['=', 'eşit'], ['٪', 'yüzde'], ['٫', 'ondalık']] },
+      { id: 'kuran', ad: 'Kur\u2019an', tus: [['\uFD3F\uFD3E', 'âyet ayracı'], ['\u06DD', 'âyet sonu'], ['\u06DE', 'hizb'], ['\u06E9', 'secde'],
+        ['\u06D8', 'lâzım (dur)'], ['\u06D9', 'lâ (durma)'], ['\u06DA', 'câiz'], ['\u06D6', 'sılâ evlâ'], ['\u06D7', 'kılâ evlâ'], ['\u06DB', 'muânaka'], ['\u06DC', 'sekte'],
+        ['\u0671', 'vasla elifi'], ['\u06E5', 'küçük vav'], ['\u06E6', 'küçük ye'], ['\u06E2', 'iklâb mimi'], ['\u06E1', 'Kur\u2019an cezmi'], ['\u06E8', 'küçük nun'], ['ـ', 'tatvil']] }
+    ];
+    function ckEkstraHtml() {
+      var sek = CK.ekSekme, T = CK_EKSTRA.filter(function (x) { return x.id === sek; })[0] || CK_EKSTRA[0];
+      var h = '<div class="kz-ek-sekmeler">' + CK_EKSTRA.map(function (x) {
+        return '<button type="button" class="kz-ek-sekme' + (x === T ? ' secili' : '') + '" data-k="__eks:' + x.id + '">' + x.ad + '</button>'; }).join('') + '</div>';
+      h += '<div class="kz-ek-tuslar kz-ek-' + T.id + '">' + T.tus.map(function (t) {
+        var ic = /^[\u06D6-\u06ED]$/.test(t[0]) ? '\u25CC' + t[0] : t[0];
+        return '<button type="button" class="kz-ek-t' + (t[0].length > 3 || t[0] === '\uFDFD' ? ' kz-ek-uzun' : '') + '" data-k="' + kkEsc(t[0]) + '" title="' + kkEsc(t[1]) + '" aria-label="' + kkEsc(t[1]) + '"><b dir="rtl">' + ic + '</b><small>' + kkEsc(t[1].split(' · ')[0]) + '</small></button>';
+      }).join('') + '</div>';
+      return h;
     }
     function ckHtml() {
       var iki = ckRakamAyar() !== 'ar';
@@ -1962,12 +1988,15 @@
             sr.map(function (k) { var u = CK.buyuk ? (k === 'i' ? 'İ' : k === 'ı' ? 'I' : k.toLocaleUpperCase('tr-TR')) : k; return ckTus(u, kkEsc(u)); }).join('') +
             (i === 2 ? ckTus('__sil', '⌫', 'kz-ozel', 'Sil') : '') + '</div>';
         });
+      } else if (CK.ekstra) {
+        h += ckEkstraHtml();
       } else {
         h += '<div class="kz-kl-sira kz-hr">' + CK_HAREKE.map(function (k) { return ckTus(k, k === 'ـ' ? 'ـ' : '◌' + k, 'kz-hr'); }).join('') + '</div>';
         CK_AR.forEach(function (sr, i) { h += '<div class="kz-kl-sira">' + sr.map(function (k) { return ckTus(k, k); }).join('') + (i === 2 ? ckTus('__sil', '⌫', 'kz-ozel kz-sil', 'Sil') : '') + '</div>'; });
       }
       var ar = CK.dil !== 'tr';
       return h + '<div class="kz-kl-sira">' +
+        ckTus('__ekstra', CK.ekstra ? 'ا ب ت' : '؟ ﷺ', 'kz-ozel kz-ek-tus' + (CK.ekstra ? ' basili' : ''), CK.ekstra ? 'Harflere dön' : 'Ekstra tuşlar: noktalama, mühür, ifade, Kur\u2019an') +
         ckTus(ar ? '،' : ',', ar ? '،' : ',') + ckTus(' ', '', 'kz-bosluk', 'Boşluk') + ckTus(ar ? '؟' : '?', ar ? '؟' : '?') + ckTus('.', '.') +
         (CK.rakam ? ckTus('__sil', '⌫', 'kz-ozel', 'Sil') : '') +   /* KLAVYE TEK SİL (11.12.2026): harflerde ⌫ üçüncü sırada; rakamlarda altta */
         ckTus('__yaz', '✓ Yaz', 'kz-ozel kz-yaz', 'Sayfaya yaz') + '</div></div>' + ckNpHtml() + '</div>';
@@ -2024,6 +2053,8 @@
       if (d === '__kapat') { ceKlavye(false); /* KALEM MENÜSÜ DÜZENİ: ✕ yalnız şimdilik kapatır, yeni yere dokununca yine açılır */ if (t) { t.removeAttribute('inputmode'); try { t.focus(); } catch (e) { } } return; }
       if (d === '__dil') { CK.dil = CK.dil === 'tr' ? 'ar' : 'tr'; CK.rakam = false; ckCiz(); ceYaziYer(); return; }
       if (d === '__rakam') { CK.rakam = !CK.rakam; ckCiz(); return; }
+      if (d === '__ekstra') { CK.ekstra = !CK.ekstra; ckCiz(); return; }
+      if (d.indexOf('__eks:') === 0) { CK.ekSekme = d.slice(6); ckCiz(); return; }
       if (d === '__buyuk') { CK.buyuk = !CK.buyuk; ckCiz(); return; }
       if (!t || !document.documentElement.contains(t)) return;
       if (d === '__yaz') { if (KK.yazi && KK.yazi.el === t) ceYaziBitir(true); else { t.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true })); try { t.blur(); } catch (e) { } } return; }
