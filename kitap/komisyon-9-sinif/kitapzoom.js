@@ -6600,7 +6600,9 @@
     function dsEtkDolu(s) {
       var L = dsAdimlar(s);
       if (basitSayfa(s)) return dsEtkinlikler(s).filter(function (g) { for (var i = g.bas; i <= g.son; i++) if (L[i] && L[i].t === 'yakin' && dsBantVar(L[i])) return true; return false; });   /* BASİT MOD */
-      return dsEtkinlikler(s).filter(function (g) { for (var i = g.bas; i <= g.son; i++) { var a = L[i]; if (a && a.t !== 'yakin' && a.t !== 'eb' && !dsVideoAdim(a)) return true; } return false; });
+      /* YAKINLAŞAN ETKİNLİK DE DOLU (16.12.2026, Padlet: 6/2 s.12–187, 5/4, 7/6, 10/2 «yönergede yakınlaşma / etkileşim yok»):
+         yakınlaşma bandı olan etkinlik sunum modunda da düğme + sarı yönerge + yakınlaşma alır (basit modla aynı) */
+      return dsEtkinlikler(s).filter(function (g) { for (var i = g.bas; i <= g.son; i++) { var a = L[i]; if (a && a.t !== 'yakin' && a.t !== 'eb' && !dsVideoAdim(a)) return true; if (a && a.t === 'yakin' && dsBantVar(a)) return true; } return false; });
     }
     function dsEbDugme(g) {                                          /* düğmenin yeri (% sayfa) */
       var a = g.eb;

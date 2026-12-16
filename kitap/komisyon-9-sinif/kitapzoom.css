@@ -2536,3 +2536,7 @@ html:not(.yanli) header.ust { visibility: hidden; animation: kzUstGec 0s linear 
 .kz-ek-kuran .kz-ek-t b { font-size: 28px; line-height: 2.2; display: block; overflow: visible; margin-top: -6px; }
 .kz-ek-kuran .kz-ek-t { min-height: 70px; justify-content: flex-end; padding-bottom: 5px; gap: 0; }
 .kz-ek-kuran .kz-ek-t[data-k="\FD3F\FD3E"] b, .kz-ek-kuran .kz-ek-t[data-k="\06DD"] b, .kz-ek-kuran .kz-ek-t[data-k="\06DE"] b, .kz-ek-kuran .kz-ek-t[data-k="\06E9"] b { font-size: 24px; }
+
+/* VURGU HARFİ KAPATMASIN (16.12.2026, Padlet: 7/1 genel, 6/2 s.15, 7/6 s.157 ve 165): turuncu çizgi / numara aynı renkte,
+   ama alttaki harf ve hareke içinden görünür (çarpma karışımı perdede: perde kendi katmanı olduğu için çocukta işlemez) */
+.yuz > .ksv-perde:not(.ksv-karsi) { mix-blend-mode: multiply; }

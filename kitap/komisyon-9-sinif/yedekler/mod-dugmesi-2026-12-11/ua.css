@@ -1,0 +1,107 @@
+/* ÜST ARAÇLAR BAŞ (11.12.2026) */
+/* ============================================================
+   ÜST ARAÇLAR (11.12.2026) — öğretmen: «sol menü çok kalabalık olmuş: sol menüden ileri geri tuşunu kaldıralım
+   zaten kitapta var, kitabın üstüne bazı araçları alalım: tam ekran, düğmeler, ipli sayfaya git, indir, hata bildir;
+   en altta Daralt'ın altında gereksiz bir Menü düğmesi var».
+   Geniş ekranda (sol menü açıkken) bu beş düğme kitabın üstündeki ince şeride taşınır (kitapyan.js); telefonda
+   (html.mobil) yerlerine döner, mobil menü çekmecesi eskisi gibi.
+   ============================================================ */
+.ua-serit { display: none; }
+html.yanli:not(.mobil) .ua-serit {
+  display: flex; align-items: center; gap: 2px; position: fixed; z-index: 45; top: 7px; height: 42px; padding: 3px;
+  left: calc(var(--yan) + 5px + (100vw - var(--yan) - 5px) / 2); transform: translateX(-50%);
+  background: #fff; border: 1px solid rgba(31, 36, 48, .10); border-radius: 14px; box-shadow: 0 4px 16px -6px rgba(18, 32, 64, .28);
+  max-width: calc(100vw - var(--yan) - 40px); }
+html.yanli:not(.mobil).ua-var .sahne { top: 56px; }
+html.yanli:not(.mobil) .ua-serit .tus { width: auto; height: 34px; padding: 0 10px 0 8px; display: inline-flex; align-items: center; gap: 6px;
+  border-radius: 10px; background: transparent; white-space: nowrap; flex: none; margin: 0; }
+html.yanli:not(.mobil) .ua-serit .tus:hover { background: rgba(22, 160, 133, .10); color: var(--yesilK, #0E7C66); }
+html.yanli:not(.mobil) .ua-serit .tus.aktif { background: var(--yesil, #16A085); color: #fff; }
+html.yanli:not(.mobil) .ua-serit .tus svg { width: 18px; height: 18px; flex: none; }
+html.yanli:not(.mobil) .ua-serit .tus > span { display: inline !important; font-size: 13px; font-weight: 600; line-height: 1; }
+html.yanli:not(.mobil) .ua-serit .tus > span:empty { display: none !important; }
+html.yanli:not(.mobil) .ua-serit .ua-ayir { width: 1px; height: 22px; background: rgba(31, 36, 48, .12); margin: 0 3px; flex: none; }
+@media (max-width: 1180px) {      /* dar geniş ekran: yalnız simge (adı üstüne gelince görünür) */
+  html.yanli:not(.mobil) .ua-serit .tus > span { display: none !important; }
+  html.yanli:not(.mobil) .ua-serit .tus { width: 38px; padding: 0; justify-content: center; }
+}
+/* ders / sunum açıkken şerit yok, kitap yine en üstten başlar */
+html.ds-acik .ua-serit, html.ds-ders .ua-serit { display: none !important; }
+html.ds-acik.ua-var .sahne, html.ds-ders.ua-var .sahne { top: 0 !important; }
+/* sol menüde ileri / geri yok (kitabın iki yanındaki oklar var); telefonda alt çubukta kalır */
+html.yanli:not(.mobil) .kaydirac .kz-dugmeler { display: none !important; }
+/* «Menü» düğmesi yalnız telefonda (Daralt'ın altında görünüyordu) */
+html:not(.mobil) .mm-dugme, html:not(.mobil) .mm-hizli { display: none !important; }
+/* SAYFA ÇUBUĞU KİTABIN ALTINDA (11.12.2026) — öğretmen: «sayfa ilerleme çubuğu kitabın aşağısında olsun ki çok daha
+   hassas olarak istediğimiz kadar ilerleyebilelim»: geniş ekranda sayaç + kaydıraç (+ ilk / son) kitabın altında, sahne boyunca */
+.ua-alt { display: none; }
+html.yanli:not(.mobil) .ua-alt { display: flex; align-items: center; position: fixed; z-index: 44; bottom: 4px; height: 36px;
+  left: calc(var(--yan) + 21px); right: 16px; padding: 0 12px; background: #fff; border: 1px solid rgba(31, 36, 48, .10);
+  border-radius: 14px; box-shadow: 0 4px 16px -6px rgba(18, 32, 64, .28); }
+html.yanli:not(.mobil) .ua-alt .kz-alt { display: flex !important; flex-direction: row !important; flex-wrap: nowrap !important; align-items: center; gap: 12px;
+  width: 100%; margin: 0; padding: 0; border: 0; position: static !important; background: none; box-shadow: none; }
+html.yanli:not(.mobil) .ua-alt #sayfaEt { flex: none; min-width: 64px; text-align: center; font-size: 14px; font-weight: 700; white-space: nowrap; }
+html.yanli:not(.mobil) .ua-alt .kz-cubuk { flex: 1 1 auto; min-width: 0; padding: 0 !important; gap: 10px; }
+.ua-alt .kz-cubuk .kz-uc { flex: 0 0 auto; width: 26px; height: 26px; padding: 0; border-radius: 50%; border: 1px solid rgba(31, 36, 48, .14); background: #fff;
+  color: #1f8f74; display: grid; place-items: center; cursor: pointer; box-shadow: 0 1px 3px rgba(0, 0, 0, .08); }
+.ua-alt .kz-cubuk .kz-uc svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.ua-alt .kz-cubuk .kz-uc:hover { background: #e9f7f2; }
+html.yanli:not(.mobil).ua-alt-var:not(.ds-acik) .sahne { bottom: 42px; }
+html.yanli:not(.mobil).ua-alt-var.kz-calar:not(.ds-acik) .sahne { bottom: calc(var(--kz-alt, 0px) + 42px) !important; }
+html.yanli.kz-calar .ua-alt { bottom: calc(var(--kz-alt, 0px) + 4px); }
+html.ua-alt-var .zoom-bilgi { bottom: 48px !important; }
+html.ds-acik .ua-alt, html.ds-ders .ua-alt { display: none !important; }
+/* kalem ayarları açıkken sol menüde gizlenen düğmeler üst şeritte görünür kalsın (şerit boş kalmasın) */
+html.yanli.kk-ay-ust:not(.mobil) .ua-serit > #tTamEkran, html.yanli.kk-ay-ust:not(.mobil) .ua-serit > #tIpucu,
+html.yanli.kk-ay-ust:not(.mobil) .ua-serit > #tIpGit, html.yanli.kk-ay-ust:not(.mobil) .ua-serit > #tIndir,
+html.yanli.kk-ay-ust:not(.mobil) .ua-serit > #tHataBildir { display: inline-flex !important; }
+/* OTOMATİK DARALAN SOL MENÜ (11.12.2026) — öğretmen: «sol menü genel olarak otomatik kapansın, svg'lerden hızlıca açılabilsin».
+   Menü kendiliğinden ince (yalnız simgeler); fare gelince ya da boş yerine dokununca kitabın ÜSTÜNE açılır (kitap kaymaz),
+   çıkınca kapanır. En alttaki «Açık tut» menüyü sabitler, sabitken «Daralt» yine otomatiğe döndürür. */
+@media (min-width: 760px) and (min-height: 521px) {
+  html.yanli.yan-gecici { --yan: var(--yan-dar); }
+  html.yanli.yan-gecici .ust { width: 240px !important; z-index: 60; box-shadow: 10px 0 34px -12px rgba(18, 32, 64, .42); }
+  html.yanli.yan-gecici .yan-kapat svg { transform: none; }
+}
+/* SAYFA ÇİZGİSİ GELİŞTİ (11.12.2026) — öğretmen: «aşağıdaki ilerleme çizgisini geliştirelim» → ünite bölgeleri, işaretler,
+   daha kalın tutamak, solda son sayfa numarası, sağda ilk sayfa numarası. (Bölgeler / işaretler yalnız alt şeritte.) */
+.ua-iz { position: relative; flex: 1 1 auto; min-width: 0; display: flex; align-items: center; }
+.ua-iz > input[type=range] { width: 100% !important; flex: 1 1 auto !important; }
+.ua-bolgeler, .ua-isaretler, .ua-uc-no { display: none; }
+html.yanli:not(.mobil) .ua-alt { height: 54px; padding: 0 12px; }
+html.yanli:not(.mobil).ua-alt-var:not(.ds-acik) .sahne { bottom: 60px; }
+html.yanli:not(.mobil).ua-alt-var.kz-calar:not(.ds-acik) .sahne { bottom: calc(var(--kz-alt, 0px) + 60px) !important; }
+html.ua-alt-var .zoom-bilgi { bottom: 66px !important; }
+.ua-alt .ua-iz { height: 54px; }
+.ua-alt .ua-iz > input[type=range] { position: relative; z-index: 2; height: 14px !important; margin: 0; }
+.ua-alt .ua-iz > input[type=range]::-webkit-slider-thumb { width: 32px !important; height: 32px !important; border-width: 4px !important; }
+.ua-alt .ua-iz > input[type=range]::-moz-range-thumb { width: 30px !important; height: 30px !important; border-width: 4px !important; }
+.ua-alt .ua-bolgeler { display: block; position: absolute; left: 0; right: 0; top: 2px; height: 15px; z-index: 1; }
+.ua-bolge { position: absolute; top: 0; height: 15px; border: 0; padding: 0 4px; margin: 0; border-radius: 6px 6px 0 0; cursor: pointer;
+  background: color-mix(in srgb, var(--r) 16%, #fff); color: var(--r); font: 600 10.5px/15px system-ui, sans-serif; white-space: nowrap;
+  overflow: hidden; text-overflow: ellipsis; text-align: center; border-bottom: 3px solid var(--r); box-sizing: border-box; }
+.ua-bolge:hover { background: color-mix(in srgb, var(--r) 28%, #fff); }
+.ua-bolge.dar { color: transparent; }
+.ua-bolge.acik { background: var(--r); color: #fff; }
+.ua-alt .ua-isaretler { display: block; position: absolute; left: 0; right: 0; bottom: 1px; height: 16px; z-index: 1; }
+.ua-cent { position: absolute; bottom: 10px; width: 2px; height: 6px; margin-left: -1px; border-radius: 1px; background: rgba(31, 36, 48, .35); }
+.ua-isaret { position: absolute; bottom: 0; width: 18px; height: 16px; margin-left: -9px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; place-items: center; }
+.ua-isaret svg { width: 14px; height: 14px; }
+.ua-isaret:hover svg { transform: scale(1.25); }
+.ua-alt .ua-uc-no { display: block; flex: none; font: 700 12px/1 system-ui, sans-serif; color: #5b6471; min-width: 22px; text-align: center; }
+/* KALEM ŞERİDİ SADE (11.12.2026) — öğretmen: «kalem popup kısmında fare imlecini kaldıralım»: «İmleç (gez)» düğmesi yok */
+.kk-serit [data-kk="gez"] { display: none !important; }
+/* TAŞIMA TUTAMAĞI BÜYÜK (11.12.2026) — öğretmen: «taşıma kısmı daha büyük olsun»: kalem şeridini taşıyan ⠿ tutamak */
+.kk-serit [data-kk="tut"] { min-width: 40px !important; width: 40px !important; min-height: 40px !important; height: 40px !important;
+  border-radius: 12px !important; background: rgba(31, 36, 48, .07) !important; cursor: grab !important; display: grid !important; place-items: center !important; }
+.kk-serit [data-kk="tut"]:active { cursor: grabbing !important; background: rgba(31, 36, 48, .14) !important; }
+.kk-serit [data-kk="tut"] svg { width: 26px !important; height: 26px !important; }
+/* ÜST ARAÇLAR SON */
+/* KALEM İKİ ADIM (11.12.2026): kalem açık, ayarlar kapalıyken Kalem'in altında aşağı ok */
+header.ust #tKalem .ua-kk-ok { display: none; }
+html.kk-acik:not(.kk-ay-ust):not(.mobil) header.ust #tKalem { position: relative; padding-bottom: 16px !important; }
+html.kk-acik:not(.kk-ay-ust):not(.mobil) header.ust #tKalem .ua-kk-ok { display: block; position: absolute; left: 50%; bottom: 1px; transform: translateX(-50%);
+  width: 22px; height: 15px; line-height: 0; pointer-events: none; }
+html.kk-acik:not(.kk-ay-ust):not(.mobil) header.ust #tKalem .ua-kk-ok svg { width: 22px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2.6;
+  stroke-linecap: round; stroke-linejoin: round; animation: uaKkOk 1.6s ease-in-out infinite; }
+@keyframes uaKkOk { 0%, 100% { transform: translateY(-1px); } 50% { transform: translateY(2px); } }
