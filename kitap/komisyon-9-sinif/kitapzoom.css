@@ -2488,3 +2488,6 @@ svg.ik-arac .ia2 { animation-delay: .35s; } svg.ik-arac .ia3 { animation-delay: 
 /* KLAVYE YÜZER (16.12.2026): yazılan yerin üstünden yumuşakça kayar (sürüklerken kaymaz) */
 .kz-klavye { transition: left .28s cubic-bezier(.2, .8, .2, 1), top .28s cubic-bezier(.2, .8, .2, 1); }
 .kz-klavye.kz-suruk { transition: none; }
+/* KALEM OKU YOK (16.12.2026) — öğretmen: «kaleme basınca popup açılıyor ya sol menüde kalemin altında ok görünmesin artık popup ta var detay» */
+header.ust #tKalem .ua-kk-ok { display: none !important; }
+html.kk-acik:not(.kk-ay-ust):not(.mobil):not(.kk-ok-yok) header.ust #tKalem { padding-bottom: 0 !important; }
