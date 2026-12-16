@@ -5074,7 +5074,7 @@
             if (b0 && (Math.hypot(ev.clientX - b0.x, ev.clientY - b0.y) > 12 || Date.now() - b0.t > 900)) return;
             if (kkYanki(ev)) return;
             if (p.b !== 'y' && dsCvL(s, j).indexOf(p.b) < 0 && o._sm && dsCvSiraDisi(s, j, p.b)) { dsCvKisaCarpi(e); return; }   /* DİNLE SEÇ (30.11.2026): sırası gelmemiş doğru — kısa ✗ */
-            if (dsKcKutuEngel(s, p.x && p.x[0])) return;                 /* KISIM UYARI KIRMIZI (30.11.2026): sonraki kısmın cevabı: geçmez */
+            if (!dsKcBuCevap(s, j, p.b) && dsKcKutuEngel(s, p.x && p.x[0])) return;                 /* KISIM UYARI KIRMIZI (30.11.2026): sonraki kısmın cevabı: geçmez */
             if (p.b === 'y') {                                          /* yanlış şık: ✗ */
               var v = e.querySelector('.dvm');
               if (v) { e.removeChild(v); e.classList.remove('dv-isaretli'); return; }
@@ -5499,10 +5499,15 @@
              düşüyordu. Artık sırayla: yönerge düğmesinin solu (yazının dışı) → hemen altı → eski yer; sayfa kenarına taşan ya da
              karekod / ses / video düğmesine (KITAP_VERI.sayfa) değen yer atlanır. */
           var VD = ((kok.KITAP_VERI || {}).sayfa || {})[s] || [];
-          var ADAY = [[d.x - 5.2, d.y], [d.x, d.y + 4.4], [d.x + 6.6, d.y]], slx = ADAY[2][0], sly = ADAY[2][1];
+          /* SİLGİ SARI KUTUNUN DIŞINDA (17.12.2026, Padlet 5/4 s.211): düğme yazının içinde kalabiliyor; yer sarı kutuya göre seçilir
+             (solu → sağı → altı), sayfadaki hiçbir yönerge kutusuna binmez. */
+          var YK = []; dsEtkinlikler(s).forEach(function (g) { var q = dsYonerge(s, g); if (q) YK.push(q); });
+          var yb = dsYonerge(s, gr[b0].g), yo = yb ? (yb.y1 + yb.y2) / 2 : d.y;
+          var ADAY = (yb ? [[yb.x1 - 3, yo], [yb.x2 + 3, yo], [yb.x1 + 3, yb.y2 + 2.4]] : []).concat([[d.x - 5.2, d.y], [d.x, d.y + 4.4], [d.x + 6.6, d.y]]), slx = ADAY[ADAY.length - 1][0], sly = ADAY[ADAY.length - 1][1];
           for (var ai = 0; ai < ADAY.length; ai++) {
             var ax = ADAY[ai][0], ay = ADAY[ai][1];
             if (ax < 3 || ax > 97 || ay > 97) continue;
+            if (YK.some(function (q) { return ax + 1.8 > q.x1 && ax - 1.8 < q.x2 && ay + 1.4 > q.y1 && ay - 1.4 < q.y2; })) continue;
             if (VD.some(function (q) { return q && isFinite(+q.x) && ax + 1.8 > +q.x && ax - 1.8 < +q.x + (+q.w || 0) && ay + 1.4 > +q.y && ay - 1.4 < +q.y + (+q.h || 0); })) continue;
             slx = ax; sly = ay; break;
           }
@@ -8102,8 +8107,25 @@
       if (kp) { if (!dsKcSayfaEngel(kp)) dsKisimCal(kp); return true; }                     /* YALNIZ O KISIM (02.11.2026): kısmın yeri: o kısım çalar, durur */
       if (cv && cv.tk) return true;                                  /* SUNUM ÇERÇEVESİ: metin takibinde kelime dışı dokunuş adım geçirmez */
       if (basitSayfa(DS.s) && !basitTercih().dokun) return true;     /* BASİT MOD AYARLARI: dokununca ilerleme kapalı (oklar / düğmeler ilerletir) */
+      if (dsIlkCevap(e.clientX, e.clientY)) return true;
       dsIleri();
       return true;
+    }
+    /* İLK DOKUNUŞ CEVAP SAYILIR (17.12.2026, Padlet 5/4 «cevabı tıklamadan alt satır öne geliyor»): yakınlaşma adımındayken sıradaki
+       adım cevapsa ve dokunulan yer bir cevap kutusuysa sayfa kaymaz; cevap adımına geçilir, doğru kutuysa açılır. */
+    function dsIlkCevap(x, y) {
+      try {
+        var L = dsAdimlar(DS.s), a = L[DS.i], j = DS.i + 1, c = L[j], s = DS.s;
+        if (!a || a.t !== 'yakin' || !c || c.t !== 'cevap' || dsCvMod(c) !== 'dok') return false;
+        var p = dsSayfaNokta(s, x, y), bul = null; if (!p) return false;
+        dsCvNoktalar(dsCevapVeri(c)).forEach(function (q) { (q.x || []).forEach(function (r) { if (!bul && r && p.x >= r[0] - 0.6 && p.x <= r[0] + r[2] + 0.6 && p.y >= r[1] - 0.6 && p.y <= r[1] + r[3] + 0.6) bul = q; }); });
+        if (!bul) return false;
+        var k = DS_PR.b ? DS_PR.k : 0;
+        dsAdimaGit(j, true);
+        if (k && DS_PR.b && DS_PR.s === s) { DS_PR.k = k; DS_PR.i = DS.i; dsYakinlasHemen(s, DS_PR.a, true); }   /* bakılan parçada kal */
+        if (bul.b !== 'y' && !bul.es) { dsCvAc(s, j, bul.b, true); try { dkSes(true); } catch (e) { } }
+        return true;
+      } catch (e) { return false; }
     }
     /* SİMGENİN YERİNE DOKUNMA (02.11.2026) — öğretmen: "ders modunda sayfadaki bi
        yere dokununca da etkileşimi başlatabilelim" (gizli ses / etkinlik / video
@@ -10522,6 +10544,11 @@
         clearTimeout(el._uz); el._uz = setTimeout(function () { el.classList.remove('ks-uyari'); }, 1800);
         try { ksTakip(K, cur, true); } catch (e) { }
       } catch (e) { }
+    }
+    /* BEKLENEN CEVAP ALT SATIRDA (17.12.2026, Padlet 10/2 s.79 «devam ettirmiyor»): cümle alt satıra taşınca boşluk sonraki kısmın kutusuna
+       düşüyordu; ses o cevabı beklerken dokunuş engelleniyordu. Cevap beklenen kısma bağlıysa yerine bakılmaz. */
+    function dsKcBuCevap(s, j, b) {
+      try { if (b === 'y') return false; var cur = dsKcBekleyen(), o = cur >= 0 ? dsCvKisim(s, j, b) : null; return !!o && o.i === cur && ksAnah(o.src) === ksAnah(DS_KC.src); } catch (e) { return false; }
     }
     function dsKcKutuEngel(s, r) {                                  /* dokunulan cevap yeri sonraki bir kısmın kutusunda mı */
       try {

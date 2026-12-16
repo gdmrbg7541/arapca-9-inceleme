@@ -697,7 +697,7 @@ window.KITAP_DERS = {
       {"t":"kaynak","k":99,"bas":"ile","zm":6}
     ],
     "88": [
-      {"t":"eb","ad":"5. Resimlerden yararlanarak soruları cevapla","y":8.7,"x":4.5,"tur":"yaz","zm":0,"yr":[42,7.8,90.9,13.4]},
+      {"t":"eb","ad":"5. Resimlerden yararlanarak soruları cevapla","y":8.7,"x":4.5,"tur":"yaz","zm":0,"yr":[42,6.3,92.5,11.9]},
       {"t":"yakin","y1":5.4,"y2":33.5,"zm":0},
       {"t":"cevap","ad":"Cevap anahtarı","res":"cevap/s088_e05.webp","kx1":18.5,"ky1":12,"kx2":74.5,"ky2":29.8,"zm":2},
       {"t":"eb","ad":"6. Cümleleri dinle, tekrar et, farkı fark et","y":36.9,"x":4.5,"tur":"cevapsiz","dinle":1,"zm":6, "yr":[23.5, 36, 90.9, 41.6]},
@@ -1533,7 +1533,7 @@ window.KITAP_DERS = {
       {"t":"cevap","ad":"Cevap anahtarı","res":"cevap/s179_e02.webp","kx1":23.5,"ky1":79.5,"kx2":69.5,"ky2":93.5,"cv":[{"t":"pick","x":[[64.22,79.92,24.24,3.85],[38.17,79.92,24.06,3.85],[11.94,79.92,24.24,3.85],[64.22,84.8,24.24,3.98],[38.17,84.8,24.06,3.98],[11.94,84.8,24.24,3.98],[50.84,89.8,24.06,3.85],[24.42,89.8,24.06,3.85]],"ok":[0,3,4,7],"m":"ring2","ks":["179:10.57",null,null,"179:18.25","179:23.96",null,null,"179:31.91"],"o":[100,null,null,301,402,null,null,503]}],"zm":99.41}
     ],
     "180": [
-      {"t":"eb","ad":"3. Cümleleri oluş sırasına göre numarala","y":8.7,"x":4.5,"tur":"sirala","zm":0,"yr":[26.8,7.8,90.9,13.4]},
+      {"t":"eb","ad":"3. Cümleleri oluş sırasına göre numarala","y":8.7,"x":4.5,"tur":"sirala","zm":0,"yr":[26.8,6.3,92.5,11.9]},
       {"t":"yakin","y1":5.4,"y2":43.2,"zm":0},
       {"t":"cevap","ad":"Cevap anahtarı","res":"cevap/s180_e03.webp","kx1":15,"ky1":12,"kx2":78,"ky2":38.4,"zm":2},
       {"t":"eb","ad":"1. Diyaloğu dinle, arkadaşlarınla karşılıklı canlandır","y":46.6,"x":4.5,"tur":"cevapsiz","zm":6, "yr":[43.2, 44.3, 92.4, 49.8]},
@@ -1634,7 +1634,7 @@ window.KITAP_DERS = {
       {"t":"kaynak","k":191,"zm":39.6}
     ],
     "190": [
-      {"t":"eb","ad":"4. Boşlukları parantez içindeki uygun kelimelerle tamamla","y":8.7,"x":4.5,"tur":"sec","zm":0,"yr":[25.1,7.8,90.9,13.4]},
+      {"t":"eb","ad":"4. Boşlukları parantez içindeki uygun kelimelerle tamamla","y":8.7,"x":4.5,"tur":"sec","zm":0,"yr":[25.1,6.3,92.5,11.9]},
       {"t":"yakin","y1":5.4,"y2":52.1,"zm":0},
       {"t":"cevap","ad":"Cevap anahtarı","res":"cevap/s190_e04.webp","kx1":17.7,"ky1":12,"kx2":75.3,"ky2":28.4,"zm":2},
       {"t":"eb","ad":"1. Resme bak, gördüklerini basit kelimelerle söyle","y":55.5,"x":4.5,"tur":"yaz","zm":6},
@@ -1668,7 +1668,7 @@ window.KITAP_DERS = {
       {"t":"cevap","ad":"Cevap anahtarı","res":"cevap/s193_e03.webp","kx1":27.8,"ky1":69.8,"kx2":65.2,"ky2":86.6,"zm":45.59}
     ],
     "194": [
-      {"t":"eb","ad":"4. Cümleleri dinle, tekrar et, farkı fark et","y":8.7,"x":4.5,"tur":"cevapsiz","dinle":1,"zm":0, "yr":[40.4, 7.8, 90.9, 13.4]},
+      {"t":"eb","ad":"4. Cümleleri dinle, tekrar et, farkı fark et","y":8.7,"x":4.5,"tur":"cevapsiz","dinle":1,"zm":0, "yr":[40.4,6.3,92.5,11.9]},
       {"t":"yakin","y1":5.4,"y2":39.7,"zm":0},
       {"t":"kaynak","k":195,"bas":"ile","zm":0},
       {"t":"eb","ad":"5. Parantezdekiyle boşlukları gerekli değişikliği yaparak ör","y":43,"x":4.5,"tur":"bosluk","zm":39.1,"yr":[5.6,40.7,90.9,46.2]},
