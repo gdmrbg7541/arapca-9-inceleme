@@ -2493,3 +2493,7 @@ html.kk-acik:not(.kk-ay-ust):not(.mobil):not(.kk-ok-yok) header.ust #tKalem { pa
 /* TEK KIRMIZI SİL (16.12.2026) — öğretmen: «bi tane silme olsun ve kırmızı dolgulu olsun» */
 .kz-kl-t.kz-sil, .kz-kl-t.kz-ozel.kz-sil { background: #DC2626; color: #fff; font-size: 20px; }
 .kz-kl-t.kz-sil.basili, .kz-kl-t.kz-ozel.kz-sil.basili { background: #B91C1C; }
+/* ESKİ ÜST MENÜ GÖRÜNMESİN (16.12.2026) — öğretmen: «site ilk açılırken eski tasarıma ait bi menü görünüyor üstte içindekiler vs»:
+   sayfanın HTML'indeki üst şerit, kitapyan.js onu sol menüye çevirene (html.yanli) kadar gizli. Betik hiç çalışmazsa 4 sn sonra görünür. */
+html:not(.yanli) header.ust { visibility: hidden; animation: kzUstGec 0s linear 4s forwards; }
+@keyframes kzUstGec { to { visibility: visible; } }
