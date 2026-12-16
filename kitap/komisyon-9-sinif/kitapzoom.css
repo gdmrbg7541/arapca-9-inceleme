@@ -2497,3 +2497,5 @@ html.kk-acik:not(.kk-ay-ust):not(.mobil):not(.kk-ok-yok) header.ust #tKalem { pa
    sayfanın HTML'indeki üst şerit, kitapyan.js onu sol menüye çevirene (html.yanli) kadar gizli. Betik hiç çalışmazsa 4 sn sonra görünür. */
 html:not(.yanli) header.ust { visibility: hidden; animation: kzUstGec 0s linear 4s forwards; }
 @keyframes kzUstGec { to { visibility: visible; } }
+/* KISAYOL MÜHÜRLER (16.12.2026): cc ﷻ · sav ﷺ */
+.kz-kl-t.kz-muhur { font: 400 30px/1 'Amiri', 'Noto Naskh Arabic', serif; color: #0E6B5C; background: #E7F6F1; }

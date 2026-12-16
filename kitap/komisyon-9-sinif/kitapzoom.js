@@ -1823,12 +1823,19 @@
     /* KLAVYEDE YAKINLAŞ (16.12.2026) — öğretmen: «klavyeye basınca kitapta biraz büyüme olsun ki yazılan şey rahatlıkla okunabilsin»:
        klavyeyle yazılacak yere dokununca kitap (büyütülmemişse) yazılan yer üst yarıda kalacak biçimde ~1,8 kat yaklaşır;
        klavye yeni yere göre yeniden yerleşir. Sunumda elle yaklaşma kapalıysa dokunmaz. */
+    var CE_ZOOM_ONCE = null;
+    function ceZoomGeri() {                                         /* KLAVYE KAPANINCA ZOOM KAPANSIN (16.12.2026, öğretmen: «klavyeyi kapatınca zoom da kapansın») */
+      var o = CE_ZOOM_ONCE; CE_ZOOM_ONCE = null;
+      if (!o) return;
+      try { z.o = o.o; z.x = o.x; z.y = o.y; sinirla(); zUygula(true); } catch (e) { }
+    }
     function ceYaziYakinlas(inp) {
       try {
         if (engelli() || sunumElleKapali() || z.o >= 1.5) return;
         var r = sahne.getBoundingClientRect(), ir = inp.getBoundingClientRect();
         var sx = ir.left + ir.width / 2 - r.left - r.width / 2, sy = ir.top + ir.height / 2 - r.top - r.height / 2;
         var px = (sx - z.x) / z.o, py = (sy - z.y) / z.o, yeni = Math.min(ENCOK, 1.8);
+        CE_ZOOM_ONCE = { o: z.o, x: z.x, y: z.y };                  /* KLAVYE KAPANINCA ZOOM KAPANSIN: önceki görünüm */
         z.o = yeni; z.x = -px * yeni; z.y = -r.height * 0.2 - py * yeni;
         sinirla(); zUygula(true);
         setTimeout(function () { if (CK.el && !CK.el.hidden) ckYerlestir(); }, 420);
@@ -1936,7 +1943,7 @@
       var h = '<div class="kz-kl-sag"><div class="kz-np">';
       CK_NP.forEach(function (r) { h += '<div class="kz-kl-sira">' + r.map(ckNpTus).join('') + '</div>'; });
       h += '<div class="kz-kl-sira">' + (CK.sayi ? ckTus('__sil', '⌫', 'kz-ozel kz-sil', 'Sil') + ckNpTus(0) + ckTus('__yaz', 'Git ↵', 'kz-ozel kz-yaz', 'Bu sayfaya git')
-        : ckTus('-', '-', 'kz-np-t') + ckNpTus(0) + ckTus(':', ':', 'kz-np-t')) + '</div>';   /* TEK KIRMIZI SİL (16.12.2026): yazı klavyesinde ⌫ yalnız harflerde */
+        : ckTus('ﷻ', 'ﷻ', 'kz-np-t kz-muhur', 'celle celâlühû (cc)') + ckNpTus(0) + ckTus('ﷺ', 'ﷺ', 'kz-np-t kz-muhur', 'sallallâhu aleyhi ve sellem (sav)')) + '</div>';   /* KISAYOL (16.12.2026): sitedeki Arapça Klavye'deki cc · sav mühürleri */   /* TEK KIRMIZI SİL (16.12.2026): yazı klavyesinde ⌫ yalnız harflerde */
       return h + '</div></div>';
     }
     function ckHtml() {
@@ -2084,7 +2091,7 @@
       try { localStorage.setItem('kitapKlavyeYer', JSON.stringify(CK.yer)); } catch (x) { }
     }
     function ceKlavye(ac, hedef) {
-      if (!ac) { if (CK.el) CK.el.hidden = true; CK.sayi = false; kkKlIpucu(); return; }
+      if (!ac) { var acikti = !!(CK.el && !CK.el.hidden && !CK.sayi); if (CK.el) CK.el.hidden = true; CK.sayi = false; kkKlIpucu(); if (acikti) ceZoomGeri(); return; }
       if (!CK.el) ckKur();
       if (CK.sayi) { CK.sayi = false; ckCiz(); }
       if (hedef) CK.hedef = hedef;
@@ -2947,6 +2954,8 @@
       try {
         var t = JSON.parse(localStorage.getItem(KK_TERCIH) || '{}') || {};
         if (KK_SIRA.indexOf(t.r) >= 0) KK.renk = t.r;
+        if (KK_SIRA.indexOf(t.rk) >= 0) KK.renkK = t.rk;             /* KALEM / FOSFORLU AYRI RENK */
+        if (KK_SIRA.indexOf(t.rf) >= 0) KK.renkF = t.rf;
         if (KK_KALIN[t.w]) KK.kal = t.w;
         if (t.a === 'k' || t.a === 'f') KK.arac = KK.sonArac = t.a;
         if (t.t === 0 || t.t === 1) KK.takip = t.t === 1;
@@ -2960,6 +2969,8 @@
     }
     function kkTercihYaz() {
       var t = { r: KK.renk, w: KK.kal, a: KK.sonArac, t: KK.takip ? 1 : 0, k: KK.kucuk ? 1 : 0 };
+      if (KK_SIRA.indexOf(KK.renkK) >= 0) t.rk = KK.renkK;
+      if (KK_SIRA.indexOf(KK.renkF) >= 0) t.rf = KK.renkF;
       if (KK.parmakT === 0 || KK.parmakT === 1) t.pg = KK.parmakT;
       if (KK.silme === 'y') t.sm = 'y';
       if (KK.sabit) t.y = { k: KK.sabit.k, x: +KK.sabit.x.toFixed(4), y: +KK.sabit.y.toFixed(4) };
@@ -3479,12 +3490,23 @@
     }
 
     /* ---------- seçimler ---------- */
+    /* KALEM / FOSFORLU AYRI RENK (16.12.2026) — öğretmen: «kalem ve fosforlu kalem renkleri birbirinden bağımsız olsun»:
+       KK.renk o anki rengi tutar; fosforlu ile kalem arasında geçerken öbürünün son rengi geri gelir (KK.renkK / KK.renkF).
+       Silgi, imleç, işaretçi son kalemin grubunda sayılır; ✓ ✗ rakam ok yazı kalem grubundadır. */
+    function kkFosGrup(a, son) { return a === 'f' || ((a === 's' || a === 'g' || a === 'lz') && son === 'f'); }
     function kkAracSec(a, renk) {
-      var once = KK.arac;
+      var once = KK.arac, onceF = kkFosGrup(KK.arac, KK.sonArac);
       if (a === 'g') { KK.arac = KK.arac === 'g' ? KK.sonArac : 'g'; }    /* imleç: aç / kapat (25.10.2026) */
       else if (a === 'lz') { KK.arac = KK.arac === 'lz' ? KK.sonArac : 'lz'; }   /* İŞARETÇİ: aç / kapat; kalem açılınca son araç */
       else if (a === 's') { KK.arac = KK.arac === 's' ? KK.sonArac : 's'; }
       else { KK.arac = KK.sonArac = a; if (a === 'k' && renk != null) KK.renk = renk; kkTercihYaz(); }
+      var yeniF = kkFosGrup(KK.arac, KK.sonArac);
+      if (onceF !== yeniF) {
+        if (onceF) { KK.renkF = KK.renk; if (KK_SIRA.indexOf(KK.renkK) >= 0) KK.renk = KK.renkK; }
+        else { KK.renkK = KK.renk; if (KK_SIRA.indexOf(KK.renkF) >= 0) KK.renk = KK.renkF; }
+        if (a === 'k' && renk != null) KK.renk = renk;
+        kkTercihYaz();
+      }
       if (KK.arac !== 's') kkSilgiImlec(null);
       if (KK.arac !== 'cy') { ceYaziBitir(true); ceKlavye(false); }   /* CEVAPLA: yazıdan çıkınca yazılan konur */
       kkPaletGuncelle();
@@ -3572,9 +3594,14 @@
     /* ---------- KALEM POPUP (13.12.2026): renk, boyut ve «daha» menüleri ---------- */
     function kkRenkSec(r) {
       if (KK_SIRA.indexOf(r) < 0) return;
-      KK.renk = r;
-      if (KK.arac === 's' || KK.arac === 'g' || KK.arac === 'lz' || KK.arac === 'ct' || KK.arac === 'cx') kkAracSec(KK.sonArac === 'f' ? 'f' : 'k');
-      else { kkTercihYaz(); kkPaletGuncelle(); }
+      if (KK.arac === 's' || KK.arac === 'g' || KK.arac === 'lz' || KK.arac === 'ct' || KK.arac === 'cx') {
+        var hf = KK.arac !== 'ct' && KK.arac !== 'cx' && KK.sonArac === 'f';
+        if (hf) KK.renkF = r; else KK.renkK = r;
+        KK.renk = r;
+        kkAracSec(hf ? 'f' : 'k');
+        KK.renk = r; if (hf) KK.renkF = r; else KK.renkK = r; kkTercihYaz(); kkPaletGuncelle();
+      }
+      else { KK.renk = r; if (KK.arac === 'f') KK.renkF = r; else KK.renkK = r; kkTercihYaz(); kkPaletGuncelle(); }
       if (KK.yazi && KK.yazi.el) { KK.yazi.r = r; KK.yazi.el.style.color = KK_RENK[r] || KK_RENK[1]; }
     }
     function kkAltYer(m, b) {                                        /* şeridin içindeki küçük menü: düğmenin altında (dikeyde yanında) */
