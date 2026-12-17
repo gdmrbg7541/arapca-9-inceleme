@@ -1379,7 +1379,7 @@ html.ds-ders .ds-ebd > .ds-yon.aktif { background: rgba(250, 204, 21, .14); box-
 /* LİSTEDEN ÜSTÜ ÇİZİLİR (09.12.2026): cevap açılınca listedeki kelimenin üstüne sağdan sola çizgi */
 .ds-vek .cv-ustciz { color: #D3121A; }
 .ds-vek.ds-rk:not(.ds-rkv) .cv-ustciz { color: var(--rk); }
-.ds-vek .cv-ustciz::before { content: ''; position: absolute; left: 0; right: 0; top: 30%; height: .3cqw; min-height: 2px; transform: translateY(-50%); background: currentColor; border-radius: .2cqw; transform-origin: right center; }   /* kelime kutusunun %30'u: harflerin gövdesi (taban çizgisi ~%37) */
+.ds-vek .cv-ustciz::before { content: ''; position: absolute; left: 0; right: 0; top: 30%; height: .3cqw; min-height: 2px; transform: translateY(-50%); background: currentColor; border-radius: .2cqw; transform-origin: right center; box-shadow: 0 0 0 .09cqw rgba(255, 255, 255, .9); }   /* beyaz kenar: koyu / pembe kutuda da seçilsin (17.12.2026, 7. sınıf s.141) · kelime kutusunun %30'u: harflerin gövdesi (taban çizgisi ~%37) */
 .ds-vek .ds-ciz.cv-ustciz::before { animation: dsCvUstCiz .45s ease-out both; }
 @keyframes dsCvUstCiz { from { transform: translateY(-50%) scaleX(0); } to { transform: translateY(-50%) scaleX(1); } }
 @media (prefers-reduced-motion: reduce) { .ds-vek .ds-ciz, .ds-vek .ds-ciz *, .ds-vek .ds-ciz.cv-ustciz::before { animation: none !important; } }
