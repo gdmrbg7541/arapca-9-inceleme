@@ -5229,12 +5229,28 @@
     var DS_CVO = 0, DS_CVOK = '', DS_CVSI = '';
     function dsCvOto() {                                               /* CEVAP VURGU: kendiliğinden — sıradaki kapalı cevap acs sn sonra */
       var si = DS.s + ':' + DS.i; if (si !== DS_CVSI) { DS_CVSI = si; DS.cvDur = null; }
-      var L = DS.aktif ? dsAdimlar(DS.s) : [], a = DS.i >= 0 ? L[DS.i] : null, n0 = (DS_CVA[si] || []).length, k = DS.aktif + ':' + si + ':' + n0 + ':' + DS.cvDur;
+      var L = DS.aktif ? dsAdimlar(DS.s) : [], a = DS.i >= 0 ? L[DS.i] : null, n0 = (DS_CVA[si] || []).length, k = DS.aktif + ':' + si + ':' + n0 + ':' + DS.cvDur + ':' + (a ? dsCvMod(a) : '');   /* kip değişince yeniden (19.12.2026) */
       if (k === DS_CVOK) return; DS_CVOK = k; clearTimeout(DS_CVO);
       if (!a || dsCvMod(a) !== 'oto' || dsIzleyen() || DS.cvDur === si) return;
       if (n0 >= dsCvN(a)) return;
       var s = DS.s, i = DS.i, sn = +a.acs > 0 ? +a.acs : 2;
+      if (dsCpTur(a) === 'iz') sn = dsIzBekle(s, i, a, n0 ? (DS_CVA[si] || [])[n0 - 1] : null);   /* YAZILIŞ SIRAYLA (19.12.2026): bitince sıradaki kelime */
       DS_CVO = setTimeout(function () { if (DS.aktif && DS.s === s && DS.i === i && !dsIzleyen()) dsCvIleri(a, 1); }, sn * 1000);
+    }
+    /* YAZILIŞ SIRAYLA (19.12.2026) — öğretmen: «cevap popup … etkinlik türlerine özel seçenekler olsun, mesela yazı etkinliklerinde her kelimeye
+       sırasıyla basılma gibi ilk kelimenin yazılış animasyonu açılsın zaten yaklaşıyor sonra bitince diğer kelimeye geçmesi gibi».
+       «kendiliğinden» kipinde yazılış birimi sabit acs saniye değil, açılan kelimenin kalemi bitince + «kelime arası» (izb, sn) beklenir. */
+    function dsIzSure(s, j, b) {                                       /* açılan yazılışın süresi (sn): en son biten çizgi */
+      var y = kkYuz(s), e = y && y.querySelector('.ds-cevap[data-ds="' + j + '"] .cv-iz[data-b="' + b + '"]'), t = 0;
+      if (!e) return 0;
+      [].forEach.call(e.querySelectorAll('[style]'), function (x) { var g = parseFloat(x.style.getPropertyValue('--g')) || 0, d = parseFloat(x.style.getPropertyValue('--s')) || 0.3; t = Math.max(t, g + d); });
+      return t;
+    }
+    function dsIzBekle(s, j, a, b) {
+      var ara = +a.izb >= 0 && a.izb !== '' && a.izb != null ? +a.izb : 0.8;
+      if (b == null) return 0.6;                                        /* ilk kelime: hemen */
+      if (!dsCvIzMi(s, j, b)) return +a.acs > 0 ? +a.acs : 2;
+      return dsIzSure(s, j, b) + ara;
     }
     /* YAZILIŞ (11.11.2026) — öğretmen: "silik verilen kelimelerin üstünden geçme etkinliği var, oraya harflerin üzerinden
        geçerek kelimeyi doğru bi şekilde sağdan sola doğru yazma animasyonu ekleyelim". Cevap türü «iz»: kutuya göre (0–1)
@@ -7054,7 +7070,9 @@
           return false;
         });
       });
-      if (sec && basitSayfa(sec.s)) return null;                         /* BASİT MOD: ses düğmesi yalnız sesi çalar */
+      /* KAREKOD = YÖNERGE (18.12.2026) — öğretmen: «bi yönergeye tıklayınca zoom falan oluyor ya, ses karekoduna basınca da aynı
+         olmalı»: basit modda da ses düğmesi, bağlı olduğu etkinliğin yönergesine dokunmuşçasına davranır (eskiden yalnız sesi çalardı) */
+      if (sec && basitSayfa(sec.s)) sec.basit = 1;
       return sec;
     }
     /* YALNIZ DÜĞMEYE DOKUNUŞ (26.11.2026) — öğretmen: "sunum moduna girebilmek için sarı vurgulu yönergeye veya ilgili karekoda
@@ -7076,6 +7094,11 @@
         if (!(bas.x >= rr.left - 3 && bas.x <= rr.right + 3 && bas.y >= rr.top - 3 && bas.y <= rr.bottom + 3)) { e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation(); return; }
         if (!dsVeri() || !dsYetki() || dsIzleyen()) return;
         var yz = b.closest('.yuz'), h = dsSesEtkinlik(+b.dataset.k, yz ? +yz.getAttribute('data-sayfa') : 0); if (!h) return;
+        if (h.basit) {                                                   /* KAREKOD = YÖNERGE: basit modda yönerge tercihi ne ise o */
+          var yon = basitTercih().yon;
+          if (yon === 'yok') return;                                     /* «hiçbir şey»: ses her zamanki gibi çalar */
+          if (yon === 'yaklas') { basitYaklas(h.s, h.g); return; }      /* «yalnız yaklaş»: etkinliğe yaklaşır, ses de çalar */
+        }
         e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
         try { dsSorKapat(); } catch (x) { }
         dsEbBasla(h.s, h.g);
@@ -8428,6 +8451,26 @@
     var DS_CP_RK = [['', 'kitabın'], ['#ee1b22', 'kırmızı'], ['#1747a6', 'mavi'], ['#1e8e3e', 'yeşil'], ['#1f2937', 'siyah'], ['#7c3aed', 'mor']];
     var DS_CP_KC = [['bekle', 'dokununca aç, sonra sıradaki'], ['oto', 'kendiliğinden aç, sonra sıradaki'], ['akis', 'beklemeden sür']];   /* KISIM CEVAP SEÇENEĞİ */
     var DS_CP_HZ = [[0.5, 'çok yavaş'], [0.75, 'yavaş'], [1, 'orta'], [1.5, 'hızlı'], [2, 'çok hızlı']];
+    /* TÜRE ÖZEL CEVAP SEÇENEKLERİ (19.12.2026) — öğretmen: «etkinlik türlerine özel seçenekler olsun». Açılış satırı etkinliğin türüyle
+       anlatılır (yazılış: kelime kelime; eşleştirme: eş eş; boşluk: boşluk boşluk …); yazılışta «kelime arası» bekleme de seçilir. */
+    var DS_CP_TUR = {
+      iz: ['Yazılış', [['dok', 'kelimeye dokununca'], ['tek', 'her basışta sıradaki kelime'], ['oto', 'kelime kelime, bitince sıradaki'], ['hepsi', 'hepsi birden']]],
+      match: ['Eşleştirme', [['dok', 'eşe dokununca'], ['tek', 'her basışta bir eş'], ['oto', 'eş eş kendiliğinden'], ['hepsi', 'hepsi birden']]],
+      kav: ['Kelime avı', [['dok', 'kelimeye dokununca'], ['tek', 'her basışta bir kelime'], ['oto', 'kelime kelime kendiliğinden'], ['hepsi', 'hepsi birden']]],
+      fill: ['Boşluklar', [['dok', 'boşluğa dokununca'], ['tek', 'her basışta sıradaki boşluk'], ['oto', 'boşluk boşluk kendiliğinden'], ['hepsi', 'hepsi birden']]],
+      tf: ['Doğru / yanlış', [['dok', 'cümleye dokununca'], ['tek', 'her basışta sıradaki cümle'], ['oto', 'cümle cümle kendiliğinden'], ['hepsi', 'hepsi birden']]],
+      pick: ['Seçme', [['dok', 'seçeneğe dokununca'], ['tek', 'her basışta sıradaki'], ['oto', 'sırayla kendiliğinden'], ['hepsi', 'hepsi birden']]],
+      svg: ['Resimler', [['dok', 'resme dokununca'], ['tek', 'her basışta sıradaki resim'], ['oto', 'sırayla kendiliğinden'], ['hepsi', 'hepsi birden']]]
+    };
+    var DS_CP_IZB = [[0, 'beklemeden'], [0.8, 'kısa'], [2, '2 sn'], [4, '4 sn']];
+    var DS_CP_ACS = [[1, '1 sn'], [2, '2 sn'], [3, '3 sn'], [5, '5 sn']];
+    function dsCpTur(a) {                                              /* etkinliğin cevap türü (en çok birimi olan) */
+      var Q = a && a.t === 'cevap' ? dsCevapVeri(a) : null; if (!Q) return '';
+      var say = {};
+      dsCvBirimler(Q).forEach(function (u) { var m = /^(\d+):/.exec(u.k), q = m && Q[+m[1]]; if (!q) return; var t = q.t === 'pick' && dsKav(q) ? 'kav' : q.t === 'seq' ? 'fill' : q.t; say[t] = (say[t] || 0) + 1; });
+      var en = '', n = 0; Object.keys(say).forEach(function (t) { if (say[t] > n) { n = say[t]; en = t; } });
+      return en;
+    }
     function dsCpAdim() {                                              /* o anki etkinliğin cevap adımı (veri olan) */
       if (!DS.aktif || dsIzleyen() || DS.i < 0) return -1;
       var L = dsAdimlar(DS.s), e = dsKsEb(), son = L.length, j, bul = -1;
@@ -8444,7 +8487,11 @@
       var eb = L[dsKsEb()], ad = eb && eb.ad ? String(eb.ad).replace(/^(\d+)\..*$/, '$1. etkinlik') : 'Cevap';
       var h = '<button type="button" class="ds-cp-ok" data-cp="ok" aria-label="Cevap ayarları">' + (DS_CP.acik ? '›' : '‹') + '<span>Cevap</span></button>' +
         '<div class="ds-cp-ic"><b class="ds-cp-bas">Cevap ayarları <small>' + kkEsc(ad) + ' · yalnız bu ders</small></b>' +
-        '<div class="ds-cp-sat"><i>Açılış</i>' + DS_CP_AC.map(function (b) { return dsCpTus('ac', b[0], b[1], ac === b[0]); }).join('') + '</div>' +
+        (function () { var tr = DS_CP_TUR[dsCpTur(a)], ba = tr ? tr[0] : 'Açılış', B = tr ? tr[1] : DS_CP_AC;   /* TÜRE ÖZEL CEVAP SEÇENEKLERİ */
+          var h2 = '<div class="ds-cp-sat"><i>' + kkEsc(ba) + '</i>' + B.map(function (b) { return dsCpTus('ac', b[0], b[1], ac === b[0]); }).join('') + '</div>';
+          if (ac === 'oto' && dsCpTur(a) === 'iz') { var izb = a.izb != null && a.izb !== '' ? +a.izb : 0.8; h2 += '<div class="ds-cp-sat"><i>Kelime arası</i>' + DS_CP_IZB.map(function (b) { return dsCpTus('izb', b[0], b[1], Math.abs(izb - b[0]) < 0.001); }).join('') + '</div>'; }
+          else if (ac === 'oto') { var acs = +a.acs > 0 ? +a.acs : 2; h2 += '<div class="ds-cp-sat"><i>Ara</i>' + DS_CP_ACS.map(function (b) { return dsCpTus('acs', b[0], b[1], Math.abs(acs - b[0]) < 0.001); }).join('') + '</div>'; }
+          return h2; })() +
         (ac !== 'hepsi' ? '<div class="ds-cp-sat"><i>Vurgu</i>' + DS_CP_AV.map(function (b) { return dsCpTus('av', b[0], b[1], av === b[0]); }).join('') + '</div>' : '') +
         '<div class="ds-cp-sat"><i>Renk</i>' + DS_CP_RK.map(function (b) { return dsCpTus('rk', b[0], b[1], rk === b[0], b[0] ? '<em style="background:' + b[0] + '"></em>' : ''); }).join('') + '</div>' +
         (function () { var ka = dsKcAdim(); if (!ka) return ''; var km = /^(oto|akis)$/.test(ka.kcm || '') ? ka.kcm : 'bekle';   /* KISIM CEVAP SEÇENEĞİ */
@@ -8469,6 +8516,8 @@
         var ka = dsKcAdim(); if (ka) { if (v === 'bekle') delete ka.kcm; else ka.kcm = v; }
         if (dsKcGecerli() && DS_KC.bek >= 0) dsKcMod(DS_KC.bek);
       }
+      else if (t === 'izb') { a.izb = +v; DS_CVOK = ''; dsCvOto(); }   /* TÜRE ÖZEL: kelime arası */
+      else if (t === 'acs') { a.acs = +v; DS_CVOK = ''; dsCvOto(); }
       else if (t === 'hz') { (dsCevapVeri(a) || []).forEach(function (q) { if (q && q.t === 'iz') q.hz = +v; }); dsCpYenile(j, false); }
       dsCpCiz(j);
     }

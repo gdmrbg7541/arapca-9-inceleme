@@ -1458,3 +1458,9 @@ html.yanli:not(.mobil) .ua-alt > .git .git-tus { width: 36px; height: 36px; bord
   html.yanli:not(.mobil) .yan-kapat svg { width: 28px; height: 28px; }
   html.yanli.dar:not(.yan-gecici):not(.mobil) .yan-kapat { width: 46px; }
 }
+
+/* YALNIZ SESLİ ŞARKI (19.12.2026): görüntüsüz dosyada siyah kutu yerine açık zemin, nota, başlık */
+#pVideo.kv-sesli .video-alan { background: radial-gradient(circle at 50% 38%, #fff7ed 0, #fde2cf 55%, #f6c2a8 100%) !important; }
+#pVideo.kv-sesli .video-alan video { opacity: 0; }   /* görüntü yok: videonun siyah zemini örtmesin */
+#pVideo.kv-sesli .video-alan::before { content: '♫'; position: absolute; left: 50%; top: 40%; transform: translate(-50%, -50%); font-size: min(22vh, 18vw); line-height: 1; color: #e0785a; opacity: .9; pointer-events: none; }
+#pVideo.kv-sesli .video-alan::after { content: attr(data-baslik); position: absolute; left: 0; right: 0; top: 64%; text-align: center; font-size: clamp(18px, 3.4vh, 34px); font-weight: 600; line-height: 1.2; color: #7c2d12; pointer-events: none; }
