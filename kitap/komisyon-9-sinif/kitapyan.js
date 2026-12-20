@@ -1773,6 +1773,40 @@
       M.cek.scrollTop = 0;
     }
   }
+  /* EKRANI ÇEVİR (21.12.2026) — öğretmen: «telefonu çevirme özelliğinden bağımsız olarak yatay veya dikey kullanabilelim».
+     Telefonda düğme: tam ekrana geçip ekranı yatay / dikey kilitler (Screen Orientation API; Android Chrome, Samsung İnternet…).
+     iPhone / iPad tarayıcıları kilidi desteklemediği için orada düğme yok. Tam ekrandan çıkınca kilit de kalkar. */
+  function donVar() {
+    var ua = navigator.userAgent || '';
+    if (/iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) return false;
+    var el = document.documentElement;
+    return !!(window.screen && screen.orientation && screen.orientation.lock && (el.requestFullscreen || el.webkitRequestFullscreen));
+  }
+  function donYatayMi() {
+    try { if (screen.orientation && screen.orientation.type) return screen.orientation.type.indexOf('landscape') === 0; } catch (e) { }
+    return window.innerWidth > window.innerHeight;
+  }
+  function donBilgi(t) {
+    var b = document.querySelector('.mm-don-bilgi');
+    if (!b) { b = document.createElement('div'); b.className = 'mm-don-bilgi'; b.setAttribute('role', 'status'); document.body.appendChild(b); }
+    b.textContent = t; b.classList.add('gor'); clearTimeout(b._z); b._z = setTimeout(function () { b.classList.remove('gor'); }, 3200);
+  }
+  function donKur(ust) {
+    if (!donVar()) return;
+    var d = document.createElement('button'); d.type = 'button'; d.className = 'tus mm-don';
+    d.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7.5" y="3" width="9" height="15" rx="1.8" transform="rotate(-90 12 12)"/><path d="M4.5 8.5a8 8 0 0 1 6-5.2"/><path d="M8.6 2.2l1.9 1.1-1.1 1.9"/><path d="M19.5 15.5a8 8 0 0 1-6 5.2"/><path d="M15.4 21.8l-1.9-1.1 1.1-1.9"/></svg><span>Çevir</span>';
+    function yazi() { var y = donYatayMi(); d.title = y ? 'Dikey kullan' : 'Yatay kullan'; d.setAttribute('aria-label', d.title); }
+    yazi();
+    window.addEventListener('resize', yazi);
+    d.addEventListener('click', function () {
+      var hedef = donYatayMi() ? 'portrait' : 'landscape', el = document.documentElement, tam = document.fullscreenElement || document.webkitFullscreenElement;
+      var gir = tam ? Promise.resolve() : Promise.resolve((el.requestFullscreen || el.webkitRequestFullscreen).call(el, { navigationUI: 'hide' }));
+      gir.then(function () { return screen.orientation.lock(hedef); })
+        .then(function () { setTimeout(function () { yazi(); try { window.dispatchEvent(new Event('resize')); } catch (e) { } }, 300); })
+        .catch(function () { donBilgi('Bu tarayıcı ekranı çeviremiyor. Telefonun «otomatik döndür» ayarını açıp telefonu çevirin.'); });
+    });
+    ust.appendChild(d);
+  }
   function kur() {
     var ust = document.querySelector('.ust'), araclar = ust && ust.querySelector('.araclar');
     if (!ust || !araclar) return false;
@@ -1784,7 +1818,7 @@
     cek.appendChild(bolum('arac', 'Araçlar', IK.arac));
     cek.appendChild(bolum('gez', 'Ünite ve sayfa', IK.gez));
     var ort = document.createElement('div'); ort.className = 'mm-ort';
-    ust.appendChild(hizli); ust.appendChild(dugme); ust.appendChild(cek);
+    ust.appendChild(hizli); donKur(ust); ust.appendChild(dugme); ust.appendChild(cek);
     document.body.appendChild(ort);
     M = { ust: ust, araclar: araclar, cek: cek, ort: ort, hizli: hizli, dugme: dugme, yer: {} };
     dugme.addEventListener('click', function () { cekmece(!H.classList.contains('mm-acik')); });
@@ -1820,6 +1854,9 @@
     });
     /* yazısı olmayan araç düğmesine (Kalem gibi) kısa ad */
     if (mob) [].forEach.call(M.araclar.querySelectorAll('.tus'), function (b) {
+      /* «KALEM KALEM» (21.12.2026): kısa ad konduktan sonra düğmeye kendi yazısı geldiyse kısa ad kalkar */
+      var et0 = b.querySelector('.mm-et');
+      if (et0 && [].some.call(b.children, function (c) { return c !== et0 && c.tagName === 'SPAN' && !c.classList.contains('kk-ust-x') && c.textContent.trim(); })) { et0.parentNode.removeChild(et0); return; }
       if (b.querySelector('.mm-et') || [].some.call(b.children, function (c) { return c.tagName === 'SPAN' && !c.classList.contains('kk-ust-x') && c.textContent.trim(); })) return;
       var t = (b.getAttribute('aria-label') || b.getAttribute('title') || '').replace(/\s*\([^)]*\)\s*$/, '').split(/[—\-:,\/]/)[0].trim();
       if (!t) return;
@@ -1832,6 +1869,8 @@
     H.classList.toggle('mobil', !genis);
     if (genis) cekmece(false);
     yerlestir();
+    /* YATAY TELEFON (21.12.2026): çubuklar yer değiştirince kitap yeniden ölçülsün (açılışta küçük kalıyordu) */
+    requestAnimationFrame(function () { try { window.dispatchEvent(new Event('resize')); } catch (e) { } });
   }
   function basla() {
     if (!kur()) return;

@@ -1464,3 +1464,41 @@ html.yanli:not(.mobil) .ua-alt > .git .git-tus { width: 36px; height: 36px; bord
 #pVideo.kv-sesli .video-alan video { opacity: 0; }   /* görüntü yok: videonun siyah zemini örtmesin */
 #pVideo.kv-sesli .video-alan::before { content: '♫'; position: absolute; left: 50%; top: 40%; transform: translate(-50%, -50%); font-size: min(22vh, 18vw); line-height: 1; color: #e0785a; opacity: .9; pointer-events: none; }
 #pVideo.kv-sesli .video-alan::after { content: attr(data-baslik); position: absolute; left: 0; right: 0; top: 64%; text-align: center; font-size: clamp(18px, 3.4vh, 34px); font-weight: 600; line-height: 1.2; color: #7c2d12; pointer-events: none; }
+
+/* YATAY TELEFON (21.12.2026) — öğretmen: «mobil yatayda iki sayfanın mümkün olduğunca büyük olmasını istiyorum … menüleri masaüstü
+   sürümündekine benzer ve minimal yap». Yatay telefonda üst ve alt çubuk kalkar; masaüstündeki gibi solda ince bir simge şeridi
+   (İçindekiler · Ders · Menü, altta sayfa numarası) kalır, kitap bütün yüksekliği kullanır. */
+@media (max-height: 520px) and (orientation: landscape) and (min-width: 560px) {
+  html.mobil { --yt-en: 50px; }
+  html.mobil header.ust { top: 0 !important; left: 0; right: auto; bottom: 0; width: var(--yt-en); height: auto !important;
+    flex-direction: column; align-items: center; justify-content: flex-start; padding: 10px 0 0 !important; gap: 6px;
+    border-bottom: 0; border-right: 1px solid #E8ECF2; box-shadow: none; }
+  html.mobil header.ust .marka { display: none !important; }
+  html.mobil header.ust .mm-hizli { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  html.mobil header.ust .mm-hizli .tus, html.mobil header.ust .mm-dugme { width: 40px !important; height: 40px !important; padding: 0 !important;
+    min-width: 0; justify-content: center; }
+  html.mobil header.ust .mm-hizli .tus > span, html.mobil header.ust .mm-dugme > span { display: none !important; }
+  html.mobil .sahne { top: 0 !important; left: var(--yt-en); bottom: 0; }
+  html.mobil .ok.sol { left: calc(var(--yt-en) + 4px); }
+  html.mobil .ok.sag { right: 4px; }
+  /* alt çubuk: yalnız sayfa numarası, şeridin dibinde */
+  html.mobil footer.alt { left: 0; right: auto; bottom: 0; width: var(--yt-en); height: 46px !important; padding: 0 !important;
+    background: transparent; border: 0; box-shadow: none; justify-content: center; }
+  html.mobil footer.alt .kz-cubuk, html.mobil footer.alt .kz-dugmeler, html.mobil footer.alt .kz-uniteler { display: none !important; }
+  html.mobil footer.alt .kaydirac { justify-content: center; }
+  html.mobil footer.alt #sayfaEt { min-width: 0; width: var(--yt-en); font-size: 11.5px; line-height: 1.15; white-space: normal; word-break: break-word; }
+  /* Menü çekmecesi: şeridin yanında, tam boy */
+  html.mobil .mm-cekmece { position: fixed; top: 8px; bottom: 8px; left: calc(var(--yt-en) + 8px); right: auto; margin: 0;
+    width: min(400px, calc(100vw - var(--yt-en) - 16px)); max-height: none; transform: translateX(-8px); }
+}
+/* EKRANI ÇEVİR (21.12.2026): telefonda yatay / dikey düğmesi */
+.mm-don, html:not(.mobil) .mm-don { display: none !important; }
+html.mobil .mm-don { display: inline-flex !important; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; flex: none; }
+html.mobil .mm-don > span { display: none; }
+html.mobil .mm-don svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+@media (max-height: 520px) { html.mobil .mm-don { height: 36px; } }
+@media (max-height: 520px) and (orientation: landscape) and (min-width: 560px) { html.mobil header.ust .mm-don { width: 40px; height: 40px; } }
+.mm-don-bilgi { position: fixed; left: 50%; bottom: 72px; transform: translateX(-50%) translateY(8px); z-index: 2147483000; max-width: min(92vw, 420px);
+  background: #1F2430; color: #fff; font-size: 14px; line-height: 1.35; padding: 10px 14px; border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,.25);
+  opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; text-align: center; }
+.mm-don-bilgi.gor { opacity: 1; transform: translateX(-50%); }
