@@ -2569,3 +2569,23 @@ html:not(.yanli) header.ust { visibility: hidden; animation: kzUstGec 0s linear 
 .ks-hzp-tut em { position: absolute; bottom: calc(100% + 6px); left: 50%; transform: translateX(-50%); font: 700 15px/1 'Segoe UI', system-ui, sans-serif;
   font-style: normal; font-variant-numeric: tabular-nums; color: #fff; background: #13897C; padding: 4px 8px; border-radius: 8px; white-space: nowrap; }
 @media (prefers-reduced-motion: reduce) { .ks-hzp { animation: none; } }
+
+/* KALEM POPUP TELEFONA SIĞAR (20.12.2026) — öğretmen: «mobilde kalem popup daha küçük olsun sığmıyor»: 375 px'te 440 px'lik şerit taşıyordu,
+   sağdaki silgi / geri al / yinele ekran dışında kalıyordu. Dar ekranda düğmeler ve aralıklar küçülür (360 px'te de sığar). */
+@media (max-width: 480px) {
+  .kk-serit:not(.kk-arac-kip):not(.kk-kucuk):not(.kk-dikey) { gap: 1px !important; padding: 3px 5px 3px 2px !important; }
+  .kk-serit:not(.kk-arac-kip):not(.kk-kucuk):not(.kk-dikey) .kk-sg { gap: 2px !important; padding-right: 2px !important; }
+  .kk-serit:not(.kk-arac-kip):not(.kk-kucuk):not(.kk-dikey) > .kk-isler { padding-left: 4px !important; margin-left: 1px !important; }
+  .kk-serit:not(.kk-arac-kip):not(.kk-kucuk):not(.kk-dikey) .kk-s.kk-tut { width: 18px !important; min-width: 18px !important; height: 32px !important; }
+  .kk-serit:not(.kk-arac-kip):not(.kk-kucuk):not(.kk-dikey) .kk-s.kk-kapa { width: 26px !important; min-width: 26px !important; height: 32px !important; }
+  .kk-serit:not(.kk-arac-kip):not(.kk-kucuk):not(.kk-dikey) .kk-s.kk-tur { width: 30px !important; height: 30px !important; border-radius: 10px !important; }
+  .kk-serit:not(.kk-arac-kip):not(.kk-kucuk):not(.kk-dikey) .kk-s.kk-r { width: 21px !important; height: 21px !important; min-width: 21px !important; }
+  .kk-serit:not(.kk-arac-kip):not(.kk-kucuk):not(.kk-dikey) .kk-s.kk-daha { width: 24px !important; min-width: 24px !important; height: 30px !important; }
+  .kk-serit:not(.kk-arac-kip):not(.kk-kucuk):not(.kk-dikey) .kk-isler .kk-s { width: 29px !important; min-width: 29px !important; height: 30px !important; }
+  .kk-serit:not(.kk-arac-kip):not(.kk-kucuk):not(.kk-dikey) .kk-s svg { width: 18px !important; height: 18px !important; }
+}
+@media (max-width: 370px) {
+  .kk-serit:not(.kk-arac-kip):not(.kk-kucuk):not(.kk-dikey) .kk-s.kk-r { width: 19px !important; height: 19px !important; min-width: 19px !important; }
+  .kk-serit:not(.kk-arac-kip):not(.kk-kucuk):not(.kk-dikey) .kk-isler .kk-s { width: 27px !important; min-width: 27px !important; }
+  .kk-serit:not(.kk-arac-kip):not(.kk-kucuk):not(.kk-dikey) .kk-s.kk-tur { width: 28px !important; height: 28px !important; }
+}
