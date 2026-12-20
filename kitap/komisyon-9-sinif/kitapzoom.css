@@ -2540,3 +2540,32 @@ html:not(.yanli) header.ust { visibility: hidden; animation: kzUstGec 0s linear 
 /* VURGU HARFİ KAPATMASIN (16.12.2026, Padlet: 7/1 genel, 6/2 s.15, 7/6 s.157 ve 165): turuncu çizgi / numara aynı renkte,
    ama alttaki harf ve hareke içinden görünür (çarpma karışımı perdede: perde kendi katmanı olduğu için çocukta işlemez) */
 .yuz > .ksv-perde:not(.ksv-karsi) { mix-blend-mode: multiply; }
+
+/* KIRMIZI ÇARPI + HASSAS HIZ (20.12.2026) — öğretmen: «ses kısımlarındaki çarpı da kırmızı dolgulu olsun … 0,50 ile 1 arasında 25 kademelik
+   hassas hız ayarı … duraklatma tuşunun yanında … tıklayınca popup … ses kısımlarının üstünde yatay olarak geniş … başka hız rakamı olmasın» */
+.calar.ks-ses > .kapat { background: #E5484D; color: #fff; border-radius: 50%; font-size: 24px; font-weight: 600; box-shadow: 0 1px 3px rgba(229, 72, 77, .35); }
+.calar.ks-ses > .kapat:hover { background: #C9363B; color: #fff; }
+.calar.ks-ses { overflow: visible; }
+.ks-hzd { flex: none; height: 40px; min-width: 40px; padding: 0 11px 0 8px; border-radius: 20px; border: 1.5px solid #CFE3DF; background: #fff; color: #13897C;
+  display: inline-flex; align-items: center; gap: 5px; cursor: pointer; font: 600 15px/1 'Segoe UI', system-ui, sans-serif; font-variant-numeric: tabular-nums; align-self: center; }
+.ks-hzd svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; pointer-events: none; }
+.ks-hzd svg circle { fill: currentColor; stroke: none; }
+.ks-hzd span { pointer-events: none; }
+.ks-hzd:hover { background: #F1F8F6; }
+.ks-hzd.ks-hzd-yavas { background: #13897C; border-color: #13897C; color: #fff; }
+.ks-hzd.acik { box-shadow: 0 0 0 3px rgba(19, 137, 124, .25); }
+.ks-hzp { position: absolute; left: 0; right: 0; bottom: calc(100% + 8px); z-index: 5; background: #fff; border-radius: 16px; padding: 34px 26px 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .18), 0 0 0 1px rgba(0, 0, 0, .05); animation: ksHzpGir .16s ease-out; }
+.ks-hzp[hidden] { display: none; }
+@keyframes ksHzpGir { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.ks-hzp-cizgi { position: relative; height: 34px; cursor: pointer; touch-action: none; outline: none; }
+.ks-hzp-cizgi:focus-visible .ks-hzp-tut { box-shadow: 0 0 0 4px rgba(19, 137, 124, .3), 0 2px 6px rgba(0, 0, 0, .25); }
+.ks-hzp-ray { position: absolute; left: 0; right: 0; top: 50%; height: 8px; margin-top: -4px; border-radius: 4px; background: #E3E8E7; }
+.ks-hzp-dolu { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 4px; background: #13897C; }
+.ks-hzp-ray i { position: absolute; top: 50%; width: 2px; height: 10px; margin: -5px 0 0 -1px; border-radius: 1px; background: #B8C4C6; }
+.ks-hzp-ray i.ks-hzp-b { height: 16px; margin-top: -8px; background: #8A969C; }
+.ks-hzp-tut { position: absolute; top: 50%; width: 26px; height: 26px; margin: -13px 0 0 -13px; border-radius: 50%; background: #fff; border: 3px solid #13897C;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .25); pointer-events: none; }
+.ks-hzp-tut em { position: absolute; bottom: calc(100% + 6px); left: 50%; transform: translateX(-50%); font: 700 15px/1 'Segoe UI', system-ui, sans-serif;
+  font-style: normal; font-variant-numeric: tabular-nums; color: #fff; background: #13897C; padding: 4px 8px; border-radius: 8px; white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { .ks-hzp { animation: none; } }

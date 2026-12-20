@@ -10018,6 +10018,7 @@
         K.oyn = document.createElement('button'); K.oyn.type = 'button'; K.oyn.className = 'ks-oyn'; K.oyn.innerHTML = KS_IK.oyn;
         K.oyn.setAttribute('aria-label', 'Oynat'); K.oyn.title = 'Oynat / duraklat';
         kap.insertBefore(K.oyn, x); kap.insertBefore(K.sureEl, x);
+        ksHzdKur(K);                                                    /* HASSAS HIZ (20.12.2026) */
         kap.appendChild(alan);
         kap.classList.add('ks-ses');
         K.oyn.addEventListener('click', function (e) {
@@ -10101,6 +10102,66 @@
       if (hk) { h.style.left = hk[0] + '%'; h.style.width = (hk[2] - hk[0]) + '%'; h.style.top = hk[1] + '%'; h.style.height = (hk[3] - hk[1]) + '%'; }
       else { h.style.left = x1 + '%'; h.style.width = (x2 - x1) + '%'; h.style.top = Math.max(0, y1 - hb - 1.1) + '%'; h.style.height = hb + '%'; }
       ksHizYaz(K, h);
+    }
+    /* HASSAS HIZ (20.12.2026) — öğretmen: «seslerin hızına müdahale edebileceğimiz 0,50 ile 1 arasında 25 kademelik bi hassas hız ayarı …
+       duraklatma tuşunun yanında olsun, tıklayınca popup şeklinde çıksın ve ses kısımlarının üstünde yatay olarak geniş olsun, ses hız
+       çizgisinde hız kaçsa onun bilgisi olsun, başka hız rakamı olmasın». Kademe 0,02 (0,50 → 1,00: 25 adım). Seçilen hız takip hız
+       çubuğuyla aynı yere yazılır (kitap_hiz|<ses>): o ses her açılışta bu hızla çalar. */
+    var KS_HZD_ADIM = 0.02;
+    function ksHzdYazi(v) { v = Math.round(v * 100) / 100; return (v === 1 ? '1' : v.toFixed(2).replace('.', ',')) + '×'; }
+    function ksHzdKur(K) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'ks-hzd';
+      b.title = 'Ses hızı'; b.setAttribute('aria-label', 'Ses hızı'); b.setAttribute('aria-haspopup', 'dialog'); b.setAttribute('aria-expanded', 'false');
+      b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 16.5a8 8 0 1 1 15 0"/><path d="M12 15.5l4-5.5"/><circle cx="12" cy="15.5" r="1.6"/></svg><span></span>';
+      K.kap.insertBefore(b, K.oyn.nextSibling); K.hzd = b;
+      var pp = document.createElement('div'); pp.className = 'ks-hzp'; pp.hidden = true;
+      pp.setAttribute('role', 'dialog'); pp.setAttribute('aria-label', 'Ses hızı');
+      var cz = ''; for (var i = 0; i <= 25; i++) cz += '<i style="left:' + (i * 4) + '%"' + (i % 5 ? '' : ' class="ks-hzp-b"') + '></i>';
+      pp.innerHTML = '<div class="ks-hzp-cizgi" role="slider" tabindex="0" aria-label="Ses hızı" aria-valuemin="0.5" aria-valuemax="1">' +
+        '<div class="ks-hzp-ray"><b class="ks-hzp-dolu"></b>' + cz + '</div><span class="ks-hzp-tut"><em></em></span></div>';
+      K.kap.appendChild(pp); K.hzp = pp;
+      var cz2 = pp.querySelector('.ks-hzp-cizgi'), ray = pp.querySelector('.ks-hzp-ray');
+      var koy = function (v) {
+        v = Math.max(0.5, Math.min(1, Math.round((v - 0.5) / KS_HZD_ADIM) * KS_HZD_ADIM + 0.5)); v = Math.round(v * 100) / 100;
+        var an = ksAnah(K.src); KS_HZ[an] = v; try { localStorage.setItem('kitap_hiz|' + an, String(v)); } catch (x) { }
+        try { K.el.playbackRate = v; } catch (x) { }
+        ksHzdYaz(K);
+        try { var hh = K.vel && K.vel.parentNode && K.vel.parentNode.querySelector('.ks-hiz'); if (hh) ksHizYaz(K, hh); } catch (x) { }
+      };
+      var sur = function (e) { var r = ray.getBoundingClientRect(); koy(0.5 + 0.5 * Math.max(0, Math.min(1, (e.clientX - r.left) / Math.max(1, r.width)))); };
+      cz2.addEventListener('pointerdown', function (e) { e.preventDefault(); e.stopPropagation(); cz2._s = 1; try { cz2.setPointerCapture(e.pointerId); } catch (x) { } sur(e); });
+      cz2.addEventListener('pointermove', function (e) { if (cz2._s) { e.preventDefault(); e.stopPropagation(); sur(e); } });
+      ['pointerup', 'pointercancel'].forEach(function (n) { cz2.addEventListener(n, function (e) { cz2._s = 0; e.stopPropagation(); }); });
+      var ac = function (a) {
+        pp.hidden = !a; b.setAttribute('aria-expanded', a ? 'true' : 'false'); b.classList.toggle('acik', a);
+        if (a) { ksHzdYaz(K); document.addEventListener('pointerdown', dis, true); try { cz2.focus({ preventScroll: true }); } catch (x) { } }
+        else document.removeEventListener('pointerdown', dis, true);
+      };
+      var dis = function (e) { if (!pp.hidden && !pp.contains(e.target) && !b.contains(e.target)) ac(false); };
+      cz2.addEventListener('keydown', function (e) {
+        var v = Math.min(1, dsSesHizi(K.src)), k = e.key, y = null;
+        if (k === 'ArrowRight' || k === 'ArrowUp') y = v + KS_HZD_ADIM; else if (k === 'ArrowLeft' || k === 'ArrowDown') y = v - KS_HZD_ADIM;
+        else if (k === 'Home') y = 0.5; else if (k === 'End') y = 1; else if (k === 'Escape' || k === 'Esc') { ac(false); b.focus(); }
+        else return;
+        e.preventDefault(); e.stopPropagation(); if (y != null) koy(y);
+      });
+      ['click', 'dblclick', 'touchstart', 'mousedown'].forEach(function (n) { pp.addEventListener(n, function (e) { e.stopPropagation(); }); });
+      b.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); ac(pp.hidden); });
+      K.el.addEventListener('emptied', function () { ac(false); });
+      ksHzdYaz(K);
+    }
+    function ksHzdYaz(K) {
+      if (!K.hzd) return;
+      var v = 1; try { v = dsSesHizi(K.src) || 1; } catch (e) { }
+      var y = ksHzdYazi(v), sp = K.hzd.lastChild; if (sp.textContent !== y) sp.textContent = y;
+      K.hzd.classList.toggle('ks-hzd-yavas', Math.abs(v - 1) > 0.004);
+      try { var o = getComputedStyle(K.oyn).order; if (K.hzd.style.order !== o) K.hzd.style.order = o; } catch (e) { }
+      if (K.hzp && !K.hzp.hidden) {
+        var o2 = Math.max(0, Math.min(100, (Math.min(1, v) - 0.5) * 200));
+        K.hzp.querySelector('.ks-hzp-dolu').style.width = o2 + '%';
+        var t = K.hzp.querySelector('.ks-hzp-tut'); t.style.left = o2 + '%'; t.firstChild.textContent = y;
+        var c = K.hzp.querySelector('.ks-hzp-cizgi'); c.setAttribute('aria-valuenow', String(v)); c.setAttribute('aria-valuetext', y);
+      }
     }
     function dsSesHizi(src) {
       try {
@@ -10217,7 +10278,8 @@
         if (oy !== K.oy) { K.oy = oy; K.oyn.innerHTML = oy ? KS_IK.dur : KS_IK.oyn; K.oyn.setAttribute('aria-label', oy ? 'Duraklat' : 'Oynat'); K.oyn.classList.toggle('calan', oy); }
       }
       if (!el.paused && !el.ended) dsSesle(K);                           /* SESLE İLERLEME: ders modunda ses çaldıkça adımlar */
-      try { var hzK = dsSesHizi(src); if (Math.abs((el.playbackRate || 1) - hzK) > 0.004) el.playbackRate = hzK; } catch (e) { }   /* SES HIZI (06.12.2026) */
+      try { var hzK = dsSesHizi(src); if (Math.abs((el.playbackRate || 1) - hzK) > 0.004) el.playbackRate = hzK; } catch (e) { }
+      if (K.hzd) ksHzdYaz(K);                                          /* HASSAS HIZ (20.12.2026) */   /* SES HIZI (06.12.2026) */
     }
     /* SESLE İLERLEME (31.10.2026) — öğretmen: "yakınlaşma birden fazla eklenebiliyor ama ilk yakınlaşma bittiğinde ve 2.
        yakınlaşma başlaması gerekirken olmuyor". Ders modunda bir ses adımının sesi çalarken, Ders Tezgâhı'nın şeridinde o
