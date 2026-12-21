@@ -10567,6 +10567,37 @@
        ses etkinliğin sayfasına dönünce ya da bir sonraki adımda görünüm geri gelir. Kendi ders adımı olan sayfaya geçilmez. */
     var DS_KS = 0, DS_KSC = false, DS_KSA = null, DS_KSB = null;
     function dsKisimCevir(s) { DS_KSC = true; try { flip.git(s); } finally { DS_KSC = false; } }
+    /* SAYFA DEĞİŞİNCE SES SUSAR (21.12.2026) — öğretmen (10. sınıf): «bi etkinliği durdurunca başka bi sayfadaki sesi açınca iki ses
+       çalıyor … sayfalar değiştikçe asla önceki sayfalara ait sesler videolar cevaplar vs karışmamalı». Görünen sayfalar değişince
+       (önceki sayfalardan hiçbiri ekranda kalmadıysa) önceki sayfaların bütün sesleri / videoları kapanır, çalarları gizlenir ve
+       bekleyen «sürsün» sayaçları (bölüm arası bekleme, cevap beklemesi, dv cevap geç, metin çalışması sırası) iptal olur: eski ses
+       sonradan kendiliğinden yeniden başlayamaz. Sesin kendisinin çevirdiği sayfa (KISIM ÖBÜR SAYFADA, DS_KSC) ve Sınıf Ekranı'nı
+       izleyen ekran (kabuğun komutlarını izler) hariç. Dönüş / yeniden boyutlanma gibi aynı sayfanın görünür kaldığı değişimlerde ses sürer. */
+    var MB_GOR = null;
+    function mbSayfaTemizle() {
+      try { (KS.L || []).forEach(function (K) { try { clearInterval(K.atT); K.atT = 0; if (K.bkBek || K.bkZ) ksBekleBit(K, false); } catch (x) { } }); } catch (x) { }
+      try { DS_DVBEK = null; } catch (x) { }
+      try { if (MC.ses) mcSesDur(true); } catch (x) { }
+      try {                                                             /* kitabın çaları: kapat (kaynak boşalır, eski ses yeniden çalamaz) */
+        var ka = document.getElementById('calarSes'), kc = document.getElementById('calar'), kx = document.getElementById('calarKapat');
+        if (ka && (ka.getAttribute('src') || (kc && !kc.hidden))) { if (kx) kx.click(); else { ka.pause(); ka.removeAttribute('src'); try { ka.load(); } catch (y) { } if (kc) kc.hidden = true; } }
+      } catch (x) { }
+      try { if (MD.calar && (!MD.calar.hidden || (MD.ses && MD.ses.getAttribute('src')))) { var mx = MD.calar.querySelector('.kapat'); if (mx) mx.click(); } } catch (x) { }
+      try { mdYvKapat(); } catch (x) { }
+      try { if (ZS.el) zsBitir(); } catch (x) { }
+      try { [].forEach.call(document.querySelectorAll('audio, video'), function (m) { if (!m.paused && !m.muted) { try { m.pause(); } catch (y) { } } }); } catch (x) { }
+    }
+    (function () {
+      try { MB_GOR = kkGorunen().slice(); } catch (x) { }
+      var onceki = flip.degisti;
+      flip.degisti = function () {
+        try {
+          var g = kkGorunen(), eski = MB_GOR; MB_GOR = g.slice();
+          if (eski && !DS_KSC && !dsIzleyen() && !eski.some(function (s) { return g.indexOf(s) >= 0; })) mbSayfaTemizle();
+        } catch (x) { }
+        return onceki.apply(this, arguments);
+      };
+    })();
     function dsKisimSayfa(K, p) {
       try {
         if (!DS.aktif || dsIzleyen() || !(DS.s >= 1) || !p || !(+p.sayfa >= 1) || !ksVurguVar(p)) return;
