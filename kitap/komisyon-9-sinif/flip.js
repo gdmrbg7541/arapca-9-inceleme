@@ -19,7 +19,7 @@
     this.kucukYolu = ayar.kucukYolu || null;      // (no) => url  düşük çözünürlük
     this.katmanKur = ayar.katmanKur || null;      // (sayfaNo, katmanEl) => void
     this.degisti = ayar.degisti || function () {};
-    this.komsu = ayar.komsu == null ? 3 : ayar.komsu;   // önden/arkadan yüklenecek yaprak
+    this.yakin = ayar.yakin == null ? 5 : ayar.yakin;   // açık sayfanın kaç sayfa öncesi / sonrası indirilsin
     this.pencere = ayar.pencere == null ? 2 : ayar.pencere; // DOM'da tutulacak yaprak yarıçapı
     this.rtl = !!ayar.rtl;   // sağdan sola kitap (Arapça): yapraklar SOL yarıda durur, sağa çevrilir
     /* Önceki sürüm kabı scaleX(-1) ile aynalayıp sayfa içeriğini geri çeviriyordu.
@@ -85,40 +85,118 @@
     return f;
   };
 
-  /* ---------- görsel yükleme (tembel) ---------- */
+  /* ---------- görsel yükleme (tembel) ----------
+     YALNIZ YAKIN SAYFALAR (24.12.2026) — öğretmen: "interneti gereksiz kullanmamak için
+     sadece açılan sayfanın 5 sayfa öncesi ve sonrası indirilsin".
+     · Sınır: açık sayfa(lar)ın `yakin` (5) sayfa öncesi ve sonrası; ötesi istenmez.
+     · Sıra: önce açık sayfalar; onlar tamamlanınca (net yazı katmanı dahil) komşular, en yakından
+       başlayarak, aynı anda en çok KOMSU_AYNI tane. Küçük önizlemeler (~7 KB) hemen istenir.
+     · Uzağa atlanınca eski yerin yarım kalan indirmeleri bırakılır, yeni sayfa hattı onlarla paylaşmaz.
+     İnen sayfa tarayıcıda kalır; geri dönülünce yeniden indirilmez. */
+  var KOMSU_AYNI = 3;
+  var ACIK_BEKLE = 5000;                          // açık sayfa bu sürede gelmezse komşular yine de başlar (ms)
+
+  Flip.prototype._acikSayfalar = function () {
+    var self = this;
+    return (this.tekli ? [this.aktif] : [this.solSayfa(), this.sagSayfa()])
+      .filter(function (n) { return n && n <= self.toplam; });
+  };
+
+  Flip.prototype._yuzu = function (no) {
+    var y = this.yapraklar[(no - 1) >> 1];
+    return y ? y.children[(no - 1) % 2] : null;
+  };
+
+  /* sayfa, açık sayfaların 5 öncesi – 5 sonrası aralığında mı */
+  Flip.prototype.yakinMi = function (no) {
+    var A = this._acikSayfalar();
+    return no >= A[0] - this.yakin && no <= A[A.length - 1] + this.yakin;
+  };
+
+  /* açık sayfaların resmi ve (varsa) net yazı katmanı geldi mi */
+  Flip.prototype.acikHazir = function () {
+    var self = this;
+    if (Date.now() - (this._acilis || 0) > ACIK_BEKLE) return true;
+    return this._acikSayfalar().every(function (n) {
+      var f = self._yuzu(n);
+      return f.classList.contains('uretilmedi') || (!!f.dataset.tamGeldi && f.dataset.metin !== 'bekliyor');
+    });
+  };
+
+  /* düğmeler ve küçük önizleme: yakındaki her sayfada hemen */
+  Flip.prototype._hazirla = function (yuz) {
+    var no = +yuz.dataset.sayfa, img = yuz.querySelector('img');
+    if (!img) return;
+    if (!yuz._katmanli) {
+      yuz._katmanli = true;
+      if (this.katmanKur) this.katmanKur(no, yuz.querySelector('.katman'));
+    }
+    if (this.kucukYolu && !yuz._kucuk && !yuz.dataset.tamGeldi) {
+      var kck = yuz._kucuk = new Image();
+      kck.onload = function () { kck.bitti = true; if (!yuz.dataset.tamGeldi) img.src = kck.src; };
+      kck.onerror = function () { kck.bitti = true; };
+      kck.src = this.kucukYolu(no);          // önce bulanık küçük
+    }
+  };
+
   Flip.prototype._yukle = function (yuz) {
     if (!yuz || yuz.dataset.yuklu) return;
     var no = +yuz.dataset.sayfa;
     if (no > this.toplam) return;
     var img = yuz.querySelector('img');
     if (!img) return;
+    this._hazirla(yuz);
     yuz.dataset.yuklu = '1';
-    var self = this;
-    if (this.kucukYolu) {
-      var kck = new Image();
-      kck.onload = function () { if (!yuz.dataset.tamGeldi) img.src = kck.src; };
-      kck.src = this.kucukYolu(no);          // önce bulanık küçük
-    }
-    var tam = new Image();
+    var self = this, tam = yuz._tam = new Image();
     tam.onload = function () {
-      yuz.dataset.tamGeldi = '1';
+      yuz._tam = null;
       yuz.classList.remove('uretilmedi');
       img.src = tam.src;
+      yuz.dataset.tamGeldi = '1';
+      self.sirayiSur();
     };
-    tam.onerror = function () { yuz.classList.add('uretilmedi'); };
+    tam.onerror = function () { yuz._tam = null; yuz.classList.add('uretilmedi'); self.sirayiSur(); };
     tam.src = this.gorselYolu(no);
-    if (this.katmanKur) this.katmanKur(no, yuz.querySelector('.katman'));
+  };
+
+  /* yarım kalan indirmeyi bırak: sayfa yeniden yakına gelince baştan istenir */
+  Flip.prototype._birakYuz = function (yuz) {
+    var k = yuz._kucuk, t = yuz._tam;
+    if (k && !k.bitti) { k.onload = k.onerror = null; k.src = ''; yuz._kucuk = null; }
+    if (t) { t.onload = t.onerror = null; t.src = ''; yuz._tam = null; delete yuz.dataset.yuklu; }
   };
 
   Flip.prototype._komsulariYukle = function () {
-    var a = Math.max(0, this.c - this.komsu);
-    var b = Math.min(this.yaprakSayisi - 1, this.c + this.komsu);
-    for (var i = a; i <= b; i++) {
-      var y = this.yapraklar[i];
-      this._yukle(y.children[0]);
-      this._yukle(y.children[1]);
+    var self = this, A = this._acikSayfalar(), bas = A[0], son = A[A.length - 1], sira = [], anahtar = A.join();
+    if (this._acikAnahtar !== anahtar) { this._acikAnahtar = anahtar; this._acilis = Date.now(); }
+    for (var n = 1; n <= this.toplam; n++) if (!this.yakinMi(n)) this._birakYuz(this._yuzu(n));
+    A.forEach(function (s) { self._yukle(self._yuzu(s)); });
+    for (var u = 1; u <= this.yakin; u++) {       // en yakından uzağa; önce sonraki sayfa
+      if (son + u <= this.toplam) sira.push(son + u);
+      if (bas - u >= 1) sira.push(bas - u);
     }
+    sira.forEach(function (s) { self._hazirla(self._yuzu(s)); });
+    this._sira = sira;
+    this.sirayiSur();
+    clearTimeout(this._siraZ);
+    this._siraZ = setTimeout(function () { self.sirayiSur(); }, ACIK_BEKLE + 100);
     this._gorunurluk();
+  };
+
+  /* Sıradaki komşuları başlat. Bir sayfa ya da katman gelince çağrılır; bir an bekler ki
+     katman (kitapzoom.js) açık sayfanın yazısını istemeye başlamış olsun. */
+  Flip.prototype.sirayiSur = function () {
+    var self = this;
+    if (this._surZ) return;
+    this._surZ = setTimeout(function () {
+      self._surZ = 0;
+      if (!self.acikHazir()) return;
+      var suren = self._sira.filter(function (n) { return self._yuzu(n)._tam; }).length;
+      for (var i = 0; i < self._sira.length && suren < KOMSU_AYNI; i++) {
+        var f = self._yuzu(self._sira[i]);
+        if (!f.dataset.yuklu) { self._yukle(f); suren++; }
+      }
+    }, 0);
   };
 
   /* Uzaktaki yaprakları DOM'dan düşür.
@@ -170,6 +248,9 @@
     this.kitap.classList.toggle('tekli', this.tekli);
     this._tekliHiza();
     // ekran döndü (tek sayfa <-> çift sayfa): sayaç ve oklar yeni moda göre yazılsın
+    // İSTENEN YÜZ (23.12.2026): adresteki sayfa çift sayfa düzenindeyken açılıp ekran sonradan dik ölçülürse
+    // tek sayfada komşusu değil, istenen sayfa görünür (dik tablette ?s=16 → 17 açılıyordu)
+    if (!oncekiTekli && this.tekli && this._istenen && Math.floor(this._istenen / 2) === this.c) this.aktif = this._istenen;
     if (oncekiTekli !== this.tekli && this._aktif) this._bildir();
   };
 
@@ -220,6 +301,7 @@
       this.aktif = sag || sol || 1;
     }
     this._tekliHiza();
+    if (this.tekli) this._komsulariYukle();        // aynı yayılımda yüz değişince aralık da bir sayfa kayar
     this.degisti({
       sol: sol, sag: sag,
       aktif: this.aktif, c: this.c, tekli: this.tekli,
@@ -288,6 +370,7 @@
   Flip.prototype.git = function (no, sessiz) {
     no = Math.max(1, Math.min(this.toplam, no | 0));
     var hedef = (no === 1) ? 0 : Math.floor(no / 2);
+    this._istenen = no;
     this.aktif = no;                   // tek sayfa modunda açılacak yüz (çift sayfada _bildir düzeltir)
     if (hedef === this.c && !sessiz) { this._bildir(); return; }
     this.c = hedef;
